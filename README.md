@@ -1,5 +1,10 @@
 # BYBLOS Research Lab — Computational, Cryptographic & Epigraphic Investigation of the Byblos Pseudohieroglyphic Script
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](requirements.txt)
+[![Reproducible](https://img.shields.io/badge/seed-deterministic-brightgreen.svg)](data/processed/splits.json)
+[![Experiments](https://img.shields.io/badge/experiments-exp00--exp07-orange.svg)](experiments/)
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-lightgrey.svg)](LICENSE)
+
 > **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*  
 > **Companion decipherment labs:** [`rongorongo-decipherment-lab`](https://github.com/KubaFracek/rongorongo-decipherment-lab) · [`khitan-small-script-decipherment-lab`](https://github.com/KubaFracek/khitan-small-script-decipherment-lab)
 
