@@ -1,4 +1,7 @@
-# BYBLOS — instrukcja projektu dla Astry / Codexa
+# BYBLOS — instrukcje dla agenta
+
+Zakres pracy określa bieżące zadanie. Przy przeglądzie tylko do odczytu pomiń uruchamianie eksperymentów i zapisywanie zmian.
+
 
 ## Cel
 Kontynuuj rzeczywiste badania nad rozszyfrowaniem tabliczek c/d z Byblos, z priorytetem d. Nie ograniczaj się do planowania: w każdym cyklu wdrażaj i uruchamiaj testy, zapisuj wyniki, oceniaj hipotezy i przechodź do następnej uzasadnionej metody w ramach dostępnych zasobów. Nie wymyślaj wyników ani tłumaczeń. Nie ma gwarancji, że dostępny korpus wystarczy.
