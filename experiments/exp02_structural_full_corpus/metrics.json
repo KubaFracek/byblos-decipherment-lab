@@ -1,0 +1,1546 @@
+{
+  "changepoint_and_refrains": {
+    "changepoint_d": {
+      "min_n=3": {
+        "best_split_after_line": 30,
+        "max_z_observed": 6.233,
+        "selection_corrected_p_max": 0.0006,
+        "null_max_z_mean": 1.877,
+        "null_max_z_95pct": 4.007,
+        "split_30_body_rate": 0.4024,
+        "split_30_coda_rate": 0.0762,
+        "z_at_split_30": 6.233,
+        "obverse_1_22_rate": 0.3911,
+        "reverse_23_41_rate": 0.241
+      },
+      "min_n=4": {
+        "best_split_after_line": 30,
+        "max_z_observed": 5.576,
+        "selection_corrected_p_max": 0.0146,
+        "null_max_z_mean": 2.296,
+        "null_max_z_95pct": 4.791,
+        "split_30_body_rate": 0.3047,
+        "split_30_coda_rate": 0.0381,
+        "z_at_split_30": 5.576,
+        "obverse_1_22_rate": 0.2742,
+        "reverse_23_41_rate": 0.2
+      }
+    },
+    "cross_inscription_bridges_top25": [
+      {
+        "ngram": [
+          "syl9_047",
+          "syl9_047",
+          "syl9_005",
+          "syl9_040",
+          "syl9_019"
+        ],
+        "len": 5,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_047",
+          "syl9_005",
+          "syl9_040",
+          "syl9_019",
+          "syl9_046"
+        ],
+        "len": 5,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_014",
+          "syl9_015",
+          "syl9_016",
+          "syl9_023"
+        ],
+        "len": 4,
+        "n_docs": 2,
+        "total": 3,
+        "docs": {
+          "a": 1,
+          "d": 2
+        }
+      },
+      {
+        "ngram": [
+          "syl9_033",
+          "syl9_023",
+          "syl9_048",
+          "syl9_049"
+        ],
+        "len": 4,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_047",
+          "syl9_047",
+          "syl9_005",
+          "syl9_040"
+        ],
+        "len": 4,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_047",
+          "syl9_005",
+          "syl9_040",
+          "syl9_019"
+        ],
+        "len": 4,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_005",
+          "syl9_040",
+          "syl9_019",
+          "syl9_046"
+        ],
+        "len": 4,
+        "n_docs": 2,
+        "total": 2,
+        "docs": {
+          "c": 1,
+          "d": 1
+        }
+      },
+      {
+        "ngram": [
+          "syl9_015",
+          "syl9_016",
+          "syl9_023"
+        ],
+        "len": 3,
+        "n_docs": 2,
+        "total": 5,
+        "docs": {
+          "a": 1,
+          "d": 4
+        }
+      },
+      {
+        "ngram": [
+          "syl9_032",
+          "syl9_005",
+          "syl9_048"
+        ],
+        "len": 3,
+        "n_docs": 2,
+        "total": 5,
+        "docs": {
+          "c": 3,
+          "d": 2
+        }
+      }
+    ],
+    "tally_runs_ge3": [
+      {
+        "record": "c",
+        "line": 15,
+        "syl9": "syl9_049",
+        "run_len": 7,
+        "is_last_line": true
+      },
+      {
+        "record": "e",
+        "line": 3,
+        "syl9": "syl9_049",
+        "run_len": 5,
+        "is_last_line": true
+      },
+      {
+        "record": "l",
+        "line": 10,
+        "syl9": "syl9_083",
+        "run_len": 4,
+        "is_last_line": false
+      },
+      {
+        "record": "q",
+        "line": 2,
+        "syl9": "syl9_014",
+        "run_len": 7,
+        "is_last_line": false
+      }
+    ]
+  },
+  "kober_full_corpus": {
+    "suffix_stem2": {
+      "observed": {
+        "max_stems": 4,
+        "pairs_ge2": 20,
+        "pairs_ge3": 3,
+        "excess_weight": 24
+      },
+      "null_mean": {
+        "max_stems": 4.0,
+        "pairs_ge2": 21.894,
+        "pairs_ge3": 2.893,
+        "excess_weight": 25.786
+      },
+      "p_euler": {
+        "max_stems": 1.0,
+        "pairs_ge2": 0.86267,
+        "pairs_ge3": 0.67041,
+        "excess_weight": 0.83146
+      },
+      "top_pairs": [
+        {
+          "pair": [
+            "syl9_015",
+            "syl9_038"
+          ],
+          "n_stems": 4,
+          "stems": [
+            [
+              "syl9_002",
+              "syl9_014"
+            ],
+            [
+              "syl9_010",
+              "syl9_014"
+            ],
+            [
+              "syl9_013",
+              "syl9_014"
+            ],
+            [
+              "syl9_019",
+              "syl9_014"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_023"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_005",
+              "syl9_048"
+            ],
+            [
+              "syl9_021",
+              "syl9_029"
+            ],
+            [
+              "syl9_038",
+              "syl9_016"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_029",
+            "syl9_044"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_003",
+              "syl9_010"
+            ],
+            [
+              "syl9_040",
+              "syl9_021"
+            ],
+            [
+              "syl9_046",
+              "syl9_021"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_044"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_005",
+              "syl9_048"
+            ],
+            [
+              "syl9_042",
+              "syl9_035"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_004",
+            "syl9_037"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_019",
+              "syl9_003"
+            ],
+            [
+              "syl9_046",
+              "syl9_037"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_005",
+            "syl9_021"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_039",
+              "syl9_059"
+            ],
+            [
+              "syl9_040",
+              "syl9_008"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_006",
+            "syl9_023"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_010",
+              "syl9_044"
+            ],
+            [
+              "syl9_023",
+              "syl9_045"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_012",
+            "syl9_037"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_016",
+              "syl9_003"
+            ],
+            [
+              "syl9_054",
+              "syl9_068"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_029"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_006",
+              "syl9_045"
+            ],
+            [
+              "syl9_046",
+              "syl9_021"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_039"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_018",
+              "syl9_005"
+            ],
+            [
+              "syl9_046",
+              "syl9_021"
+            ]
+          ]
+        }
+      ]
+    },
+    "prefix_stem2": {
+      "observed": {
+        "max_stems": 4,
+        "pairs_ge2": 29,
+        "pairs_ge3": 10,
+        "excess_weight": 42
+      },
+      "null_mean": {
+        "max_stems": 4.249,
+        "pairs_ge2": 29.729,
+        "pairs_ge3": 9.602,
+        "excess_weight": 41.811
+      },
+      "p_euler": {
+        "max_stems": 1.0,
+        "pairs_ge2": 0.84145,
+        "pairs_ge3": 0.54432,
+        "excess_weight": 0.54182
+      },
+      "top_pairs": [
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_013"
+          ],
+          "n_stems": 4,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_014",
+              "syl9_038"
+            ],
+            [
+              "syl9_045",
+              "syl9_023"
+            ],
+            [
+              "syl9_080",
+              "syl9_021"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_021"
+          ],
+          "n_stems": 4,
+          "stems": [
+            [
+              "syl9_013",
+              "syl9_029"
+            ],
+            [
+              "syl9_039",
+              "syl9_059"
+            ],
+            [
+              "syl9_044",
+              "syl9_023"
+            ],
+            [
+              "syl9_080",
+              "syl9_021"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_023"
+          ],
+          "n_stems": 4,
+          "stems": [
+            [
+              "syl9_010",
+              "syl9_010"
+            ],
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_032",
+              "syl9_005"
+            ],
+            [
+              "syl9_045",
+              "syl9_023"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_010"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_014",
+              "syl9_038"
+            ],
+            [
+              "syl9_044",
+              "syl9_010"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_019"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_003",
+              "syl9_004"
+            ],
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_014",
+              "syl9_038"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_019"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_014",
+              "syl9_038"
+            ],
+            [
+              "syl9_039",
+              "syl9_059"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_023"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_039",
+              "syl9_059"
+            ],
+            [
+              "syl9_045",
+              "syl9_023"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_046"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_010",
+              "syl9_046"
+            ],
+            [
+              "syl9_039",
+              "syl9_059"
+            ],
+            [
+              "syl9_044",
+              "syl9_010"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_019"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_003",
+              "syl9_037"
+            ],
+            [
+              "syl9_014",
+              "syl9_015"
+            ],
+            [
+              "syl9_014",
+              "syl9_038"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_040",
+            "syl9_046"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_021",
+              "syl9_029"
+            ],
+            [
+              "syl9_021",
+              "syl9_044"
+            ],
+            [
+              "syl9_045",
+              "syl9_040"
+            ]
+          ]
+        }
+      ]
+    },
+    "suffix_stem3": {
+      "observed": {
+        "max_stems": 3,
+        "pairs_ge2": 3,
+        "pairs_ge3": 1,
+        "excess_weight": 4
+      },
+      "null_mean": {
+        "max_stems": 2.547,
+        "pairs_ge2": 2.034,
+        "pairs_ge3": 0.584,
+        "excess_weight": 2.618
+      },
+      "p_euler": {
+        "max_stems": 0.54806,
+        "pairs_ge2": 0.19975,
+        "pairs_ge3": 0.54806,
+        "excess_weight": 0.13858
+      },
+      "top_pairs": [
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_023"
+          ],
+          "n_stems": 3,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ],
+            [
+              "syl9_032",
+              "syl9_005",
+              "syl9_048"
+            ],
+            [
+              "syl9_059",
+              "syl9_021",
+              "syl9_029"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_015",
+            "syl9_038"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_021",
+              "syl9_019",
+              "syl9_014"
+            ],
+            [
+              "syl9_040",
+              "syl9_002",
+              "syl9_014"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_034",
+            "syl9_040"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_015",
+              "syl9_016",
+              "syl9_023"
+            ],
+            [
+              "syl9_021",
+              "syl9_044",
+              "syl9_023"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_034"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_031",
+              "syl9_003",
+              "syl9_042"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_033"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_032",
+              "syl9_005",
+              "syl9_048"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_004",
+            "syl9_010"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_005",
+              "syl9_048",
+              "syl9_023"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_005",
+            "syl9_021"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_023",
+              "syl9_039",
+              "syl9_059"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_006",
+            "syl9_016"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_025",
+              "syl9_019",
+              "syl9_028"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_007",
+            "syl9_045"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_068",
+              "syl9_069",
+              "syl9_015"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_009",
+            "syl9_028"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_024",
+              "syl9_025",
+              "syl9_019"
+            ]
+          ]
+        }
+      ]
+    },
+    "prefix_stem3": {
+      "observed": {
+        "max_stems": 2,
+        "pairs_ge2": 6,
+        "pairs_ge3": 0,
+        "excess_weight": 6
+      },
+      "null_mean": {
+        "max_stems": 2.0,
+        "pairs_ge2": 5.385,
+        "pairs_ge3": 0.0,
+        "excess_weight": 5.385
+      },
+      "p_euler": {
+        "max_stems": 1.0,
+        "pairs_ge2": 0.56305,
+        "pairs_ge3": 1.0,
+        "excess_weight": 0.56305
+      },
+      "top_pairs": [
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_010"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ],
+            [
+              "syl9_044",
+              "syl9_010",
+              "syl9_006"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_013"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ],
+            [
+              "syl9_080",
+              "syl9_021",
+              "syl9_042"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_019"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ],
+            [
+              "syl9_039",
+              "syl9_059",
+              "syl9_021"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_010",
+            "syl9_021"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_039",
+              "syl9_059",
+              "syl9_021"
+            ],
+            [
+              "syl9_080",
+              "syl9_021",
+              "syl9_042"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_019"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_015",
+              "syl9_016"
+            ],
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_013",
+            "syl9_042"
+          ],
+          "n_stems": 2,
+          "stems": [
+            [
+              "syl9_032",
+              "syl9_005",
+              "syl9_048"
+            ],
+            [
+              "syl9_040",
+              "syl9_002",
+              "syl9_014"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_013"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_002",
+            "syl9_019"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_014",
+              "syl9_038",
+              "syl9_016"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_037"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_054",
+              "syl9_034",
+              "syl9_046"
+            ]
+          ]
+        },
+        {
+          "pair": [
+            "syl9_003",
+            "syl9_045"
+          ],
+          "n_stems": 1,
+          "stems": [
+            [
+              "syl9_047",
+              "syl9_047",
+              "syl9_005"
+            ]
+          ]
+        }
+      ]
+    },
+    "asymmetry_summary": {
+      "suffix_excess_weight_stem2": 24,
+      "prefix_excess_weight_stem2": 42,
+      "ratio_suffix_to_prefix": 0.571
+    }
+  },
+  "segmentation_vs_epigraphic_dividers": {
+    "n_eval_transitions": 95,
+    "n_true_dividers": 19,
+    "models": {
+      "Neg_PMI": {
+        "roc_auc": 0.4744,
+        "p_perm": 0.63768
+      },
+      "Branching_Entropy": {
+        "roc_auc": 0.5218,
+        "p_perm": 0.3993
+      },
+      "Line_Edge_Prior": {
+        "roc_auc": 0.4474,
+        "p_perm": 0.77011
+      },
+      "MDL_Viterbi_Subword": {
+        "tp": 18,
+        "fp": 72,
+        "fn": 1,
+        "precision": 0.2,
+        "recall": 0.9474,
+        "f1": 0.3303,
+        "p_perm_tp": 0.75512
+      }
+    },
+    "line_edge_vs_divider_corr": {
+      "line_initial_vs_post_divider_spearman_r": -0.0257,
+      "p_init": 0.81248,
+      "line_final_vs_pre_divider_spearman_r": 0.0341,
+      "p_fin": 0.75242
+    },
+    "top_pre_divider_signs": [
+      [
+        "syl9_088",
+        3
+      ],
+      [
+        "syl9_014",
+        2
+      ],
+      [
+        "syl9_012",
+        2
+      ],
+      [
+        "syl9_074",
+        1
+      ],
+      [
+        "syl9_023",
+        1
+      ],
+      [
+        "syl9_066",
+        1
+      ],
+      [
+        "syl9_041",
+        1
+      ],
+      [
+        "syl9_021",
+        1
+      ],
+      [
+        "syl9_005",
+        1
+      ],
+      [
+        "syl9_038",
+        1
+      ]
+    ],
+    "top_post_divider_signs": [
+      [
+        "syl9_014",
+        2
+      ],
+      [
+        "syl9_046",
+        2
+      ],
+      [
+        "syl9_065",
+        2
+      ],
+      [
+        "syl9_004",
+        2
+      ],
+      [
+        "syl9_050",
+        2
+      ],
+      [
+        "syl9_049",
+        1
+      ],
+      [
+        "syl9_038",
+        1
+      ],
+      [
+        "syl9_045",
+        1
+      ],
+      [
+        "syl9_007",
+        1
+      ],
+      [
+        "syl9_096",
+        1
+      ]
+    ],
+    "top_mdl_words_len_ge2": [
+      {
+        "seq": [
+          "syl9_045",
+          "syl9_023"
+        ],
+        "count": 4
+      },
+      {
+        "seq": [
+          "syl9_039",
+          "syl9_059",
+          "syl9_021",
+          "syl9_023"
+        ],
+        "count": 4
+      },
+      {
+        "seq": [
+          "syl9_021",
+          "syl9_023"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_014",
+          "syl9_015"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_040",
+          "syl9_038"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_023",
+          "syl9_046"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_010",
+          "syl9_004"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_054",
+          "syl9_068"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_029",
+          "syl9_018"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_054",
+          "syl9_042"
+        ],
+        "count": 3
+      },
+      {
+        "seq": [
+          "syl9_003",
+          "syl9_004"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_005",
+          "syl9_006",
+          "syl9_007"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_017",
+          "syl9_012"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_024",
+          "syl9_025",
+          "syl9_019"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_020",
+          "syl9_027",
+          "syl9_014",
+          "syl9_021"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_026",
+          "syl9_017"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_012",
+          "syl9_024",
+          "syl9_025",
+          "syl9_019",
+          "syl9_028"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_029",
+          "syl9_023"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_020",
+          "syl9_030",
+          "syl9_031",
+          "syl9_005"
+        ],
+        "count": 2
+      },
+      {
+        "seq": [
+          "syl9_004",
+          "syl9_016"
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "hmm_heldout_dunand_artifacts": {
+    "train_tokens": 645,
+    "heldout_tokens": 423,
+    "heldout_unk_tokens": 48,
+    "unigram_best_alpha_bits": {
+      "alpha": 2.0,
+      "bits": 6.27791
+    },
+    "unigram_alpha05_bits": 6.53079,
+    "bigram_bits": 7.0611,
+    "models": {
+      "HMM_2": {
+        "best_train_bits": 5.32804,
+        "best_heldout_bits": 6.57834,
+        "mean_heldout_bits": 6.57644,
+        "std_heldout_bits": 0.01599,
+        "gain_vs_best_unigram_bits": -0.30043,
+        "state_top5": [
+          [
+            "syl9_023",
+            "syl9_013",
+            "syl9_010",
+            "syl9_005",
+            "syl9_040"
+          ],
+          [
+            "syl9_021",
+            "syl9_023",
+            "syl9_034",
+            "syl9_039",
+            "syl9_018"
+          ]
+        ],
+        "transition_diag_mean": 0.9483
+      },
+      "HMM_3": {
+        "best_train_bits": 5.28374,
+        "best_heldout_bits": 6.52027,
+        "mean_heldout_bits": 6.47373,
+        "std_heldout_bits": 0.03457,
+        "gain_vs_best_unigram_bits": -0.24235,
+        "state_top5": [
+          [
+            "syl9_021",
+            "syl9_044",
+            "syl9_018",
+            "syl9_040",
+            "syl9_029"
+          ],
+          [
+            "syl9_021",
+            "syl9_010",
+            "syl9_045",
+            "syl9_040",
+            "syl9_048"
+          ],
+          [
+            "syl9_023",
+            "syl9_034",
+            "syl9_002",
+            "syl9_005",
+            "syl9_003"
+          ]
+        ],
+        "transition_diag_mean": 0.1
+      },
+      "HMM_4": {
+        "best_train_bits": 5.2151,
+        "best_heldout_bits": 6.4414,
+        "mean_heldout_bits": 6.43864,
+        "std_heldout_bits": 0.01818,
+        "gain_vs_best_unigram_bits": -0.16349,
+        "state_top5": [
+          [
+            "syl9_023",
+            "syl9_010",
+            "syl9_013",
+            "syl9_002",
+            "syl9_059"
+          ],
+          [
+            "syl9_023",
+            "syl9_003",
+            "syl9_005",
+            "syl9_048",
+            "syl9_029"
+          ],
+          [
+            "syl9_045",
+            "syl9_034",
+            "syl9_068",
+            "syl9_021",
+            "syl9_029"
+          ],
+          [
+            "syl9_021",
+            "syl9_040",
+            "syl9_046",
+            "syl9_010",
+            "syl9_016"
+          ]
+        ],
+        "transition_diag_mean": 0.4236
+      },
+      "HMM_6": {
+        "best_train_bits": 5.08023,
+        "best_heldout_bits": 6.3226,
+        "mean_heldout_bits": 6.37316,
+        "std_heldout_bits": 0.03076,
+        "gain_vs_best_unigram_bits": -0.04468,
+        "state_top5": [
+          [
+            "syl9_039",
+            "syl9_023",
+            "syl9_032",
+            "syl9_034",
+            "syl9_029"
+          ],
+          [
+            "syl9_021",
+            "syl9_042",
+            "syl9_013",
+            "syl9_048",
+            "syl9_008"
+          ],
+          [
+            "syl9_010",
+            "syl9_016",
+            "syl9_014",
+            "syl9_029",
+            "syl9_040"
+          ],
+          [
+            "syl9_023",
+            "syl9_002",
+            "syl9_015",
+            "syl9_010",
+            "syl9_003"
+          ],
+          [
+            "syl9_005",
+            "syl9_045",
+            "syl9_018",
+            "syl9_059",
+            "syl9_021"
+          ],
+          [
+            "syl9_040",
+            "syl9_018",
+            "syl9_029",
+            "syl9_046",
+            "syl9_019"
+          ]
+        ],
+        "transition_diag_mean": 0.0261
+      }
+    },
+    "spectral_bipartiteness_top30": {
+      "min_eigenvalue": -0.4862,
+      "second_max_eigenvalue": 0.4617,
+      "interpretation": "Values near -1 indicate bipartite vowel/consonant alternation (alphabet); values around -0.4 to -0.6 match syllabary/abjad."
+    }
+  },
+  "allograph_audit": {
+    "A3+A4+A9 (syl9_002, excl opener)": {
+      "forward_bits_n": [
+        0.0107,
+        15
+      ],
+      "backward_bits_n": [
+        -0.4388,
+        15
+      ]
+    },
+    "B11+G1 (NOT merged in syl9, excl anchor)": {
+      "forward_bits_n": [
+        -0.5237,
+        16
+      ],
+      "backward_bits_n": [
+        0.1201,
+        15
+      ]
+    },
+    "B8+B9 (syl9_005)": {
+      "forward_bits_n": [
+        -0.5296,
+        21
+      ],
+      "backward_bits_n": [
+        -0.5296,
+        21
+      ]
+    },
+    "A21+D9 (syl9_013)": {
+      "forward_bits_n": [
+        -0.5375,
+        23
+      ],
+      "backward_bits_n": [
+        -0.2826,
+        23
+      ]
+    },
+    "A14+A18 (syl9_047)": {
+      "forward_bits_n": [
+        -0.4501,
+        9
+      ],
+      "backward_bits_n": [
+        -0.4501,
+        9
+      ]
+    },
+    "A6+A8+A8' (syl9_035)": {
+      "forward_bits_n": [
+        0.3601,
+        7
+      ],
+      "backward_bits_n": [
+        1.0499,
+        7
+      ]
+    },
+    "D6+D7+D8 (syl9_057)": {
+      "forward_bits_n": [
+        -0.5098,
+        5
+      ],
+      "backward_bits_n": [
+        -0.5098,
+        5
+      ]
+    },
+    "E1+E2+B12 (syl9_044)": {
+      "forward_bits_n": [
+        -0.166,
+        15
+      ],
+      "backward_bits_n": [
+        -0.3363,
+        15
+      ]
+    }
+  },
+  "plot": "D:\\Dev\\BYBLOS\\BYBLOS_Codex_Handoff\\experiments\\exp02_structural_full_corpus\\tablet_d_changepoint.png"
+}

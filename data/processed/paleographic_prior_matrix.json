@@ -1,0 +1,825 @@
+{
+  "syl9_002": {
+    "primary_dunand": "A3",
+    "all_dunand_merged": {
+      "A3": 8,
+      "A9": 1,
+      "A4": 7
+    },
+    "Colless_CV": "ru",
+    "Colless_C": "r",
+    "Cartwright_C": "n",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "b"
+  },
+  "syl9_003": {
+    "primary_dunand": "G17",
+    "all_dunand_merged": {
+      "G17": 17
+    },
+    "Colless_CV": "tu",
+    "Colless_C": "t",
+    "Cartwright_C": "t",
+    "Hoch_C": null,
+    "Morenz_C": "t",
+    "Maeder_Hint_C": null
+  },
+  "syl9_004": {
+    "primary_dunand": "E15",
+    "all_dunand_merged": {
+      "E15": 3
+    },
+    "Colless_CV": "mi",
+    "Colless_C": "m",
+    "Cartwright_C": "d",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_005": {
+    "primary_dunand": "B8",
+    "all_dunand_merged": {
+      "B8": 12,
+      "B9": 3
+    },
+    "Colless_CV": "bu",
+    "Colless_C": "b",
+    "Cartwright_C": "p",
+    "Hoch_C": null,
+    "Morenz_C": "s",
+    "Maeder_Hint_C": "'"
+  },
+  "syl9_006": {
+    "primary_dunand": "D1",
+    "all_dunand_merged": {
+      "D1": 10
+    },
+    "Colless_CV": "hu",
+    "Colless_C": "h",
+    "Cartwright_C": "ḥ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_007": {
+    "primary_dunand": "A16",
+    "all_dunand_merged": {
+      "A16": 7
+    },
+    "Colless_CV": "ra",
+    "Colless_C": "r",
+    "Cartwright_C": "r",
+    "Hoch_C": "r",
+    "Morenz_C": "r",
+    "Maeder_Hint_C": null
+  },
+  "syl9_008": {
+    "primary_dunand": "E14",
+    "all_dunand_merged": {
+      "E14": 13
+    },
+    "Colless_CV": "h.i",
+    "Colless_C": "ḥ",
+    "Cartwright_C": "m",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_010": {
+    "primary_dunand": "G8",
+    "all_dunand_merged": {
+      "G8": 26
+    },
+    "Colless_CV": "ni",
+    "Colless_C": "n",
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_012": {
+    "primary_dunand": "E22",
+    "all_dunand_merged": {
+      "E22": 8
+    },
+    "Colless_CV": "m",
+    "Colless_C": "m",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "'"
+  },
+  "syl9_013": {
+    "primary_dunand": "D9",
+    "all_dunand_merged": {
+      "A21": 7,
+      "D9": 11
+    },
+    "Colless_CV": "'u",
+    "Colless_C": "'",
+    "Cartwright_C": "š",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_014": {
+    "primary_dunand": "G13",
+    "all_dunand_merged": {
+      "G13": 9
+    },
+    "Colless_CV": "ka",
+    "Colless_C": "k",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_015": {
+    "primary_dunand": "G1",
+    "all_dunand_merged": {
+      "G1": 8
+    },
+    "Colless_CV": "wa",
+    "Colless_C": "w",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_016": {
+    "primary_dunand": "A10",
+    "all_dunand_merged": {
+      "A10": 11
+    },
+    "Colless_CV": "na",
+    "Colless_C": "n",
+    "Cartwright_C": "n",
+    "Hoch_C": "n",
+    "Morenz_C": "n",
+    "Maeder_Hint_C": null
+  },
+  "syl9_018": {
+    "primary_dunand": "D2",
+    "all_dunand_merged": {
+      "D2": 17
+    },
+    "Colless_CV": "ha",
+    "Colless_C": "h",
+    "Cartwright_C": "l",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "h"
+  },
+  "syl9_019": {
+    "primary_dunand": "D4",
+    "all_dunand_merged": {
+      "D4": 13,
+      "G6": 1
+    },
+    "Colless_CV": "ta",
+    "Colless_C": "t",
+    "Cartwright_C": "l",
+    "Hoch_C": "t",
+    "Morenz_C": null,
+    "Maeder_Hint_C": "'"
+  },
+  "syl9_020": {
+    "primary_dunand": "G4",
+    "all_dunand_merged": {
+      "G4": 4
+    },
+    "Colless_CV": "pa",
+    "Colless_C": "p",
+    "Cartwright_C": "ṣ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_021": {
+    "primary_dunand": "E8",
+    "all_dunand_merged": {
+      "E8": 31
+    },
+    "Colless_CV": "ti",
+    "Colless_C": "t",
+    "Cartwright_C": "ḥ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_022": {
+    "primary_dunand": "A3",
+    "all_dunand_merged": {
+      "A3": 1
+    },
+    "Colless_CV": "ru",
+    "Colless_C": "r",
+    "Cartwright_C": "n",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_023": {
+    "primary_dunand": "E7",
+    "all_dunand_merged": {
+      "E7": 42
+    },
+    "Colless_CV": "ma",
+    "Colless_C": "m",
+    "Cartwright_C": "h",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_024": {
+    "primary_dunand": "A15",
+    "all_dunand_merged": {
+      "A15": 1
+    },
+    "Colless_CV": "sha",
+    "Colless_C": "š",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": "š",
+    "Maeder_Hint_C": null
+  },
+  "syl9_026": {
+    "primary_dunand": "H1",
+    "all_dunand_merged": {
+      "H1": 2
+    },
+    "Colless_CV": "ku",
+    "Colless_C": "k",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "p"
+  },
+  "syl9_027": {
+    "primary_dunand": "D5",
+    "all_dunand_merged": {
+      "D5": 2
+    },
+    "Colless_CV": "da",
+    "Colless_C": "d",
+    "Cartwright_C": "d",
+    "Hoch_C": "d",
+    "Morenz_C": "ḥ",
+    "Maeder_Hint_C": null
+  },
+  "syl9_029": {
+    "primary_dunand": "G3",
+    "all_dunand_merged": {
+      "G3": 19
+    },
+    "Colless_CV": "ya",
+    "Colless_C": "y",
+    "Cartwright_C": "m",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_031": {
+    "primary_dunand": "F1",
+    "all_dunand_merged": {
+      "F1": 4
+    },
+    "Colless_CV": "shu",
+    "Colless_C": "š",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_032": {
+    "primary_dunand": "E23",
+    "all_dunand_merged": {
+      "E23": 8
+    },
+    "Colless_CV": "`u",
+    "Colless_C": "ʿ",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "š"
+  },
+  "syl9_033": {
+    "primary_dunand": "E20",
+    "all_dunand_merged": {
+      "E20": 3
+    },
+    "Colless_CV": "wu",
+    "Colless_C": "w",
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": "l",
+    "Maeder_Hint_C": null
+  },
+  "syl9_034": {
+    "primary_dunand": "E5",
+    "all_dunand_merged": {
+      "E5": 16
+    },
+    "Colless_CV": "li",
+    "Colless_C": "l",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_035": {
+    "primary_dunand": "A6",
+    "all_dunand_merged": {
+      "A8": 1,
+      "A8'": 1,
+      "A6": 5
+    },
+    "Colless_CV": "nu",
+    "Colless_C": "n",
+    "Cartwright_C": "n",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_036": {
+    "primary_dunand": "D4",
+    "all_dunand_merged": {
+      "D4": 1
+    },
+    "Colless_CV": "ta",
+    "Colless_C": "t",
+    "Cartwright_C": "l",
+    "Hoch_C": "t",
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_037": {
+    "primary_dunand": "E11",
+    "all_dunand_merged": {
+      "E11": 10
+    },
+    "Colless_CV": "`i",
+    "Colless_C": "ʿ",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_038": {
+    "primary_dunand": "B11",
+    "all_dunand_merged": {
+      "B11": 11,
+      "A15": 1
+    },
+    "Colless_CV": "yi",
+    "Colless_C": "y",
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": "š",
+    "Maeder_Hint_C": null
+  },
+  "syl9_039": {
+    "primary_dunand": "E6",
+    "all_dunand_merged": {
+      "E6": 19
+    },
+    "Colless_CV": "la",
+    "Colless_C": "l",
+    "Cartwright_C": "r",
+    "Hoch_C": "l",
+    "Morenz_C": null,
+    "Maeder_Hint_C": "m"
+  },
+  "syl9_040": {
+    "primary_dunand": "D3",
+    "all_dunand_merged": {
+      "D3": 26
+    },
+    "Colless_CV": "ba",
+    "Colless_C": "b",
+    "Cartwright_C": "r",
+    "Hoch_C": "b",
+    "Morenz_C": "b",
+    "Maeder_Hint_C": null
+  },
+  "syl9_041": {
+    "primary_dunand": "E18",
+    "all_dunand_merged": {
+      "E18": 5
+    },
+    "Colless_CV": "di",
+    "Colless_C": "d",
+    "Cartwright_C": "d",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_042": {
+    "primary_dunand": "B3",
+    "all_dunand_merged": {
+      "B3": 14
+    },
+    "Colless_CV": "sa",
+    "Colless_C": "s",
+    "Cartwright_C": "d",
+    "Hoch_C": "s",
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_043": {
+    "primary_dunand": "E13",
+    "all_dunand_merged": {
+      "E13": 2
+    },
+    "Colless_CV": "wi",
+    "Colless_C": "w",
+    "Cartwright_C": "r",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_044": {
+    "primary_dunand": "E1",
+    "all_dunand_merged": {
+      "E1": 11,
+      "E2": 1,
+      "B12": 1
+    },
+    "Colless_CV": "bi",
+    "Colless_C": "b",
+    "Cartwright_C": "m",
+    "Hoch_C": "b",
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_045": {
+    "primary_dunand": "F5",
+    "all_dunand_merged": {
+      "F5": 20,
+      "A21": 1
+    },
+    "Colless_CV": "'i",
+    "Colless_C": "'",
+    "Cartwright_C": "š",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": "ḥ"
+  },
+  "syl9_046": {
+    "primary_dunand": "G6",
+    "all_dunand_merged": {
+      "G6": 17,
+      "D4": 1
+    },
+    "Colless_CV": "ta",
+    "Colless_C": "t",
+    "Cartwright_C": "t",
+    "Hoch_C": "k",
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_047": {
+    "primary_dunand": "A18",
+    "all_dunand_merged": {
+      "A18": 4,
+      "A14": 3
+    },
+    "Colless_CV": "t.u",
+    "Colless_C": "ṭ",
+    "Cartwright_C": "ḥ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_048": {
+    "primary_dunand": "E10",
+    "all_dunand_merged": {
+      "E10": 12
+    },
+    "Colless_CV": "du",
+    "Colless_C": "d",
+    "Cartwright_C": "n",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_049": {
+    "primary_dunand": "E19",
+    "all_dunand_merged": {
+      "E19": 2
+    },
+    "Colless_CV": "ga",
+    "Colless_C": "g",
+    "Cartwright_C": "g",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_050": {
+    "primary_dunand": "H5",
+    "all_dunand_merged": {
+      "H5": 1
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "g",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_051": {
+    "primary_dunand": "G12",
+    "all_dunand_merged": {
+      "G12": 3
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "š",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_052": {
+    "primary_dunand": "E26",
+    "all_dunand_merged": {
+      "E26": 2,
+      "F2": 1
+    },
+    "Colless_CV": "t.a",
+    "Colless_C": "ṭ",
+    "Cartwright_C": "š",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_053": {
+    "primary_dunand": "E17",
+    "all_dunand_merged": {
+      "E17": 2,
+      "B7": 1
+    },
+    "Colless_CV": "tu",
+    "Colless_C": "t",
+    "Cartwright_C": "d",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_054": {
+    "primary_dunand": "A17",
+    "all_dunand_merged": {
+      "A17": 7
+    },
+    "Colless_CV": "shi",
+    "Colless_C": "š",
+    "Cartwright_C": "ʿ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_055": {
+    "primary_dunand": "F3",
+    "all_dunand_merged": {
+      "F3": 6
+    },
+    "Colless_CV": "lu",
+    "Colless_C": "l",
+    "Cartwright_C": "r",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_056": {
+    "primary_dunand": "I3",
+    "all_dunand_merged": {
+      "I3": 1
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_057": {
+    "primary_dunand": "D6",
+    "all_dunand_merged": {
+      "D8": 1,
+      "D7": 1,
+      "D6": 2
+    },
+    "Colless_CV": "h.a",
+    "Colless_C": "ḥ",
+    "Cartwright_C": "l",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_058": {
+    "primary_dunand": "A13",
+    "all_dunand_merged": {
+      "A13": 1
+    },
+    "Colless_CV": "zu",
+    "Colless_C": "z",
+    "Cartwright_C": "ḥ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_059": {
+    "primary_dunand": "B5",
+    "all_dunand_merged": {
+      "B5": 13
+    },
+    "Colless_CV": "ki",
+    "Colless_C": "k",
+    "Cartwright_C": "g",
+    "Hoch_C": null,
+    "Morenz_C": "k",
+    "Maeder_Hint_C": null
+  },
+  "syl9_060": {
+    "primary_dunand": "F4",
+    "all_dunand_merged": {
+      "F4": 1
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "š",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_061": {
+    "primary_dunand": "A12",
+    "all_dunand_merged": {
+      "A12": 5
+    },
+    "Colless_CV": "`a",
+    "Colless_C": "ʿ",
+    "Cartwright_C": "ʿ",
+    "Hoch_C": "ʿ",
+    "Morenz_C": "ʿ",
+    "Maeder_Hint_C": null
+  },
+  "syl9_062": {
+    "primary_dunand": "B10",
+    "all_dunand_merged": {
+      "B10": 2
+    },
+    "Colless_CV": "za",
+    "Colless_C": "z",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_064": {
+    "primary_dunand": "F6",
+    "all_dunand_merged": {
+      "F6": 2
+    },
+    "Colless_CV": "zi",
+    "Colless_C": "z",
+    "Cartwright_C": "s",
+    "Hoch_C": "d",
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_065": {
+    "primary_dunand": "G7",
+    "all_dunand_merged": {
+      "G7": 5
+    },
+    "Colless_CV": "h.u",
+    "Colless_C": "ḥ",
+    "Cartwright_C": "s",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_066": {
+    "primary_dunand": "E3",
+    "all_dunand_merged": {
+      "E3": 1
+    },
+    "Colless_CV": "pi",
+    "Colless_C": "p",
+    "Cartwright_C": "ʿ",
+    "Hoch_C": "ʿ",
+    "Morenz_C": "q",
+    "Maeder_Hint_C": null
+  },
+  "syl9_067": {
+    "primary_dunand": "C2",
+    "all_dunand_merged": {
+      "C2": 7
+    },
+    "Colless_CV": "mu",
+    "Colless_C": "m",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": "m",
+    "Maeder_Hint_C": null
+  },
+  "syl9_068": {
+    "primary_dunand": "G17",
+    "all_dunand_merged": {
+      "G17": 3,
+      "E18": 2,
+      "H6": 1
+    },
+    "Colless_CV": "tu",
+    "Colless_C": "t",
+    "Cartwright_C": "t",
+    "Hoch_C": null,
+    "Morenz_C": "t",
+    "Maeder_Hint_C": null
+  },
+  "syl9_069": {
+    "primary_dunand": "B13",
+    "all_dunand_merged": {
+      "B13": 2
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "m",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_070": {
+    "primary_dunand": "A20",
+    "all_dunand_merged": {
+      "A20": 3
+    },
+    "Colless_CV": "mi",
+    "Colless_C": "m",
+    "Cartwright_C": "b",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_080": {
+    "primary_dunand": "G4",
+    "all_dunand_merged": {
+      "G4": 5
+    },
+    "Colless_CV": "pa",
+    "Colless_C": "p",
+    "Cartwright_C": "ṣ",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_083": {
+    "primary_dunand": "B8",
+    "all_dunand_merged": {
+      "B8": 1
+    },
+    "Colless_CV": "bu",
+    "Colless_C": "b",
+    "Cartwright_C": "p",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_089": {
+    "primary_dunand": "G5",
+    "all_dunand_merged": {
+      "G5": 1
+    },
+    "Colless_CV": "wu",
+    "Colless_C": "w",
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_091": {
+    "primary_dunand": "E5",
+    "all_dunand_merged": {
+      "E5": 1
+    },
+    "Colless_CV": "li",
+    "Colless_C": "l",
+    "Cartwright_C": "k",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  },
+  "syl9_092": {
+    "primary_dunand": "A520",
+    "all_dunand_merged": {
+      "A520": 1
+    },
+    "Colless_CV": null,
+    "Colless_C": null,
+    "Cartwright_C": "w",
+    "Hoch_C": null,
+    "Morenz_C": null,
+    "Maeder_Hint_C": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "exp00_corpus_audit",
+  "python_version": "3.14.3",
+  "numpy_version": "2.4.2",
+  "scipy_version": "1.17.1",
+  "elamicon_sha256": "cde1cabe09284eca13e7d82d1673f2db165758319730b3faeda41829ff6e9f29",
+  "abjads_dunand_sha256": "c9f6713739a99932a91c534308c89b10f35086664b6027661bb458af1e1f6dce",
+  "seed": null
+}

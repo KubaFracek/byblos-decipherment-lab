@@ -1,0 +1,2133 @@
+{
+  "cross_artifact_key_eval": {
+    "Explored_c+d": {
+      "Colless": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.6079,
+            "comp_z": 5.28,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2386,
+            "seq_z": 1.0,
+            "seq_p": 0.14643
+          },
+          "rev_comp": -4.7381,
+          "rev_seq": -0.4126
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.3529,
+            "comp_z": 4.54,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.0989,
+            "seq_z": 2.77,
+            "seq_p": 0.0005
+          },
+          "rev_comp": -4.3862,
+          "rev_seq": -0.2155
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.212,
+            "comp_z": 2.45,
+            "comp_p": 0.01049,
+            "seq_gain_bi_minus_uni": 0.5066,
+            "seq_z": -1.3,
+            "seq_p": 0.93153
+          },
+          "rev_comp": -5.2657,
+          "rev_seq": 0.4683
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.521,
+            "comp_z": 4.53,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.23,
+            "seq_z": 0.37,
+            "seq_p": 0.33883
+          },
+          "rev_comp": -4.5996,
+          "rev_seq": -0.3088
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.1699,
+            "comp_z": 2.58,
+            "comp_p": 0.0085,
+            "seq_gain_bi_minus_uni": 0.28,
+            "seq_z": -1.02,
+            "seq_p": 0.84308
+          },
+          "rev_comp": -5.2229,
+          "rev_seq": 0.0919
+        }
+      },
+      "Colless+Hoch": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.5989,
+            "comp_z": 5.62,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2333,
+            "seq_z": 1.12,
+            "seq_p": 0.13393
+          },
+          "rev_comp": -4.753,
+          "rev_seq": -0.4035
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.368,
+            "comp_z": 4.76,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.0926,
+            "seq_z": 2.86,
+            "seq_p": 0.001
+          },
+          "rev_comp": -4.3997,
+          "rev_seq": -0.191
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.2421,
+            "comp_z": 2.4,
+            "comp_p": 0.01299,
+            "seq_gain_bi_minus_uni": 0.5423,
+            "seq_z": -1.33,
+            "seq_p": 0.92954
+          },
+          "rev_comp": -5.3026,
+          "rev_seq": 0.5028
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.5415,
+            "comp_z": 4.57,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2512,
+            "seq_z": 0.15,
+            "seq_p": 0.42829
+          },
+          "rev_comp": -4.621,
+          "rev_seq": -0.3067
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.2149,
+            "comp_z": 2.37,
+            "comp_p": 0.01999,
+            "seq_gain_bi_minus_uni": 0.3222,
+            "seq_z": -1.06,
+            "seq_p": 0.84808
+          },
+          "rev_comp": -5.2543,
+          "rev_seq": 0.1322
+        }
+      },
+      "Colless+Morenz": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.6467,
+            "comp_z": 5.18,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2032,
+            "seq_z": 1.2,
+            "seq_p": 0.10995
+          },
+          "rev_comp": -4.7602,
+          "rev_seq": -0.3833
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.5068,
+            "comp_z": 4.09,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.1658,
+            "seq_z": 2.16,
+            "seq_p": 0.0085
+          },
+          "rev_comp": -4.5127,
+          "rev_seq": -0.2809
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.4846,
+            "comp_z": 1.72,
+            "comp_p": 0.05047,
+            "seq_gain_bi_minus_uni": 0.6667,
+            "seq_z": -1.11,
+            "seq_p": 0.89205
+          },
+          "rev_comp": -5.5293,
+          "rev_seq": 0.6134
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.6222,
+            "comp_z": 3.47,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2237,
+            "seq_z": 0.41,
+            "seq_p": 0.31334
+          },
+          "rev_comp": -4.6191,
+          "rev_seq": -0.273
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.1767,
+            "comp_z": 2.76,
+            "comp_p": 0.007,
+            "seq_gain_bi_minus_uni": 0.2267,
+            "seq_z": -1.22,
+            "seq_p": 0.90855
+          },
+          "rev_comp": -5.239,
+          "rev_seq": 0.1349
+        }
+      },
+      "Cartwright": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.8723,
+            "comp_z": 2.52,
+            "comp_p": 0.01349,
+            "seq_gain_bi_minus_uni": -0.4647,
+            "seq_z": -0.4,
+            "seq_p": 0.64568
+          },
+          "rev_comp": -4.8746,
+          "rev_seq": -0.5085
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.6285,
+            "comp_z": 3.37,
+            "comp_p": 0.001,
+            "seq_gain_bi_minus_uni": -0.1211,
+            "seq_z": 2.36,
+            "seq_p": 0.0065
+          },
+          "rev_comp": -4.7158,
+          "rev_seq": -0.1437
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -5.7051,
+            "comp_z": 1.06,
+            "comp_p": 0.15042,
+            "seq_gain_bi_minus_uni": 1.1308,
+            "seq_z": -0.35,
+            "seq_p": 0.61269
+          },
+          "rev_comp": -5.6807,
+          "rev_seq": 1.187
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.6928,
+            "comp_z": 2.75,
+            "comp_p": 0.005,
+            "seq_gain_bi_minus_uni": -0.3306,
+            "seq_z": -0.59,
+            "seq_p": 0.72164
+          },
+          "rev_comp": -4.6886,
+          "rev_seq": -0.275
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -5.4302,
+            "comp_z": 0.67,
+            "comp_p": 0.22639,
+            "seq_gain_bi_minus_uni": 0.3886,
+            "seq_z": -0.93,
+            "seq_p": 0.81809
+          },
+          "rev_comp": -5.4007,
+          "rev_seq": 0.3808
+        }
+      },
+      "Baalat_Anchors": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.7314,
+            "comp_z": 4.0,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2387,
+            "seq_z": 1.0,
+            "seq_p": 0.17941
+          },
+          "rev_comp": -4.8964,
+          "rev_seq": -0.6357
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.5509,
+            "comp_z": 3.58,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.1222,
+            "seq_z": 2.38,
+            "seq_p": 0.006
+          },
+          "rev_comp": -4.7052,
+          "rev_seq": -0.2183
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -5.9618,
+            "comp_z": 0.33,
+            "comp_p": 0.34233,
+            "seq_gain_bi_minus_uni": 1.3589,
+            "seq_z": 0.02,
+            "seq_p": 0.46127
+          },
+          "rev_comp": -5.9743,
+          "rev_seq": 1.4287
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -4.6367,
+            "comp_z": 3.31,
+            "comp_p": 0.0015,
+            "seq_gain_bi_minus_uni": -0.3337,
+            "seq_z": -0.61,
+            "seq_p": 0.71714
+          },
+          "rev_comp": -4.6526,
+          "rev_seq": -0.31
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 648,
+            "n_bigrams": 582,
+            "n_trigrams": 519,
+            "n_types": 67,
+            "comp_score": -5.4965,
+            "comp_z": 0.08,
+            "comp_p": 0.42029,
+            "seq_gain_bi_minus_uni": 0.8086,
+            "seq_z": -0.15,
+            "seq_p": 0.53573
+          },
+          "rev_comp": -5.519,
+          "rev_seq": 0.8
+        }
+      },
+      "Colless+MaederHints": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.7242,
+            "comp_z": 3.95,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.285,
+            "seq_z": 0.76,
+            "seq_p": 0.21089
+          },
+          "rev_comp": -4.7372,
+          "rev_seq": -0.3817
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.4824,
+            "comp_z": 3.69,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.1238,
+            "seq_z": 2.37,
+            "seq_p": 0.0025
+          },
+          "rev_comp": -4.4886,
+          "rev_seq": -0.234
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.4671,
+            "comp_z": 1.61,
+            "comp_p": 0.06047,
+            "seq_gain_bi_minus_uni": 0.6459,
+            "seq_z": -1.05,
+            "seq_p": 0.85207
+          },
+          "rev_comp": -5.5452,
+          "rev_seq": 0.6221
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -4.5804,
+            "comp_z": 3.77,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2332,
+            "seq_z": 0.27,
+            "seq_p": 0.38031
+          },
+          "rev_comp": -4.6217,
+          "rev_seq": -0.3237
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 638,
+            "n_bigrams": 565,
+            "n_trigrams": 496,
+            "n_types": 61,
+            "comp_score": -5.1199,
+            "comp_z": 2.89,
+            "comp_p": 0.009,
+            "seq_gain_bi_minus_uni": -0.0264,
+            "seq_z": -1.56,
+            "seq_p": 0.96102
+          },
+          "rev_comp": -5.1039,
+          "rev_seq": -0.0057
+        }
+      }
+    },
+    "HeldOut_12_Dunand": {
+      "Colless": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.8213,
+            "comp_z": 2.97,
+            "comp_p": 0.0045,
+            "seq_gain_bi_minus_uni": -0.5248,
+            "seq_z": -0.49,
+            "seq_p": 0.67516
+          },
+          "rev_comp": -4.8132,
+          "rev_seq": -0.3828
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.5809,
+            "comp_z": 3.55,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.2311,
+            "seq_z": 1.11,
+            "seq_p": 0.12694
+          },
+          "rev_comp": -4.384,
+          "rev_seq": -0.0561
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.5619,
+            "comp_z": 1.4,
+            "comp_p": 0.09995,
+            "seq_gain_bi_minus_uni": 0.8271,
+            "seq_z": -0.68,
+            "seq_p": 0.70165
+          },
+          "rev_comp": -5.4581,
+          "rev_seq": 0.9034
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.619,
+            "comp_z": 3.4,
+            "comp_p": 0.001,
+            "seq_gain_bi_minus_uni": -0.4434,
+            "seq_z": -1.0,
+            "seq_p": 0.84858
+          },
+          "rev_comp": -4.5621,
+          "rev_seq": -0.2371
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.1991,
+            "comp_z": 2.51,
+            "comp_p": 0.01299,
+            "seq_gain_bi_minus_uni": -0.0688,
+            "seq_z": -1.46,
+            "seq_p": 0.96402
+          },
+          "rev_comp": -5.1518,
+          "rev_seq": 0.1046
+        }
+      },
+      "Colless+Hoch": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.8372,
+            "comp_z": 2.92,
+            "comp_p": 0.005,
+            "seq_gain_bi_minus_uni": -0.5175,
+            "seq_z": -0.47,
+            "seq_p": 0.65517
+          },
+          "rev_comp": -4.8194,
+          "rev_seq": -0.4792
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.6627,
+            "comp_z": 3.07,
+            "comp_p": 0.001,
+            "seq_gain_bi_minus_uni": -0.2144,
+            "seq_z": 1.15,
+            "seq_p": 0.12044
+          },
+          "rev_comp": -4.4865,
+          "rev_seq": -0.1167
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.6548,
+            "comp_z": 1.21,
+            "comp_p": 0.12094,
+            "seq_gain_bi_minus_uni": 0.9436,
+            "seq_z": -0.59,
+            "seq_p": 0.66717
+          },
+          "rev_comp": -5.5305,
+          "rev_seq": 1.0423
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.6607,
+            "comp_z": 2.97,
+            "comp_p": 0.0045,
+            "seq_gain_bi_minus_uni": -0.4873,
+            "seq_z": -1.37,
+            "seq_p": 0.93403
+          },
+          "rev_comp": -4.6608,
+          "rev_seq": -0.3675
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.2566,
+            "comp_z": 1.97,
+            "comp_p": 0.03948,
+            "seq_gain_bi_minus_uni": 0.049,
+            "seq_z": -1.29,
+            "seq_p": 0.92004
+          },
+          "rev_comp": -5.302,
+          "rev_seq": 0.1111
+        }
+      },
+      "Colless+Morenz": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.8935,
+            "comp_z": 2.15,
+            "comp_p": 0.02299,
+            "seq_gain_bi_minus_uni": -0.5051,
+            "seq_z": -0.38,
+            "seq_p": 0.63118
+          },
+          "rev_comp": -4.8597,
+          "rev_seq": -0.4193
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.7119,
+            "comp_z": 2.73,
+            "comp_p": 0.004,
+            "seq_gain_bi_minus_uni": -0.2764,
+            "seq_z": 0.7,
+            "seq_p": 0.23838
+          },
+          "rev_comp": -4.4588,
+          "rev_seq": -0.0895
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.765,
+            "comp_z": 0.76,
+            "comp_p": 0.23288,
+            "seq_gain_bi_minus_uni": 1.0699,
+            "seq_z": -0.41,
+            "seq_p": 0.57471
+          },
+          "rev_comp": -5.5842,
+          "rev_seq": 1.2843
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -4.6307,
+            "comp_z": 3.17,
+            "comp_p": 0.0035,
+            "seq_gain_bi_minus_uni": -0.3888,
+            "seq_z": -0.68,
+            "seq_p": 0.74613
+          },
+          "rev_comp": -4.5423,
+          "rev_seq": -0.2021
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 386,
+            "n_bigrams": 247,
+            "n_trigrams": 153,
+            "n_types": 51,
+            "comp_score": -5.2185,
+            "comp_z": 2.12,
+            "comp_p": 0.03048,
+            "seq_gain_bi_minus_uni": 0.0671,
+            "seq_z": -1.23,
+            "seq_p": 0.90405
+          },
+          "rev_comp": -5.161,
+          "rev_seq": 0.295
+        }
+      },
+      "Cartwright": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.8641,
+            "comp_z": 2.3,
+            "comp_p": 0.01749,
+            "seq_gain_bi_minus_uni": -0.3854,
+            "seq_z": 0.09,
+            "seq_p": 0.44378
+          },
+          "rev_comp": -4.9552,
+          "rev_seq": -0.5445
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.658,
+            "comp_z": 3.01,
+            "comp_p": 0.003,
+            "seq_gain_bi_minus_uni": -0.1924,
+            "seq_z": 1.37,
+            "seq_p": 0.08296
+          },
+          "rev_comp": -4.732,
+          "rev_seq": -0.1397
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -5.9065,
+            "comp_z": 0.4,
+            "comp_p": 0.32434,
+            "seq_gain_bi_minus_uni": 1.1508,
+            "seq_z": -0.32,
+            "seq_p": 0.58621
+          },
+          "rev_comp": -5.8945,
+          "rev_seq": 1.0852
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.7574,
+            "comp_z": 1.67,
+            "comp_p": 0.05947,
+            "seq_gain_bi_minus_uni": -0.4169,
+            "seq_z": -1.08,
+            "seq_p": 0.86007
+          },
+          "rev_comp": -4.7914,
+          "rev_seq": -0.3167
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -5.4537,
+            "comp_z": 0.39,
+            "comp_p": 0.31484,
+            "seq_gain_bi_minus_uni": 0.1059,
+            "seq_z": -1.38,
+            "seq_p": 0.93153
+          },
+          "rev_comp": -5.4951,
+          "rev_seq": 0.111
+        }
+      },
+      "Baalat_Anchors": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.8366,
+            "comp_z": 2.55,
+            "comp_p": 0.008,
+            "seq_gain_bi_minus_uni": -0.3614,
+            "seq_z": 0.24,
+            "seq_p": 0.38681
+          },
+          "rev_comp": -4.9135,
+          "rev_seq": -0.6342
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.6359,
+            "comp_z": 3.11,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.1878,
+            "seq_z": 1.42,
+            "seq_p": 0.07996
+          },
+          "rev_comp": -4.7196,
+          "rev_seq": -0.1784
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -6.1266,
+            "comp_z": -0.24,
+            "comp_p": 0.56122,
+            "seq_gain_bi_minus_uni": 1.3183,
+            "seq_z": -0.07,
+            "seq_p": 0.48726
+          },
+          "rev_comp": -6.1597,
+          "rev_seq": 1.347
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -4.6628,
+            "comp_z": 2.62,
+            "comp_p": 0.0095,
+            "seq_gain_bi_minus_uni": -0.3241,
+            "seq_z": -0.33,
+            "seq_p": 0.62319
+          },
+          "rev_comp": -4.7462,
+          "rev_seq": -0.3133
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 392,
+            "n_bigrams": 255,
+            "n_trigrams": 160,
+            "n_types": 54,
+            "comp_score": -5.5587,
+            "comp_z": -0.34,
+            "comp_p": 0.6037,
+            "seq_gain_bi_minus_uni": 0.2578,
+            "seq_z": -1.07,
+            "seq_p": 0.86007
+          },
+          "rev_comp": -5.5785,
+          "rev_seq": 0.3317
+        }
+      },
+      "Colless+MaederHints": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 389,
+            "n_bigrams": 249,
+            "n_trigrams": 153,
+            "n_types": 52,
+            "comp_score": -4.7924,
+            "comp_z": 3.5,
+            "comp_p": 0.0025,
+            "seq_gain_bi_minus_uni": -0.4348,
+            "seq_z": -0.02,
+            "seq_p": 0.45827
+          },
+          "rev_comp": -4.852,
+          "rev_seq": -0.388
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 389,
+            "n_bigrams": 249,
+            "n_trigrams": 153,
+            "n_types": 52,
+            "comp_score": -4.6941,
+            "comp_z": 2.97,
+            "comp_p": 0.002,
+            "seq_gain_bi_minus_uni": -0.2622,
+            "seq_z": 0.88,
+            "seq_p": 0.1944
+          },
+          "rev_comp": -4.5957,
+          "rev_seq": -0.1484
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 389,
+            "n_bigrams": 249,
+            "n_trigrams": 153,
+            "n_types": 52,
+            "comp_score": -5.8658,
+            "comp_z": 0.48,
+            "comp_p": 0.30285,
+            "seq_gain_bi_minus_uni": 1.0406,
+            "seq_z": -0.44,
+            "seq_p": 0.61719
+          },
+          "rev_comp": -5.7428,
+          "rev_seq": 1.1169
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 389,
+            "n_bigrams": 249,
+            "n_trigrams": 153,
+            "n_types": 52,
+            "comp_score": -4.6936,
+            "comp_z": 2.51,
+            "comp_p": 0.01299,
+            "seq_gain_bi_minus_uni": -0.5065,
+            "seq_z": -1.46,
+            "seq_p": 0.93403
+          },
+          "rev_comp": -4.6251,
+          "rev_seq": -0.3366
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 389,
+            "n_bigrams": 249,
+            "n_trigrams": 153,
+            "n_types": 52,
+            "comp_score": -5.1062,
+            "comp_z": 3.18,
+            "comp_p": 0.0045,
+            "seq_gain_bi_minus_uni": -0.2294,
+            "seq_z": -1.72,
+            "seq_p": 0.98101
+          },
+          "rev_comp": -5.0408,
+          "rev_seq": -0.1019
+        }
+      }
+    },
+    "HeldOut_11_excl_a": {
+      "Colless": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.8919,
+            "comp_z": 2.27,
+            "comp_p": 0.01899,
+            "seq_gain_bi_minus_uni": -0.5527,
+            "seq_z": -0.62,
+            "seq_p": 0.73113
+          },
+          "rev_comp": -4.8213,
+          "rev_seq": -0.3735
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.6128,
+            "comp_z": 3.45,
+            "comp_p": 0.0005,
+            "seq_gain_bi_minus_uni": -0.249,
+            "seq_z": 0.87,
+            "seq_p": 0.18191
+          },
+          "rev_comp": -4.4252,
+          "rev_seq": -0.0196
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -5.8801,
+            "comp_z": 0.61,
+            "comp_p": 0.25887,
+            "seq_gain_bi_minus_uni": 0.9786,
+            "seq_z": -0.54,
+            "seq_p": 0.65317
+          },
+          "rev_comp": -5.7509,
+          "rev_seq": 1.0013
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.6744,
+            "comp_z": 2.71,
+            "comp_p": 0.01099,
+            "seq_gain_bi_minus_uni": -0.4238,
+            "seq_z": -0.93,
+            "seq_p": 0.82559
+          },
+          "rev_comp": -4.5456,
+          "rev_seq": -0.1606
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -5.1891,
+            "comp_z": 2.56,
+            "comp_p": 0.01399,
+            "seq_gain_bi_minus_uni": 0.0117,
+            "seq_z": -1.42,
+            "seq_p": 0.95052
+          },
+          "rev_comp": -5.1165,
+          "rev_seq": 0.382
+        }
+      },
+      "Colless+Hoch": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.9153,
+            "comp_z": 2.04,
+            "comp_p": 0.03398,
+            "seq_gain_bi_minus_uni": -0.5427,
+            "seq_z": -0.54,
+            "seq_p": 0.69915
+          },
+          "rev_comp": -4.8272,
+          "rev_seq": -0.5068
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.731,
+            "comp_z": 2.91,
+            "comp_p": 0.003,
+            "seq_gain_bi_minus_uni": -0.2282,
+            "seq_z": 0.91,
+            "seq_p": 0.17841
+          },
+          "rev_comp": -4.5714,
+          "rev_seq": -0.1055
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -6.0078,
+            "comp_z": 0.12,
+            "comp_p": 0.42229,
+            "seq_gain_bi_minus_uni": 1.1287,
+            "seq_z": -0.35,
+            "seq_p": 0.56672
+          },
+          "rev_comp": -5.8491,
+          "rev_seq": 1.1822
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.7303,
+            "comp_z": 2.11,
+            "comp_p": 0.02699,
+            "seq_gain_bi_minus_uni": -0.4876,
+            "seq_z": -1.27,
+            "seq_p": 0.91654
+          },
+          "rev_comp": -4.6826,
+          "rev_seq": -0.344
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -5.2665,
+            "comp_z": 1.95,
+            "comp_p": 0.04348,
+            "seq_gain_bi_minus_uni": 0.1649,
+            "seq_z": -1.18,
+            "seq_p": 0.89955
+          },
+          "rev_comp": -5.3268,
+          "rev_seq": 0.3818
+        }
+      },
+      "Colless+Morenz": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.9352,
+            "comp_z": 1.78,
+            "comp_p": 0.05147,
+            "seq_gain_bi_minus_uni": -0.5555,
+            "seq_z": -0.62,
+            "seq_p": 0.73113
+          },
+          "rev_comp": -4.8509,
+          "rev_seq": -0.4476
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.765,
+            "comp_z": 2.51,
+            "comp_p": 0.0055,
+            "seq_gain_bi_minus_uni": -0.2772,
+            "seq_z": 0.65,
+            "seq_p": 0.26737
+          },
+          "rev_comp": -4.4174,
+          "rev_seq": -0.0304
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -6.0232,
+            "comp_z": 0.06,
+            "comp_p": 0.44178,
+            "seq_gain_bi_minus_uni": 1.2852,
+            "seq_z": -0.15,
+            "seq_p": 0.48276
+          },
+          "rev_comp": -5.7963,
+          "rev_seq": 1.4825
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -4.6642,
+            "comp_z": 2.69,
+            "comp_p": 0.007,
+            "seq_gain_bi_minus_uni": -0.3566,
+            "seq_z": -0.47,
+            "seq_p": 0.66317
+          },
+          "rev_comp": -4.5343,
+          "rev_seq": -0.1952
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 289,
+            "n_bigrams": 179,
+            "n_trigrams": 104,
+            "n_types": 50,
+            "comp_score": -5.2716,
+            "comp_z": 1.76,
+            "comp_p": 0.05447,
+            "seq_gain_bi_minus_uni": 0.1278,
+            "seq_z": -1.24,
+            "seq_p": 0.91304
+          },
+          "rev_comp": -5.1506,
+          "rev_seq": 0.5219
+        }
+      },
+      "Cartwright": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.8768,
+            "comp_z": 2.05,
+            "comp_p": 0.02799,
+            "seq_gain_bi_minus_uni": -0.3085,
+            "seq_z": 0.42,
+            "seq_p": 0.33033
+          },
+          "rev_comp": -4.8707,
+          "rev_seq": -0.4419
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.6243,
+            "comp_z": 2.95,
+            "comp_p": 0.0035,
+            "seq_gain_bi_minus_uni": -0.1512,
+            "seq_z": 1.47,
+            "seq_p": 0.06047
+          },
+          "rev_comp": -4.6825,
+          "rev_seq": -0.106
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -5.8689,
+            "comp_z": 0.49,
+            "comp_p": 0.29735,
+            "seq_gain_bi_minus_uni": 1.1694,
+            "seq_z": -0.3,
+            "seq_p": 0.56922
+          },
+          "rev_comp": -5.9079,
+          "rev_seq": 1.1312
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.7901,
+            "comp_z": 1.17,
+            "comp_p": 0.13043,
+            "seq_gain_bi_minus_uni": -0.4142,
+            "seq_z": -0.98,
+            "seq_p": 0.83508
+          },
+          "rev_comp": -4.7972,
+          "rev_seq": -0.2915
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -5.4177,
+            "comp_z": 0.59,
+            "comp_p": 0.25387,
+            "seq_gain_bi_minus_uni": -0.1369,
+            "seq_z": -1.72,
+            "seq_p": 0.97701
+          },
+          "rev_comp": -5.4727,
+          "rev_seq": -0.1494
+        }
+      },
+      "Baalat_Anchors": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.8384,
+            "comp_z": 2.35,
+            "comp_p": 0.01449,
+            "seq_gain_bi_minus_uni": -0.4025,
+            "seq_z": -0.02,
+            "seq_p": 0.48976
+          },
+          "rev_comp": -4.8997,
+          "rev_seq": -0.5925
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.5803,
+            "comp_z": 3.25,
+            "comp_p": 0.001,
+            "seq_gain_bi_minus_uni": -0.1948,
+            "seq_z": 1.23,
+            "seq_p": 0.10145
+          },
+          "rev_comp": -4.689,
+          "rev_seq": -0.1413
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -6.0709,
+            "comp_z": -0.07,
+            "comp_p": 0.48776,
+            "seq_gain_bi_minus_uni": 1.3969,
+            "seq_z": 0.06,
+            "seq_p": 0.42729
+          },
+          "rev_comp": -6.1866,
+          "rev_seq": 1.4322
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -4.7461,
+            "comp_z": 1.65,
+            "comp_p": 0.06497,
+            "seq_gain_bi_minus_uni": -0.3842,
+            "seq_z": -0.67,
+            "seq_p": 0.75712
+          },
+          "rev_comp": -4.7327,
+          "rev_seq": -0.2823
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 295,
+            "n_bigrams": 187,
+            "n_trigrams": 111,
+            "n_types": 53,
+            "comp_score": -5.5218,
+            "comp_z": -0.09,
+            "comp_p": 0.49625,
+            "seq_gain_bi_minus_uni": -0.1468,
+            "seq_z": -1.61,
+            "seq_p": 0.96302
+          },
+          "rev_comp": -5.5646,
+          "rev_seq": -0.1015
+        }
+      },
+      "Colless+MaederHints": {
+        "Phoenician": {
+          "fwd": {
+            "n_tokens": 292,
+            "n_bigrams": 181,
+            "n_trigrams": 104,
+            "n_types": 51,
+            "comp_score": -4.8948,
+            "comp_z": 2.23,
+            "comp_p": 0.02199,
+            "seq_gain_bi_minus_uni": -0.4307,
+            "seq_z": -0.04,
+            "seq_p": 0.48126
+          },
+          "rev_comp": -4.8992,
+          "rev_seq": -0.4034
+        },
+        "Ugaritic": {
+          "fwd": {
+            "n_tokens": 292,
+            "n_bigrams": 181,
+            "n_trigrams": 104,
+            "n_types": 51,
+            "comp_score": -4.6964,
+            "comp_z": 2.92,
+            "comp_p": 0.0025,
+            "seq_gain_bi_minus_uni": -0.2741,
+            "seq_z": 0.71,
+            "seq_p": 0.23138
+          },
+          "rev_comp": -4.6191,
+          "rev_seq": -0.1252
+        },
+        "Hebrew": {
+          "fwd": {
+            "n_tokens": 292,
+            "n_bigrams": 181,
+            "n_trigrams": 104,
+            "n_types": 51,
+            "comp_score": -6.1645,
+            "comp_z": -0.38,
+            "comp_p": 0.61769,
+            "seq_gain_bi_minus_uni": 1.2482,
+            "seq_z": -0.19,
+            "seq_p": 0.52974
+          },
+          "rev_comp": -5.9587,
+          "rev_seq": 1.2535
+        },
+        "Hurrian": {
+          "fwd": {
+            "n_tokens": 292,
+            "n_bigrams": 181,
+            "n_trigrams": 104,
+            "n_types": 51,
+            "comp_score": -4.7381,
+            "comp_z": 1.95,
+            "comp_p": 0.03548,
+            "seq_gain_bi_minus_uni": -0.496,
+            "seq_z": -1.35,
+            "seq_p": 0.92804
+          },
+          "rev_comp": -4.6546,
+          "rev_seq": -0.3065
+        },
+        "Middle_Egyptian": {
+          "fwd": {
+            "n_tokens": 292,
+            "n_bigrams": 181,
+            "n_trigrams": 104,
+            "n_types": 51,
+            "comp_score": -5.136,
+            "comp_z": 2.87,
+            "comp_p": 0.007,
+            "seq_gain_bi_minus_uni": -0.2157,
+            "seq_z": -1.76,
+            "seq_p": 0.98551
+          },
+          "rev_comp": -5.0315,
+          "rev_seq": 0.1518
+        }
+      }
+    }
+  },
+  "epigraphic_word_divider_test": {
+    "n_carved_words_len_ge2": 21,
+    "keys": {
+      "Colless": {
+        "stats": {
+          "NWS_Combined": {
+            "hits": 5,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 3.29,
+            "p_perm": 0.17641
+          },
+          "Phoenician": {
+            "hits": 3,
+            "total_mapped_words": 11,
+            "rev_hits": 2,
+            "null_mean": 0.64,
+            "p_perm": 0.01299
+          },
+          "Ugaritic_f2": {
+            "hits": 5,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 2.14,
+            "p_perm": 0.01899
+          },
+          "Middle_Egyptian": {
+            "hits": 0,
+            "total_mapped_words": 11,
+            "rev_hits": 1,
+            "null_mean": 0.46,
+            "p_perm": 1.0
+          },
+          "Hurrian": {
+            "hits": 1,
+            "total_mapped_words": 11,
+            "rev_hits": 2,
+            "null_mean": 0.41,
+            "p_perm": 0.35282
+          }
+        },
+        "decoded_words": [
+          {
+            "loc": "b:2",
+            "len": 2,
+            "cons": "nm",
+            "colless_cv": "ni-ma",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 2,
+            "cons": "lp",
+            "colless_cv": "la-pi",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 4,
+            "cons": "kybs",
+            "colless_cv": "ka-yi-bu-sa",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:6",
+            "len": 2,
+            "cons": "'l",
+            "colless_cv": "'i-la",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:1",
+            "len": 5,
+            "cons": "ḥ'mtt",
+            "colless_cv": "h.u-'i-m-ta-ti",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 4,
+            "cons": "rḥbk",
+            "colless_cv": "ra-h.u-bu-ka",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 3,
+            "cons": "tmt",
+            "colless_cv": "ta-m-ta",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:5",
+            "len": 2,
+            "cons": "mk",
+            "colless_cv": "mi-ku",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:6",
+            "len": 3,
+            "cons": "kpṭ",
+            "colless_cv": "ka-pa-t.u",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "mkṭw",
+            "colless_cv": "mi-ku-t.u-wu",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 3,
+            "cons": "mḥš",
+            "colless_cv": "m-h.u-shu",
+            "in_NWS": false
+          }
+        ]
+      },
+      "Colless+Hoch": {
+        "stats": {
+          "NWS_Combined": {
+            "hits": 4,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 3.31,
+            "p_perm": 0.44278
+          },
+          "Phoenician": {
+            "hits": 2,
+            "total_mapped_words": 11,
+            "rev_hits": 3,
+            "null_mean": 0.66,
+            "p_perm": 0.13093
+          },
+          "Ugaritic_f2": {
+            "hits": 4,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 2.2,
+            "p_perm": 0.13243
+          },
+          "Middle_Egyptian": {
+            "hits": 0,
+            "total_mapped_words": 11,
+            "rev_hits": 1,
+            "null_mean": 0.45,
+            "p_perm": 1.0
+          },
+          "Hurrian": {
+            "hits": 1,
+            "total_mapped_words": 11,
+            "rev_hits": 1,
+            "null_mean": 0.39,
+            "p_perm": 0.33333
+          }
+        },
+        "decoded_words": [
+          {
+            "loc": "b:2",
+            "len": 2,
+            "cons": "nm",
+            "colless_cv": "ni-ma",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 2,
+            "cons": "lʿ",
+            "colless_cv": "la-pi",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:3",
+            "len": 4,
+            "cons": "kybs",
+            "colless_cv": "ka-yi-bu-sa",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:6",
+            "len": 2,
+            "cons": "'l",
+            "colless_cv": "'i-la",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:1",
+            "len": 5,
+            "cons": "ḥ'mtt",
+            "colless_cv": "h.u-'i-m-ta-ti",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 4,
+            "cons": "rḥbk",
+            "colless_cv": "ra-h.u-bu-ka",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 3,
+            "cons": "kmt",
+            "colless_cv": "ta-m-ta",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:5",
+            "len": 2,
+            "cons": "mk",
+            "colless_cv": "mi-ku",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:6",
+            "len": 3,
+            "cons": "kpṭ",
+            "colless_cv": "ka-pa-t.u",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "mkṭw",
+            "colless_cv": "mi-ku-t.u-wu",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 3,
+            "cons": "mḥš",
+            "colless_cv": "m-h.u-shu",
+            "in_NWS": false
+          }
+        ]
+      },
+      "Colless+Morenz": {
+        "stats": {
+          "NWS_Combined": {
+            "hits": 5,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 3.29,
+            "p_perm": 0.17041
+          },
+          "Phoenician": {
+            "hits": 2,
+            "total_mapped_words": 11,
+            "rev_hits": 3,
+            "null_mean": 0.63,
+            "p_perm": 0.12394
+          },
+          "Ugaritic_f2": {
+            "hits": 4,
+            "total_mapped_words": 11,
+            "rev_hits": 5,
+            "null_mean": 2.16,
+            "p_perm": 0.11294
+          },
+          "Middle_Egyptian": {
+            "hits": 0,
+            "total_mapped_words": 11,
+            "rev_hits": 1,
+            "null_mean": 0.46,
+            "p_perm": 1.0
+          },
+          "Hurrian": {
+            "hits": 1,
+            "total_mapped_words": 11,
+            "rev_hits": 1,
+            "null_mean": 0.37,
+            "p_perm": 0.31734
+          }
+        },
+        "decoded_words": [
+          {
+            "loc": "b:2",
+            "len": 2,
+            "cons": "nm",
+            "colless_cv": "ni-ma",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 2,
+            "cons": "lq",
+            "colless_cv": "la-pi",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 4,
+            "cons": "kšss",
+            "colless_cv": "ka-yi-bu-sa",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:6",
+            "len": 2,
+            "cons": "'l",
+            "colless_cv": "'i-la",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:1",
+            "len": 5,
+            "cons": "ḥ'mtt",
+            "colless_cv": "h.u-'i-m-ta-ti",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 4,
+            "cons": "rḥsk",
+            "colless_cv": "ra-h.u-bu-ka",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 3,
+            "cons": "tmt",
+            "colless_cv": "ta-m-ta",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:5",
+            "len": 2,
+            "cons": "mk",
+            "colless_cv": "mi-ku",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:6",
+            "len": 3,
+            "cons": "kpṭ",
+            "colless_cv": "ka-pa-t.u",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "mkṭl",
+            "colless_cv": "mi-ku-t.u-wu",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 3,
+            "cons": "mḥš",
+            "colless_cv": "m-h.u-shu",
+            "in_NWS": false
+          }
+        ]
+      },
+      "Cartwright": {
+        "stats": {
+          "NWS_Combined": {
+            "hits": 4,
+            "total_mapped_words": 13,
+            "rev_hits": 5,
+            "null_mean": 3.25,
+            "p_perm": 0.41929
+          },
+          "Phoenician": {
+            "hits": 2,
+            "total_mapped_words": 13,
+            "rev_hits": 1,
+            "null_mean": 0.67,
+            "p_perm": 0.13593
+          },
+          "Ugaritic_f2": {
+            "hits": 3,
+            "total_mapped_words": 13,
+            "rev_hits": 5,
+            "null_mean": 2.18,
+            "p_perm": 0.36682
+          },
+          "Middle_Egyptian": {
+            "hits": 1,
+            "total_mapped_words": 13,
+            "rev_hits": 0,
+            "null_mean": 0.5,
+            "p_perm": 0.41129
+          },
+          "Hurrian": {
+            "hits": 0,
+            "total_mapped_words": 13,
+            "rev_hits": 1,
+            "null_mean": 0.38,
+            "p_perm": 1.0
+          }
+        },
+        "decoded_words": [
+          {
+            "loc": "b:2",
+            "len": 2,
+            "cons": "wh",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 2,
+            "cons": "rʿ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:3",
+            "len": 4,
+            "cons": "bwpd",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:6",
+            "len": 2,
+            "cons": "šr",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:1",
+            "len": 5,
+            "cons": "sšklḥ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 4,
+            "cons": "rspb",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 3,
+            "cons": "tkl",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:5",
+            "len": 2,
+            "cons": "db",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "štkk",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 3,
+            "cons": "bṣḥ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "dbḥw",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 3,
+            "cons": "ksb",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 5,
+            "cons": "grbtk",
+            "colless_cv": "",
+            "in_NWS": false
+          }
+        ]
+      },
+      "Baalat_Anchors": {
+        "stats": {
+          "NWS_Combined": {
+            "hits": 4,
+            "total_mapped_words": 13,
+            "rev_hits": 5,
+            "null_mean": 3.26,
+            "p_perm": 0.41979
+          },
+          "Phoenician": {
+            "hits": 2,
+            "total_mapped_words": 13,
+            "rev_hits": 1,
+            "null_mean": 0.68,
+            "p_perm": 0.13143
+          },
+          "Ugaritic_f2": {
+            "hits": 3,
+            "total_mapped_words": 13,
+            "rev_hits": 5,
+            "null_mean": 2.17,
+            "p_perm": 0.37081
+          },
+          "Middle_Egyptian": {
+            "hits": 1,
+            "total_mapped_words": 13,
+            "rev_hits": 0,
+            "null_mean": 0.47,
+            "p_perm": 0.4003
+          },
+          "Hurrian": {
+            "hits": 0,
+            "total_mapped_words": 13,
+            "rev_hits": 1,
+            "null_mean": 0.36,
+            "p_perm": 1.0
+          }
+        },
+        "decoded_words": [
+          {
+            "loc": "b:2",
+            "len": 2,
+            "cons": "wh",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "b:3",
+            "len": 2,
+            "cons": "rʿ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:3",
+            "len": 4,
+            "cons": "bʿbd",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "b:6",
+            "len": 2,
+            "cons": "šr",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:1",
+            "len": 5,
+            "cons": "sšklḥ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 4,
+            "cons": "rsbb",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:3",
+            "len": 3,
+            "cons": "tkl",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:5",
+            "len": 2,
+            "cons": "db",
+            "colless_cv": "",
+            "in_NWS": true
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "štkk",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 3,
+            "cons": "bṣḥ",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:6",
+            "len": 4,
+            "cons": "dbḥw",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 3,
+            "cons": "ksb",
+            "colless_cv": "",
+            "in_NWS": false
+          },
+          {
+            "loc": "i:9",
+            "len": 5,
+            "cons": "grbtg",
+            "colless_cv": "",
+            "in_NWS": false
+          }
+        ]
+      }
+    }
+  },
+  "colless_full_cv_test": {
+    "Explored_c+d": {
+      "mapped_types": 49,
+      "tokens": 567,
+      "bigrams": 450,
+      "obs_bi": -7.5558,
+      "null_bi_mean": -7.604,
+      "p_bi": 0.28586,
+      "obs_seq_gain": -0.3042,
+      "null_seq_mean": -0.0744,
+      "p_seq": 0.81109
+    },
+    "HeldOut_Dunand_12": {
+      "mapped_types": 41,
+      "tokens": 337,
+      "bigrams": 192,
+      "obs_bi": -7.6427,
+      "null_bi_mean": -7.5828,
+      "p_bi": 0.75212,
+      "obs_seq_gain": -0.5394,
+      "null_seq_mean": -0.0676,
+      "p_seq": 0.98051
+    }
+  }
+}

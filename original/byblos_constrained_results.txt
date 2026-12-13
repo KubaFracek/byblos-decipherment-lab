@@ -1,0 +1,16 @@
+Phoenician
+d->c fit -4.01464 heldout -4.23743 fixed baseline -4.43193 test range -4.419 -4.20838
+c->d fit -3.86772 heldout -4.41595 fixed baseline -4.5881 test range -4.53107 -4.38146
+agreement free all 5 69 common free 3 35
+b g t m b ʿ l t g b l
+ʿ d b m š l t ʿ d b ḥ n
+d b m š l t l t k g n b
+ʿ l g t n g b l t b b ʿ
+Ugaritic
+d->c fit -4.11057 heldout -4.31588 fixed baseline -4.54547 test range -4.46187 -4.30314
+c->d fit -3.82685 heldout -4.51 fixed baseline -4.65706 test range -4.60242 -4.45747
+agreement free all 5 69 common free 2 35
+m g m r b ʿ l m g b k
+h r b ' ' l m h r b d m
+b m ' ' l m l m w g n m
+m l b t n g b l t m b ʿ

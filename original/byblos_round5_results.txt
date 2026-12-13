@@ -1,0 +1,63 @@
+ICONOGRAPHIC ANCHORS
+{'A12': 'ʿ', 'D3': 'b', 'D5': 'd', 'A10': 'n', 'E1': 'b', 'E3': 'ʿ', 'E19': 'g', 'E6': 'l', 'F6': 'd', 'G6': 'k', 'D4': 't', 'A16': 'r', 'B3': 's'}
+{'D3': 'b', 'D5': 'ḥ', 'B5': 'k', 'E20': 'l', 'C2': 'm', 'A10': 'n', 'A12': 'ʿ', 'A16': 'r', 'A15': 'š', 'G17': 't', 'B9': 's', 'E3': 'q'}
+
+ Phoenician
+Cartwright [-4.63726, -4.65674]
+Baalat [-4.43317, -4.58967]
+Colless [-4.47873, -4.4597]
+Cartwright+Hoch [-4.73032, -4.65994]
+Cartwright+Morenz [-4.67973, -4.65041]
+Colless+Hoch [-4.4608, -4.44058]
+Colless+Morenz [-4.50654, -4.45394]
+anchor Cartwright Cartwright+Hoch changed 7 delta -0.04813 p 0.2103
+anchor Colless Colless+Hoch changed 3 delta 0.01852 p 0.1509
+anchor Cartwright Cartwright+Morenz changed 8 delta -0.01807 p 0.2696
+anchor Colless Colless+Morenz changed 4 delta -0.01102 p 0.2093
+
+ Ugaritic
+Cartwright [-4.68, -4.7178]
+Baalat [-4.53682, -4.6685]
+Colless [-4.49724, -4.42193]
+Cartwright+Hoch [-4.69402, -4.69956]
+Cartwright+Morenz [-4.6864, -4.68097]
+Colless+Hoch [-4.49736, -4.42589]
+Colless+Morenz [-4.52122, -4.44362]
+anchor Cartwright Cartwright+Hoch changed 7 delta 0.00211 p 0.1869
+anchor Colless Colless+Hoch changed 3 delta -0.00204 p 0.3292
+anchor Cartwright Cartwright+Morenz changed 8 delta 0.01521 p 0.2009
+anchor Colless Colless+Morenz changed 4 delta -0.02283 p 0.7041
+
+LEX Phoenician dictionary 96 true control (-3.901924894074244, 0.4980694980694981) reverse (-4.874193223783666, 0.21235521235521235)
+Cartwright [((-5.2958, 0.0813), (-5.3464, 0.0574)), ((-5.2974, 0.067), (-5.3151, 0.0759))]
+Baalat [((-4.8471, 0.2249), (-5.2968, 0.0766)), ((-5.1593, 0.1228), (-5.3035, 0.0804))]
+Colless [((-5.1327, 0.1388), (-5.0767, 0.1435)), ((-5.0372, 0.1562), (-5.0894, 0.1496))]
+Cartwright+Hoch [((-5.1853, 0.1196), (-5.3105, 0.067)), ((-5.2081, 0.1138), (-5.2376, 0.1004))]
+Cartwright+Morenz [((-5.1974, 0.1196), (-5.3216, 0.067)), ((-5.3208, 0.0603), (-5.2312, 0.1071))]
+Colless+Hoch [((-5.1327, 0.1388), (-5.1056, 0.134)), ((-4.9927, 0.1719), (-5.0639, 0.1629))]
+Colless+Morenz [((-5.1444, 0.1292), (-5.0767, 0.1435)), ((-5.014, 0.1652), (-5.0894, 0.1496))]
+
+LEX Ugaritic dictionary 143 true control (-4.230397613003079, 0.4050387596899225) reverse (-4.9305096710488945, 0.21705426356589147)
+Cartwright [((-5.2469, 0.1148), (-5.1932, 0.1435)), ((-5.1588, 0.1496), (-5.187, 0.1317))]
+Baalat [((-5.1524, 0.1196), (-5.2358, 0.1292)), ((-5.1798, 0.1272), (-5.2566, 0.1071))]
+Colless [((-5.0597, 0.1722), (-4.9802, 0.2536)), ((-4.9198, 0.2143), (-5.0317, 0.1897))]
+Cartwright+Hoch [((-5.2033, 0.1388), (-5.1109, 0.1818)), ((-5.1546, 0.1562), (-5.1676, 0.1496))]
+Cartwright+Morenz [((-5.2584, 0.1244), (-5.1441, 0.1722)), ((-5.1662, 0.1518), (-5.1339, 0.154))]
+Colless+Hoch [((-5.0408, 0.1818), (-4.9777, 0.2536)), ((-4.9155, 0.2188), (-5.0283, 0.192))]
+Colless+Morenz [((-5.0597, 0.1722), (-4.9843, 0.2536)), ((-4.952, 0.2054), (-5.0393, 0.1853))]
+
+GROUP bird-name ('A3', 'A4', 'A9')
+exclude anchor False forward bits/event -0.1842 n 18 backward -0.5598 n 18
+exclude anchor True forward bits/event 0.0095 n 15 backward -0.4345 n 15
+
+GROUP Baalat ('B11', 'G1')
+exclude anchor False forward bits/event 0.7807 n 25 backward 1.3028 n 24
+exclude anchor True forward bits/event -0.521 n 16 backward -0.2414 n 13
+
+PARTIAL NEW INSCRIPTION e: visually secure subset from fig. 13. Unknown signs intentionally not filled.
+line1 A17 B3 ? E4 ? ? A17 ?; line2 ? E3 E18 ?; line3 E19 x5 (numeral hypothesis)
+
+CODA hypothesis externally specified split after line 30:
+minimum 3 coverage body/coda 0.3977 0.0714 p 0.0001 counts [138 347] [  8 112]
+minimum 4 coverage body/coda 0.2507 0.0357 p 0.0043 counts [ 87 347] [  4 112]
+minimum 5 coverage body/coda 0.0692 0.0 p 0.26677 counts [ 24 347] [  0 112]

@@ -1,0 +1,27 @@
+DATA [217, 459] 77
+KOBER pairs 5
+('E7', 'G17') [('B11', 'A10'), ('E14', 'E8')] [('E8', 'G3'), ('G1', 'A10')]
+('E5', 'E8') [('D3', 'B11')] [('E5', 'G6')]
+('E23', 'F5') [('E22', 'E7')] [('A10', 'E7')]
+('E1', 'E7') [('B8', 'E10')] [('B5', 'A12')]
+('B9', 'E8') [('D3', 'E14')] [('E6', 'B5')]
+KOBER max min 2 null mean 1.176 p 0.17682317682317683
+BAYES log10 BF common/separate 0.1 1.6488811059094994
+BAYES log10 BF common/separate 0.5 -5.250624143100865
+BAYES log10 BF common/separate 1 -2.381382377422749
+BAYES log10 BF common/separate 2 2.9561311698372736
+HMM train 0 baselines [np.float64(6.323601386292211), np.float64(6.5841152287979385)]
+HMM 2 train/test bits (np.float64(5.039128636005413), np.float64(6.323245653683404)) state top [['G17', 'E7', 'B11', 'E10', 'A3'], ['E7', 'D3', 'E8', 'G8', 'E14']]
+HMM 3 train/test bits (np.float64(5.0222150941609955), np.float64(6.194903417771653)) state top [['D3', 'B3', 'G6', 'E14', 'D2'], ['D3', 'E1', 'G13', 'A10', 'G17'], ['E7', 'G8', 'B11', 'G17', 'E8']]
+HMM 4 train/test bits (np.float64(4.872959962106275), np.float64(6.160965293103637)) state top [['E7', 'G8', 'G17', 'E10', 'E1'], ['B3', 'A10', 'G6', 'D2', 'E8'], ['B11', 'E5', 'E8', 'E14', 'G17'], ['D3', 'G13', 'D1', 'A16', 'G4']]
+HMM train 1 baselines [np.float64(5.951763610388608), np.float64(6.179959478924978)]
+HMM 2 train/test bits (np.float64(5.357044844003455), np.float64(5.970056030969655)) state top [['E8', 'E6', 'D3', 'D2', 'E7'], ['E7', 'G3', 'B5', 'G1', 'D4']]
+HMM 3 train/test bits (np.float64(5.298187917980916), np.float64(5.996897366804217)) state top [['E8', 'E6', 'E7', 'B5', 'E5'], ['D3', 'G17', 'G8', 'B8', 'G3'], ['G1', 'E7', 'A10', 'G13', 'A21']]
+HMM 4 train/test bits (np.float64(5.165913532706821), np.float64(5.87248631553237)) state top [['E7', 'G17', 'B5', 'E8', 'E5'], ['F5', 'A4', 'D3', 'G13', 'D9'], ['D2', 'E8', 'E6', 'G3', 'G6'], ['G8', 'G1', 'G3', 'D4', 'C2']]
+HMM done
+GENETIC train 0 baseline -4.596490646641418 -4.63013184774891 best (-4.212669726095741, -4.518099743396989) test range [-4.54224114832411, -4.518099743396989, -4.507785682616927]
+GENETIC train 1 baseline -4.63013184774891 -4.596490646641418 best (-4.278872701070904, -4.499559168830867) test range [-4.487826405827301, -4.524081535675521, -4.499559168830867]
+GENETIC done
+BRUTE 0 groups ['h', 'r', 'w', 't', 'ḥ', 'm'] best (-4.5203171443749435, -4.641032516473006) baseline -4.596490646641418 -4.63013184774891 test percentile 0.45416666666666666
+BRUTE 1 groups ['h', 'r', 'w', 't', 'ḥ', 'm'] best (-4.571400792636232, -4.70068350899184) baseline -4.63013184774891 -4.596490646641418 test percentile 0.027777777777777776
+END

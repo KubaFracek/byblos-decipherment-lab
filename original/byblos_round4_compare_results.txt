@@ -1,0 +1,13 @@
+common signs 63 n-grams [[209, 200, 191], [448, 430, 415]]
+Phoenician
+Cartwright [(-4.6373, np.float64(0.0218)), (-4.6567, np.float64(0.0204))]
+Baalat [(-4.4332, np.float64(0.0002)), (-4.5897, np.float64(0.003))]
+Colless [(-4.4787, np.float64(0.0002)), (-4.4597, np.float64(0.0002))]
+Date [(-4.646, np.float64(0.0352)), (-4.5891, np.float64(0.003))]
+date anchor improvement d 0.0677 p 0.0061987602479504095
+Ugaritic
+Cartwright [(-4.68, np.float64(0.0382)), (-4.7178, np.float64(0.0466))]
+Baalat [(-4.5368, np.float64(0.0008)), (-4.6685, np.float64(0.016))]
+Colless [(-4.4972, np.float64(0.0004)), (-4.4219, np.float64(0.0002))]
+Date [(-4.7102, np.float64(0.0868)), (-4.72, np.float64(0.0576))]
+date anchor improvement d -0.0022 p 0.10677864427114576

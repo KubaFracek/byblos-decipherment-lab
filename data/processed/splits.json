@@ -1,0 +1,49 @@
+{
+  "description": "Frozen artifact-level splits for BYBLOS Research Lab (zero overlap of physical artifacts).",
+  "explored_bronze_tablets": [
+    "c",
+    "d"
+  ],
+  "heldout_dunand_canonical_test": [
+    "a",
+    "b",
+    "e",
+    "f (face a = verso)",
+    "f (face b = recto)",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n"
+  ],
+  "heldout_geas_extra_bybl": [
+    "o (recto)",
+    "o (verso) Var. 1",
+    "p",
+    "q",
+    "ra",
+    "rb (Var. 1)",
+    "rc (Var. 1)",
+    "rd",
+    "s"
+  ],
+  "tentative_non_canonical": [
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z",
+    "a' (Var. 1)",
+    "b'a",
+    "b'b",
+    "b'c",
+    "c'",
+    "d'"
+  ],
+  "note": "Tablets c and d were extensively explored in Rounds 1-6 and are NOT a blind test set. Dunand 1945/1978 artifacts (a, b, e, f, g, h, i, j, k, l, m, n) were NEVER used for key optimization in Rounds 1-6 and serve as our primary held-out evaluation suite."
+}

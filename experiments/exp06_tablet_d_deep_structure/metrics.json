@@ -1,0 +1,553 @@
+{
+  "top_tablet_d_3grams_ocbi": [
+    {
+      "syl9": [
+        "syl9_039",
+        "syl9_059",
+        "syl9_021"
+      ],
+      "dun": "E6-B5-E8",
+      "count": 6
+    },
+    {
+      "syl9": [
+        "syl9_080",
+        "syl9_021",
+        "syl9_042"
+      ],
+      "dun": "G4-E8-B3",
+      "count": 4
+    },
+    {
+      "syl9": [
+        "syl9_015",
+        "syl9_016",
+        "syl9_023"
+      ],
+      "dun": "G1-A10-E7",
+      "count": 4
+    },
+    {
+      "syl9": [
+        "syl9_059",
+        "syl9_021",
+        "syl9_023"
+      ],
+      "dun": "B5-E8-E7",
+      "count": 4
+    },
+    {
+      "syl9": [
+        "syl9_065",
+        "syl9_002",
+        "syl9_040"
+      ],
+      "dun": "G7-A3-D3",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_002",
+        "syl9_040",
+        "syl9_037"
+      ],
+      "dun": "A3-D3-E11",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_040",
+        "syl9_037",
+        "syl9_055"
+      ],
+      "dun": "D3-E11-F3",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_068",
+        "syl9_069",
+        "syl9_015"
+      ],
+      "dun": "G17-B13-G1",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_014",
+        "syl9_015",
+        "syl9_016"
+      ],
+      "dun": "G13-G1-A10",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_068",
+        "syl9_065",
+        "syl9_002"
+      ],
+      "dun": "G17-G7-A3",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_037",
+        "syl9_055",
+        "syl9_045"
+      ],
+      "dun": "E11-F3-F5",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_023",
+        "syl9_046",
+        "syl9_021"
+      ],
+      "dun": "E7-G6-E8",
+      "count": 2
+    }
+  ],
+  "top_tablet_d_4grams_ocbi": [
+    {
+      "syl9": [
+        "syl9_039",
+        "syl9_059",
+        "syl9_021",
+        "syl9_023"
+      ],
+      "dun": "E6-B5-E8-E7",
+      "count": 4
+    },
+    {
+      "syl9": [
+        "syl9_065",
+        "syl9_002",
+        "syl9_040",
+        "syl9_037"
+      ],
+      "dun": "G7-A3-D3-E11",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_002",
+        "syl9_040",
+        "syl9_037",
+        "syl9_055"
+      ],
+      "dun": "A3-D3-E11-F3",
+      "count": 3
+    },
+    {
+      "syl9": [
+        "syl9_068",
+        "syl9_065",
+        "syl9_002",
+        "syl9_040"
+      ],
+      "dun": "G17-G7-A3-D3",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_040",
+        "syl9_037",
+        "syl9_055",
+        "syl9_045"
+      ],
+      "dun": "D3-E11-F3-F5",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_039",
+        "syl9_059",
+        "syl9_021",
+        "syl9_029"
+      ],
+      "dun": "E6-B5-E8-G3",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_029",
+        "syl9_003",
+        "syl9_018",
+        "syl9_037"
+      ],
+      "dun": "G3-G17-D2-E11",
+      "count": 2
+    },
+    {
+      "syl9": [
+        "syl9_080",
+        "syl9_021",
+        "syl9_042",
+        "syl9_019"
+      ],
+      "dun": "G4-E8-B3-D4",
+      "count": 2
+    }
+  ],
+  "shared_cross_artifact_4grams": [
+    {
+      "syl9": [
+        "syl9_014",
+        "syl9_015",
+        "syl9_016",
+        "syl9_023"
+      ],
+      "dun": "G13-G1-A10-E7",
+      "total": 3,
+      "dist": {
+        "a": 1,
+        "d": 2
+      }
+    },
+    {
+      "syl9": [
+        "syl9_033",
+        "syl9_023",
+        "syl9_048",
+        "syl9_049"
+      ],
+      "dun": "E20-E7-E10-E19",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_047",
+        "syl9_047",
+        "syl9_005",
+        "syl9_040"
+      ],
+      "dun": "A18-A18-B8-D3",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_047",
+        "syl9_005",
+        "syl9_040",
+        "syl9_019"
+      ],
+      "dun": "A18-B8-D3-D4",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_005",
+        "syl9_040",
+        "syl9_019",
+        "syl9_046"
+      ],
+      "dun": "B8-D3-D4-G6",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    }
+  ],
+  "shared_cross_artifact_3grams_top25": [
+    {
+      "syl9": [
+        "syl9_015",
+        "syl9_016",
+        "syl9_023"
+      ],
+      "dun": "G1-A10-E7",
+      "total": 5,
+      "dist": {
+        "a": 1,
+        "d": 4
+      }
+    },
+    {
+      "syl9": [
+        "syl9_032",
+        "syl9_005",
+        "syl9_048"
+      ],
+      "dun": "E23-B8-E10",
+      "total": 5,
+      "dist": {
+        "c": 3,
+        "d": 2
+      }
+    },
+    {
+      "syl9": [
+        "syl9_014",
+        "syl9_015",
+        "syl9_016"
+      ],
+      "dun": "G13-G1-A10",
+      "total": 4,
+      "dist": {
+        "a": 2,
+        "d": 2
+      }
+    },
+    {
+      "syl9": [
+        "syl9_034",
+        "syl9_046",
+        "syl9_021"
+      ],
+      "dun": "E5-G6-E8",
+      "total": 3,
+      "dist": {
+        "c": 1,
+        "d": 2
+      }
+    },
+    {
+      "syl9": [
+        "syl9_040",
+        "syl9_002",
+        "syl9_014"
+      ],
+      "dun": "D3-A3-G13",
+      "total": 3,
+      "dist": {
+        "c": 2,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_054",
+        "syl9_034",
+        "syl9_046"
+      ],
+      "dun": "A17-E5-G6",
+      "total": 3,
+      "dist": {
+        "d": 2,
+        "f (face b = recto)": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_054",
+        "syl9_042",
+        "syl9_038"
+      ],
+      "dun": "A17-B3-B11",
+      "total": 2,
+      "dist": {
+        "b": 1,
+        "e": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_021",
+        "syl9_019",
+        "syl9_014"
+      ],
+      "dun": "E8-D4-G13",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_016",
+        "syl9_023",
+        "syl9_040"
+      ],
+      "dun": "A10-E7-D3",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_031",
+        "syl9_003",
+        "syl9_042"
+      ],
+      "dun": "F1-G17-B3",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "g": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_033",
+        "syl9_023",
+        "syl9_048"
+      ],
+      "dun": "E20-E7-E10",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_023",
+        "syl9_048",
+        "syl9_049"
+      ],
+      "dun": "E7-E10-E19",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_047",
+        "syl9_047",
+        "syl9_005"
+      ],
+      "dun": "A18-A18-B8",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_047",
+        "syl9_005",
+        "syl9_040"
+      ],
+      "dun": "A18-B8-D3",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_005",
+        "syl9_040",
+        "syl9_019"
+      ],
+      "dun": "B8-D3-D4",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_040",
+        "syl9_019",
+        "syl9_046"
+      ],
+      "dun": "D3-D4-G6",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_052",
+        "syl9_005",
+        "syl9_048"
+      ],
+      "dun": "E26-B8-E10",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_044",
+        "syl9_023",
+        "syl9_035"
+      ],
+      "dun": "E1-E7-A6",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "d": 1
+      }
+    },
+    {
+      "syl9": [
+        "syl9_054",
+        "syl9_068",
+        "syl9_012"
+      ],
+      "dun": "A17-G17-E22",
+      "total": 2,
+      "dist": {
+        "c": 1,
+        "k": 1
+      }
+    }
+  ],
+  "divider_word_matches_in_c_d": [
+    {
+      "word": "G8-E7",
+      "rec": "b",
+      "line": 2,
+      "bound": "RIGHT",
+      "len": 2,
+      "d_lines": [],
+      "c_count": 1
+    },
+    {
+      "word": "F5-E6",
+      "rec": "b",
+      "line": 6,
+      "bound": "LEFT",
+      "len": 2,
+      "d_lines": [
+        37
+      ],
+      "c_count": 0
+    },
+    {
+      "word": "G17-E22",
+      "rec": "k",
+      "line": 4,
+      "bound": "LEFT",
+      "len": 2,
+      "d_lines": [],
+      "c_count": 1
+    }
+  ],
+  "coda_vs_c_affinity": {
+    "cos_d_coda_c": 0.7794,
+    "cos_d_body_c": 0.7303,
+    "diff": 0.0491,
+    "line_perm_p": 0.04219
+  },
+  "plot": "D:\\Dev\\BYBLOS\\BYBLOS_Codex_Handoff\\experiments\\exp06_tablet_d_deep_structure\\tablet_d_structural_architecture.png"
+}

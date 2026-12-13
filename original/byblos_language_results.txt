@@ -1,0 +1,19 @@
+Known signs 77 alphabet 22 windows [(217, 459), (213, 451), (209, 444)]
+
+ Phoenician corpus consonants 807
+Cartwright c (-4.6253, -4.803, np.float64(0.0176)) d (-4.6601, -4.803, np.float64(0.0192))
+strict anchors c (-4.4319, -4.8038, np.float64(0.0002)) d (-4.5881, -4.8056, np.float64(0.002))
+positive control (-4.0247, -4.7627, np.float64(0.0002))
+d->c train/test -4.3556 -4.516 test baseline -4.6253 key ṣḥzdwkṭygsmbtrqšpʿh'ln
+restarts within .02 of best 3 test range -4.7329 -4.4976
+c->d train/test -4.2456 -4.5874 test baseline -4.6601 key rʿpš'tsmṣqkdnbzṭwgḥyhl
+restarts within .02 of best 3 test range -4.6189 -4.4944
+
+ Ugaritic corpus consonants 1301
+Cartwright c (-4.6784, -4.8541, np.float64(0.03179)) d (-4.7014, -4.8533, np.float64(0.02819))
+strict anchors c (-4.5455, -4.8525, np.float64(0.0008)) d (-4.6571, -4.8537, np.float64(0.0106))
+positive control (-4.0707, -4.8137, np.float64(0.0002))
+d->c train/test -4.3307 -4.5397 test baseline -4.6784 key wkʿpṣyḥlsṭtmnrzhdqgb'š
+restarts within .02 of best 1 test range -4.6342 -4.4432
+c->d train/test -4.2382 -4.5831 test baseline -4.7014 key wrzyltgbʿqḥdkhsšnṭpm'ṣ
+restarts within .02 of best 5 test range -4.6402 -4.4302

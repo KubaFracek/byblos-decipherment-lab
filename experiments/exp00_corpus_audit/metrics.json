@@ -1,0 +1,2169 @@
+{
+  "legacy_cd_verification": {
+    "c": {
+      "lines": 15,
+      "raw_tokens": 228,
+      "unmasked": 217,
+      "types": 52,
+      "entropy": 5.160485,
+      "ic": 0.031618
+    },
+    "d": {
+      "lines": 41,
+      "raw_tokens": 466,
+      "unmasked": 459,
+      "types": 67,
+      "entropy": 5.511482,
+      "ic": 0.025887
+    },
+    "total_unmasked": 676,
+    "total_types": 77,
+    "shared_types": 42,
+    "d_within_line_repeat_pairs_n2_to_6": [
+      217,
+      60,
+      20,
+      4,
+      2
+    ],
+    "all_assertions_passed": true
+  },
+  "alignment": {
+    "aligned_c": 203,
+    "aligned_d": 376,
+    "num_diffs_c": 13,
+    "num_diffs_d": 25,
+    "dunand_splits_count": 10,
+    "syl9_merges_count": 14
+  },
+  "heldout_dunand_coverage_by_cd_syl9": {
+    "total_legible_tokens": 474,
+    "covered_tokens": 401,
+    "coverage_rate": 0.846,
+    "per_inscription": {
+      "a": {
+        "legible": 114,
+        "covered_by_cd_syl9": 97,
+        "coverage": 0.8509
+      },
+      "b": {
+        "legible": 43,
+        "covered_by_cd_syl9": 34,
+        "coverage": 0.7907
+      },
+      "e": {
+        "legible": 17,
+        "covered_by_cd_syl9": 13,
+        "coverage": 0.7647
+      },
+      "f (face a = verso)": {
+        "legible": 16,
+        "covered_by_cd_syl9": 15,
+        "coverage": 0.9375
+      },
+      "f (face b = recto)": {
+        "legible": 24,
+        "covered_by_cd_syl9": 21,
+        "coverage": 0.875
+      },
+      "g": {
+        "legible": 38,
+        "covered_by_cd_syl9": 36,
+        "coverage": 0.9474
+      },
+      "h": {
+        "legible": 4,
+        "covered_by_cd_syl9": 4,
+        "coverage": 1.0
+      },
+      "i": {
+        "legible": 88,
+        "covered_by_cd_syl9": 69,
+        "coverage": 0.7841
+      },
+      "j": {
+        "legible": 14,
+        "covered_by_cd_syl9": 12,
+        "coverage": 0.8571
+      },
+      "k": {
+        "legible": 29,
+        "covered_by_cd_syl9": 24,
+        "coverage": 0.8276
+      },
+      "l": {
+        "legible": 57,
+        "covered_by_cd_syl9": 51,
+        "coverage": 0.8947
+      },
+      "m": {
+        "legible": 12,
+        "covered_by_cd_syl9": 8,
+        "coverage": 0.6667
+      },
+      "n": {
+        "legible": 18,
+        "covered_by_cd_syl9": 17,
+        "coverage": 0.9444
+      }
+    }
+  },
+  "special_sign_checks": {
+    "A520": {
+      "syl9": {
+        "syl9_092": 1
+      },
+      "pua": {
+        "U+E472": 1
+      }
+    },
+    "A5555": {
+      "syl9": {},
+      "pua": {}
+    },
+    "A8": {
+      "syl9": {
+        "syl9_035": 1
+      },
+      "pua": {
+        "U+E474": 1
+      }
+    },
+    "A8'": {
+      "syl9": {
+        "syl9_035": 1
+      },
+      "pua": {
+        "U+E475": 1
+      }
+    },
+    "B11": {
+      "syl9": {
+        "syl9_038": 11
+      },
+      "pua": {
+        "U+E461": 1,
+        "U+E466": 7,
+        "U+E448": 2,
+        "U+E473": 1
+      }
+    },
+    "G1": {
+      "syl9": {
+        "syl9_015": 8
+      },
+      "pua": {
+        "U+E435": 8
+      }
+    },
+    "A3": {
+      "syl9": {
+        "syl9_002": 8,
+        "syl9_022": 1
+      },
+      "pua": {
+        "U+E444": 8,
+        "U+E44E": 1
+      }
+    },
+    "A4": {
+      "syl9": {
+        "syl9_002": 7
+      },
+      "pua": {
+        "U+E42B": 7
+      }
+    },
+    "A9": {
+      "syl9": {
+        "syl9_002": 1
+      },
+      "pua": {
+        "U+E414": 1
+      }
+    },
+    "E19": {
+      "syl9": {
+        "syl9_049": 2
+      },
+      "pua": {
+        "U+E453": 2
+      }
+    },
+    "G13": {
+      "syl9": {
+        "syl9_014": 9
+      },
+      "pua": {
+        "U+E439": 9
+      }
+    },
+    "A10": {
+      "syl9": {
+        "syl9_016": 11
+      },
+      "pua": {
+        "U+E438": 11
+      }
+    },
+    "G17": {
+      "syl9": {
+        "syl9_003": 17,
+        "syl9_068": 3
+      },
+      "pua": {
+        "U+E421": 17,
+        "U+E412": 3
+      }
+    },
+    "E7": {
+      "syl9": {
+        "syl9_023": 42
+      },
+      "pua": {
+        "U+E41C": 28,
+        "U+E45F": 13,
+        "U+E46A": 1
+      }
+    },
+    "E6": {
+      "syl9": {
+        "syl9_039": 19
+      },
+      "pua": {
+        "U+E41F": 19
+      }
+    },
+    "B5": {
+      "syl9": {
+        "syl9_059": 13
+      },
+      "pua": {
+        "U+E422": 13
+      }
+    },
+    "E8": {
+      "syl9": {
+        "syl9_021": 31
+      },
+      "pua": {
+        "U+E45B": 1,
+        "U+E42D": 7,
+        "U+E468": 1,
+        "U+E41E": 19,
+        "U+E428": 3
+      }
+    },
+    "H1": {
+      "syl9": {
+        "syl9_026": 2
+      },
+      "pua": {
+        "U+E44D": 2
+      }
+    },
+    "B10": {
+      "syl9": {
+        "syl9_062": 2
+      },
+      "pua": {
+        "U+E451": 2
+      }
+    },
+    "D4": {
+      "syl9": {
+        "syl9_019": 13,
+        "syl9_036": 1,
+        "syl9_046": 1
+      },
+      "pua": {
+        "U+E42A": 12,
+        "U+E46E": 1,
+        "U+E437": 1,
+        "U+E41D": 1
+      }
+    },
+    "D3": {
+      "syl9": {
+        "syl9_040": 26
+      },
+      "pua": {
+        "U+E415": 25,
+        "U+E477": 1
+      }
+    },
+    "E14": {
+      "syl9": {
+        "syl9_008": 13
+      },
+      "pua": {
+        "U+E42C": 13
+      }
+    }
+  },
+  "c15_audit": {
+    "dunand": [
+      "D3",
+      "E14",
+      "E8",
+      "G17",
+      "?9",
+      "?10",
+      "E19",
+      "E19",
+      "E19",
+      "E19",
+      "E19",
+      "E19",
+      "E19"
+    ],
+    "ocbi": [
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "U+E42C",
+        "syl9": "syl9_008",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E42D",
+        "syl9": "syl9_021",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "DAMAGED",
+        "syl9": null,
+        "unc": true,
+        "dmg": true,
+        "lac": false
+      },
+      {
+        "cp": "LACUNA",
+        "syl9": null,
+        "unc": true,
+        "dmg": false,
+        "lac": true
+      },
+      {
+        "cp": "LACUNA",
+        "syl9": null,
+        "unc": true,
+        "dmg": false,
+        "lac": true
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E453",
+        "syl9": "syl9_049",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      }
+    ]
+  },
+  "d1_audit": {
+    "dunand": [
+      "D2",
+      "E23",
+      "E18",
+      "G7",
+      "A9",
+      "D3",
+      "E11",
+      "F3",
+      "F5",
+      "A21",
+      "H6",
+      "D9"
+    ],
+    "ocbi": [
+      {
+        "cp": "U+E410",
+        "syl9": "syl9_018",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E411",
+        "syl9": "syl9_032",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E412",
+        "syl9": "syl9_068",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E413",
+        "syl9": "syl9_065",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E414",
+        "syl9": "syl9_002",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E415",
+        "syl9": "syl9_040",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E416",
+        "syl9": "syl9_037",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E417",
+        "syl9": "syl9_055",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E418",
+        "syl9": "syl9_045",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E419",
+        "syl9": "syl9_045",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E412",
+        "syl9": "syl9_068",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E41A",
+        "syl9": "syl9_013",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      }
+    ]
+  },
+  "d41_audit": {
+    "dunand": [
+      "E8",
+      "G7",
+      "C2",
+      "A17"
+    ],
+    "ocbi": [
+      {
+        "cp": "U+E41E",
+        "syl9": "syl9_021",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E413",
+        "syl9": "syl9_065",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E42E",
+        "syl9": "syl9_067",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      },
+      {
+        "cp": "U+E431",
+        "syl9": "syl9_054",
+        "unc": false,
+        "dmg": false,
+        "lac": false
+      }
+    ]
+  },
+  "resolved_hints": [
+    {
+      "value": "me",
+      "pua": "U+E49A",
+      "syl9": [
+        "syl9_088"
+      ],
+      "dunand_in_cd": [
+        {}
+      ]
+    },
+    {
+      "value": "pa",
+      "pua": "U+E44D",
+      "syl9": [
+        "syl9_026"
+      ],
+      "dunand_in_cd": [
+        {
+          "H1": 2
+        }
+      ]
+    },
+    {
+      "value": "ATON",
+      "pua": "U+E416",
+      "syl9": [
+        "syl9_037"
+      ],
+      "dunand_in_cd": [
+        {
+          "E11": 10
+        }
+      ]
+    },
+    {
+      "value": "AMUN",
+      "pua": "U+E42A+U+E483",
+      "syl9": [
+        "syl9_019",
+        "syl9_057"
+      ],
+      "dunand_in_cd": [
+        {
+          "D4": 13,
+          "G6": 1
+        },
+        {
+          "D8": 1,
+          "D7": 1,
+          "D6": 2
+        }
+      ]
+    },
+    {
+      "value": "i",
+      "pua": "U+E42A",
+      "syl9": [
+        "syl9_019"
+      ],
+      "dunand_in_cd": [
+        {
+          "D4": 13,
+          "G6": 1
+        }
+      ]
+    },
+    {
+      "value": "o",
+      "pua": "U+E45A",
+      "syl9": [
+        "syl9_012"
+      ],
+      "dunand_in_cd": [
+        {
+          "E22": 8
+        }
+      ]
+    },
+    {
+      "value": "ḥ",
+      "pua": "U+E419",
+      "syl9": [
+        "syl9_045"
+      ],
+      "dunand_in_cd": [
+        {
+          "F5": 20,
+          "A21": 1
+        }
+      ]
+    },
+    {
+      "value": "m",
+      "pua": "U+E41F",
+      "syl9": [
+        "syl9_039"
+      ],
+      "dunand_in_cd": [
+        {
+          "E6": 19
+        }
+      ]
+    },
+    {
+      "value": "b",
+      "pua": "U+E444",
+      "syl9": [
+        "syl9_002"
+      ],
+      "dunand_in_cd": [
+        {
+          "A3": 8,
+          "A9": 1,
+          "A4": 7
+        }
+      ]
+    },
+    {
+      "value": "ś",
+      "pua": "U+E411",
+      "syl9": [
+        "syl9_032"
+      ],
+      "dunand_in_cd": [
+        {
+          "E23": 8
+        }
+      ]
+    },
+    {
+      "value": "h",
+      "pua": "U+E410",
+      "syl9": [
+        "syl9_018"
+      ],
+      "dunand_in_cd": [
+        {
+          "D2": 17
+        }
+      ]
+    },
+    {
+      "value": "aleph",
+      "pua": "U+E447",
+      "syl9": [
+        "syl9_005"
+      ],
+      "dunand_in_cd": [
+        {
+          "B8": 12,
+          "B9": 3
+        }
+      ]
+    }
+  ],
+  "b_i_rare_in_cd_candidates": {
+    "syl9_049": {
+      "b": 2,
+      "i": 0,
+      "cd": 2
+    },
+    "syl9_001": {
+      "b": 4,
+      "i": 13,
+      "cd": 0
+    },
+    "syl9_079": {
+      "b": 2,
+      "i": 0,
+      "cd": 0
+    },
+    "syl9_066": {
+      "b": 2,
+      "i": 0,
+      "cd": 1
+    }
+  },
+  "ungrouped_pua_in_bybl": {
+    "U+E4E1@l": 1,
+    "U+E4F9@o (recto)": 1,
+    "U+E4AA@p": 1,
+    "U+E4AD@ra": 1,
+    "U+E4FF@rb (Var. 1)": 1,
+    "U+E4AE@rb (Var. 1)": 1,
+    "U+E4AF@rb (Var. 1)": 1,
+    "U+E4FF@rb (Var. 2)": 1,
+    "U+E4AE@rb (Var. 2)": 1,
+    "U+E4AF@rb (Var. 2)": 1,
+    "U+E4AF@rb (Var. 3)": 1,
+    "U+E4AE@rc (Var. 1)": 2,
+    "U+E4B1@rc (Var. 2)": 1,
+    "U+E4B2@rc (Var. 2)": 1,
+    "U+E4FD@rc (Var. 2)": 1,
+    "U+E4AF@rc (Var. 3)": 1,
+    "U+E4B4@s": 1,
+    "U+E4B8@w": 2,
+    "U+E4B9@w": 1,
+    "U+E4BA@w": 1,
+    "U+E4BB@w": 1,
+    "U+E4BC@w": 1,
+    "U+E4BD@w": 1,
+    "U+E4C8@x": 1,
+    "U+E4C9@y": 1,
+    "U+E4CA@y": 1,
+    "U+E4CB@y": 1,
+    "U+E4CC@y": 1,
+    "U+E4CD@y": 1,
+    "U+E4CE@y": 1,
+    "U+E4D0@y": 1,
+    "U+E4C1@z": 1,
+    "U+E4E8@a' (Var. 1)": 2,
+    "U+E4E9@a' (Var. 1)": 1,
+    "U+E4EC@a' (Var. 1)": 1,
+    "U+E4EE@a' (Var. 1)": 2,
+    "U+E4EF@a' (Var. 1)": 3,
+    "U+E4F0@a' (Var. 1)": 1,
+    "U+E4F1@a' (Var. 1)": 1,
+    "U+E4F2@a' (Var. 1)": 1,
+    "U+E4BD@a' (Var. 1)": 1,
+    "U+E4F9@a' (Var. 2)": 1,
+    "U+E4F5@a' (Var. 2)": 1,
+    "U+E4EE@a' (Var. 2)": 1,
+    "U+E4F8@b'a": 1,
+    "U+E4FE@b'a": 1,
+    "U+E4F5@b'a": 1,
+    "U+E4F4@b'a": 1,
+    "U+E4F5@b'b": 1,
+    "U+E4F9@b'b": 1,
+    "U+E4F8@b'b": 1,
+    "U+E4F7@b'b": 1,
+    "U+E4F6@b'b": 1,
+    "U+E4F4@b'c": 1,
+    "U+E4FE@b'c": 1,
+    "U+E4F3@c'": 1,
+    "U+E4AA@c'": 1
+  },
+  "diffs_c": [
+    {
+      "tablet": "c",
+      "line": 1,
+      "pos": 15,
+      "type": "uncertain_or_damaged",
+      "dunand": "E8",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 2,
+      "pos": 7,
+      "type": "uncertain_or_damaged",
+      "dunand": "?6",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 10,
+      "pos": 11,
+      "type": "uncertain_or_damaged",
+      "dunand": "B11",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 10,
+      "pos": 12,
+      "type": "uncertain_or_damaged",
+      "dunand": "A10",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 10,
+      "pos": 13,
+      "type": "uncertain_or_damaged",
+      "dunand": "G17",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 12,
+      "pos": 10,
+      "type": "uncertain_or_damaged",
+      "dunand": "?2",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 3,
+      "type": "uncertain_or_damaged",
+      "dunand": "E10",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 4,
+      "type": "uncertain_or_damaged",
+      "dunand": "E14",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 8,
+      "type": "uncertain_or_damaged",
+      "dunand": "D3",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 9,
+      "type": "uncertain_or_damaged",
+      "dunand": "G17",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 10,
+      "type": "uncertain_or_damaged",
+      "dunand": "B9",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 14,
+      "pos": 11,
+      "type": "uncertain_or_damaged",
+      "dunand": "A13",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "c",
+      "line": 15,
+      "type": "line_length_mismatch",
+      "dunand_len": 13,
+      "ocbi_slots_len": 15,
+      "ocbi_lacunas": 2,
+      "dunand_line": [
+        "D3",
+        "E14",
+        "E8",
+        "G17",
+        "?9",
+        "?10",
+        "E19",
+        "E19",
+        "E19",
+        "E19",
+        "E19",
+        "E19",
+        "E19"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "DAMAGED?",
+        "DAMAGED?",
+        "DAMAGED?",
+        "DAMAGED?",
+        "U+E42C",
+        "U+E42D",
+        "DAMAGED?",
+        "LACUNA?",
+        "LACUNA?",
+        "U+E453",
+        "U+E453",
+        "U+E453",
+        "U+E453",
+        "U+E453",
+        "U+E453",
+        "U+E453"
+      ]
+    }
+  ],
+  "diffs_d": [
+    {
+      "tablet": "d",
+      "line": 7,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "?7",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 8,
+      "type": "line_length_mismatch",
+      "dunand_len": 11,
+      "ocbi_slots_len": 12,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "?1",
+        "G3",
+        "H6",
+        "B13",
+        "G1",
+        "A16",
+        "G7",
+        "D6",
+        "A15",
+        "E7",
+        "G6"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "U+E420?",
+        "U+E412",
+        "U+E434",
+        "U+E435",
+        "U+E436",
+        "U+E413",
+        "U+E43A",
+        "U+E43B",
+        "U+E41C",
+        "U+E41D",
+        "DAMAGED?"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 9,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "?8",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 10,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "?3",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 10,
+      "pos": 8,
+      "type": "uncertain_or_damaged",
+      "dunand": "A5555",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 11,
+      "pos": 2,
+      "type": "uncertain_or_damaged",
+      "dunand": "E8",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 17,
+      "pos": 4,
+      "type": "uncertain_or_damaged",
+      "dunand": "E9",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 19,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "?5",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 19,
+      "pos": 2,
+      "type": "uncertain_or_damaged",
+      "dunand": "G1",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 20,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "D4",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 21,
+      "type": "line_length_mismatch",
+      "dunand_len": 9,
+      "ocbi_slots_len": 10,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "B8",
+        "D2",
+        "E11",
+        "C2",
+        "A4",
+        "E1",
+        "E23",
+        "E7",
+        "A21"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "U+E410",
+        "U+E416",
+        "U+E42E",
+        "U+E42B",
+        "U+E424",
+        "U+E411",
+        "U+E41C",
+        "U+E44F",
+        "DAMAGED?"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 22,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "G13",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 25,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "E5",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 26,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "D2",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 27,
+      "type": "line_length_mismatch",
+      "dunand_len": 11,
+      "ocbi_slots_len": 12,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "G8",
+        "E23",
+        "E7",
+        "A21",
+        "G13",
+        "G1",
+        "A10",
+        "E7",
+        "E23",
+        "B8",
+        "E18"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "DAMAGED?",
+        "U+E41C",
+        "U+E465",
+        "U+E439",
+        "U+E435",
+        "U+E438",
+        "U+E41C",
+        "U+E411",
+        "U+E45C",
+        "DAMAGED?",
+        "U+E412?"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 30,
+      "type": "line_length_mismatch",
+      "dunand_len": 12,
+      "ocbi_slots_len": 13,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "A14",
+        "E10",
+        "A18",
+        "G17",
+        "D9",
+        "E23",
+        "B8",
+        "E10",
+        "G17",
+        "G8",
+        "G13",
+        "G1"
+      ],
+      "ocbi_line": [
+        "U+E445",
+        "U+E43E",
+        "U+E446",
+        "U+E421",
+        "U+E41A",
+        "U+E411",
+        "U+E447",
+        "U+E43E",
+        "U+E421",
+        "U+E426",
+        "U+E439",
+        "U+E435",
+        "DAMAGED?"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 33,
+      "type": "line_length_mismatch",
+      "dunand_len": 11,
+      "ocbi_slots_len": 10,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "G3",
+        "E7",
+        "A15",
+        "E10",
+        "D5",
+        "E1",
+        "A21",
+        "G7",
+        "B3",
+        "G4",
+        "B11"
+      ],
+      "ocbi_line": [
+        "U+E420",
+        "U+E41C",
+        "U+E43B",
+        "U+E43E",
+        "U+E443",
+        "U+E44F",
+        "U+E413",
+        "U+E429",
+        "U+E48B",
+        "U+E448"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 34,
+      "type": "line_length_mismatch",
+      "dunand_len": 9,
+      "ocbi_slots_len": 10,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "D3",
+        "A12",
+        "E8",
+        "D1",
+        "A13",
+        "E7",
+        "E6",
+        "B5",
+        "B9"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "U+E415",
+        "U+E44A",
+        "U+E41E",
+        "U+E43D",
+        "U+E47B",
+        "U+E41C",
+        "U+E41F",
+        "U+E422",
+        "U+E456"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 36,
+      "type": "line_length_mismatch",
+      "dunand_len": 9,
+      "ocbi_slots_len": 10,
+      "ocbi_lacunas": 0,
+      "dunand_line": [
+        "D2",
+        "E5",
+        "E3",
+        "E7",
+        "E8",
+        "E7",
+        "A16",
+        "D2",
+        "A12"
+      ],
+      "ocbi_line": [
+        "DAMAGED?",
+        "U+E410",
+        "U+E425",
+        "U+E458",
+        "U+E41C",
+        "U+E41E",
+        "U+E41C",
+        "U+E436",
+        "U+E410",
+        "U+E44A"
+      ]
+    },
+    {
+      "tablet": "d",
+      "line": 38,
+      "pos": 1,
+      "type": "uncertain_or_damaged",
+      "dunand": "E7",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 38,
+      "pos": 2,
+      "type": "uncertain_or_damaged",
+      "dunand": "E6",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 38,
+      "pos": 3,
+      "type": "uncertain_or_damaged",
+      "dunand": "B11",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 38,
+      "pos": 4,
+      "type": "uncertain_or_damaged",
+      "dunand": "B5",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 39,
+      "pos": 5,
+      "type": "uncertain_or_damaged",
+      "dunand": "D4",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    },
+    {
+      "tablet": "d",
+      "line": 39,
+      "pos": 12,
+      "type": "uncertain_or_damaged",
+      "dunand": "G8",
+      "ocbi_cp": "DAMAGED",
+      "ocbi_syl9": null,
+      "ocbi_uncertain": true
+    }
+  ],
+  "per_inscription_summary": [
+    {
+      "id": "a",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 10,
+      "legible": 114,
+      "uncertain": 24,
+      "damaged": 8,
+      "lacuna": 4,
+      "unique_syl9": 32,
+      "entropy": 4.7502,
+      "ic": 0.03385
+    },
+    {
+      "id": "b",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 7,
+      "legible": 43,
+      "uncertain": 2,
+      "damaged": 1,
+      "lacuna": 0,
+      "unique_syl9": 22,
+      "entropy": 4.2488,
+      "ic": 0.03765
+    },
+    {
+      "id": "c",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 15,
+      "legible": 212,
+      "uncertain": 4,
+      "damaged": 18,
+      "lacuna": 2,
+      "unique_syl9": 46,
+      "entropy": 5.0933,
+      "ic": 0.03161
+    },
+    {
+      "id": "d",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 41,
+      "legible": 443,
+      "uncertain": 19,
+      "damaged": 28,
+      "lacuna": 0,
+      "unique_syl9": 61,
+      "entropy": 5.4388,
+      "ic": 0.02663
+    },
+    {
+      "id": "e",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 17,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 1,
+      "unique_syl9": 12,
+      "entropy": 3.2869,
+      "ic": 0.08088
+    },
+    {
+      "id": "f (face a = verso)",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 16,
+      "uncertain": 2,
+      "damaged": 3,
+      "lacuna": 0,
+      "unique_syl9": 10,
+      "entropy": 3.2028,
+      "ic": 0.05833
+    },
+    {
+      "id": "f (face b = recto)",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "LTR",
+      "var_dup": false,
+      "lines": 4,
+      "legible": 24,
+      "uncertain": 4,
+      "damaged": 6,
+      "lacuna": 0,
+      "unique_syl9": 13,
+      "entropy": 3.511,
+      "ic": 0.05797
+    },
+    {
+      "id": "g",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 5,
+      "legible": 38,
+      "uncertain": 8,
+      "damaged": 1,
+      "lacuna": 9,
+      "unique_syl9": 22,
+      "entropy": 4.2281,
+      "ic": 0.03698
+    },
+    {
+      "id": "h",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 4,
+      "uncertain": 1,
+      "damaged": 3,
+      "lacuna": 3,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "i",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 9,
+      "legible": 88,
+      "uncertain": 26,
+      "damaged": 11,
+      "lacuna": 0,
+      "unique_syl9": 35,
+      "entropy": 4.5906,
+      "ic": 0.04911
+    },
+    {
+      "id": "j",
+      "tag": "BYBL",
+      "tier": "dunand_1945",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 4,
+      "legible": 14,
+      "uncertain": 0,
+      "damaged": 5,
+      "lacuna": 4,
+      "unique_syl9": 11,
+      "entropy": 3.3249,
+      "ic": 0.04396
+    },
+    {
+      "id": "k",
+      "tag": "BYBL",
+      "tier": "dunand_1978",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 5,
+      "legible": 29,
+      "uncertain": 0,
+      "damaged": 1,
+      "lacuna": 0,
+      "unique_syl9": 19,
+      "entropy": 3.9918,
+      "ic": 0.04433
+    },
+    {
+      "id": "l",
+      "tag": "BYBL",
+      "tier": "dunand_1978",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 13,
+      "legible": 57,
+      "uncertain": 23,
+      "damaged": 41,
+      "lacuna": 10,
+      "unique_syl9": 32,
+      "entropy": 4.6328,
+      "ic": 0.03885
+    },
+    {
+      "id": "m",
+      "tag": "BYBL",
+      "tier": "dunand_1978",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 12,
+      "uncertain": 0,
+      "damaged": 1,
+      "lacuna": 6,
+      "unique_syl9": 8,
+      "entropy": 2.8554,
+      "ic": 0.07576
+    },
+    {
+      "id": "n",
+      "tag": "BYBL",
+      "tier": "dunand_1978",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 5,
+      "legible": 18,
+      "uncertain": 8,
+      "damaged": 6,
+      "lacuna": 6,
+      "unique_syl9": 15,
+      "entropy": 3.7947,
+      "ic": 0.02614
+    },
+    {
+      "id": "o (recto)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 5,
+      "legible": 13,
+      "uncertain": 12,
+      "damaged": 30,
+      "lacuna": 0,
+      "unique_syl9": 12,
+      "entropy": 3.5466,
+      "ic": 0.01282
+    },
+    {
+      "id": "o (verso) Var. 1",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 4,
+      "legible": 12,
+      "uncertain": 0,
+      "damaged": 2,
+      "lacuna": 3,
+      "unique_syl9": 8,
+      "entropy": 2.9183,
+      "ic": 0.06061
+    },
+    {
+      "id": "o (verso) Var. 2",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": true,
+      "lines": 4,
+      "legible": 22,
+      "uncertain": 2,
+      "damaged": 8,
+      "lacuna": 0,
+      "unique_syl9": 17,
+      "entropy": 3.914,
+      "ic": 0.03463
+    },
+    {
+      "id": "p",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 7,
+      "legible": 26,
+      "uncertain": 0,
+      "damaged": 59,
+      "lacuna": 7,
+      "unique_syl9": 17,
+      "entropy": 3.8731,
+      "ic": 0.04308
+    },
+    {
+      "id": "q",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 16,
+      "uncertain": 0,
+      "damaged": 5,
+      "lacuna": 0,
+      "unique_syl9": 9,
+      "entropy": 2.6468,
+      "ic": 0.18333
+    },
+    {
+      "id": "ra",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 6,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 6,
+      "entropy": 2.585,
+      "ic": 0.0
+    },
+    {
+      "id": "rb (Var. 1)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "rb (Var. 2)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": true,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "rb (Var. 3)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": true,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "rc (Var. 1)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 5,
+      "uncertain": 1,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 1.9219,
+      "ic": 0.1
+    },
+    {
+      "id": "rc (Var. 2)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": true,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "rc (Var. 3)",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "VERTICAL",
+      "var_dup": true,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "rd",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 3,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 3,
+      "entropy": 1.585,
+      "ic": 0.0
+    },
+    {
+      "id": "s",
+      "tag": "BYBL",
+      "tier": "geas_bybl_extra",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 1,
+      "lacuna": 1,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "t",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 5,
+      "uncertain": 1,
+      "damaged": 1,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 1.9219,
+      "ic": 0.1
+    },
+    {
+      "id": "u",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 3,
+      "legible": 10,
+      "uncertain": 0,
+      "damaged": 8,
+      "lacuna": 3,
+      "unique_syl9": 9,
+      "entropy": 3.1219,
+      "ic": 0.02222
+    },
+    {
+      "id": "v",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 3,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 3,
+      "entropy": 1.585,
+      "ic": 0.0
+    },
+    {
+      "id": "w",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 19,
+      "uncertain": 1,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 13,
+      "entropy": 3.5766,
+      "ic": 0.04094
+    },
+    {
+      "id": "x",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 3,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 3,
+      "entropy": 1.585,
+      "ic": 0.0
+    },
+    {
+      "id": "y",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "VERTICAL",
+      "var_dup": false,
+      "lines": 6,
+      "legible": 10,
+      "uncertain": 0,
+      "damaged": 2,
+      "lacuna": 4,
+      "unique_syl9": 10,
+      "entropy": 3.3219,
+      "ic": 0.0
+    },
+    {
+      "id": "z",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 7,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 6,
+      "entropy": 2.5216,
+      "ic": 0.04762
+    },
+    {
+      "id": "a' (Var. 1)",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 5,
+      "legible": 25,
+      "uncertain": 3,
+      "damaged": 11,
+      "lacuna": 0,
+      "unique_syl9": 16,
+      "entropy": 3.8137,
+      "ic": 0.04333
+    },
+    {
+      "id": "a' (Var. 2)",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": true,
+      "lines": 5,
+      "legible": 19,
+      "uncertain": 0,
+      "damaged": 22,
+      "lacuna": 0,
+      "unique_syl9": 16,
+      "entropy": 3.9321,
+      "ic": 0.01754
+    },
+    {
+      "id": "b'a",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 1,
+      "damaged": 0,
+      "lacuna": 1,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    },
+    {
+      "id": "b'b",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 5,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 2,
+      "unique_syl9": 5,
+      "entropy": 2.3219,
+      "ic": 0.0
+    },
+    {
+      "id": "b'c",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 2,
+      "uncertain": 0,
+      "damaged": 1,
+      "lacuna": 1,
+      "unique_syl9": 2,
+      "entropy": 1.0,
+      "ic": 0.0
+    },
+    {
+      "id": "c'",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 5,
+      "uncertain": 1,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 5,
+      "entropy": 2.3219,
+      "ic": 0.0
+    },
+    {
+      "id": "d'",
+      "tag": "BYBL?",
+      "tier": "geas_tentative",
+      "dir": "RTL",
+      "var_dup": false,
+      "lines": 1,
+      "legible": 4,
+      "uncertain": 0,
+      "damaged": 0,
+      "lacuna": 0,
+      "unique_syl9": 4,
+      "entropy": 2.0,
+      "ic": 0.0
+    }
+  ],
+  "word_divider_syl9_001_locations": {
+    "b": [
+      [
+        1,
+        7,
+        "U+E402"
+      ],
+      [
+        2,
+        3,
+        "U+E402"
+      ],
+      [
+        3,
+        3,
+        "U+E402"
+      ],
+      [
+        6,
+        4,
+        "U+E402"
+      ]
+    ],
+    "i": [
+      [
+        1,
+        6,
+        "U+E498"
+      ],
+      [
+        2,
+        6,
+        "U+E402"
+      ],
+      [
+        3,
+        5,
+        "U+E498"
+      ],
+      [
+        4,
+        4,
+        "U+E498"
+      ],
+      [
+        4,
+        7,
+        "U+E498"
+      ],
+      [
+        5,
+        5,
+        "U+E404"
+      ],
+      [
+        5,
+        11,
+        "U+E402"
+      ],
+      [
+        6,
+        5,
+        "U+E498"
+      ],
+      [
+        6,
+        9,
+        "U+E404"
+      ],
+      [
+        8,
+        6,
+        "U+E402"
+      ],
+      [
+        8,
+        11,
+        "U+E404"
+      ],
+      [
+        9,
+        4,
+        "U+E402"
+      ],
+      [
+        9,
+        6,
+        "U+E402"
+      ]
+    ],
+    "j": [
+      [
+        3,
+        6,
+        "U+E402"
+      ]
+    ],
+    "k": [
+      [
+        4,
+        5,
+        "U+E402"
+      ]
+    ],
+    "m": [
+      [
+        1,
+        4,
+        "U+E498"
+      ],
+      [
+        2,
+        5,
+        "U+E402"
+      ]
+    ],
+    "q": [
+      [
+        1,
+        3,
+        "U+E402"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "uga_heb.cog": {
+    "url": "https://huggingface.co/datasets/Nacryos/ancient-scripts-datasets/resolve/main/data/ugaritic/uga-heb.no_spe.cog",
+    "bytes": 360557,
+    "sha256": "b4ef9c91a245cb1ff1583c56a3c243fb3db8078da12fb9b895982dffebe4fa7e"
+  },
+  "linear_b_words.tsv": {
+    "url": "https://huggingface.co/datasets/Nacryos/ancient-scripts-datasets/resolve/main/data/linear_b/linear_b_words.tsv",
+    "bytes": 266984,
+    "sha256": "141571f681c6363c438c2a4a8c8323433f878290f2de176fff7096c462ad3e84"
+  },
+  "linear_b_signs.tsv": {
+    "url": "https://huggingface.co/datasets/Nacryos/ancient-scripts-datasets/resolve/main/data/linear_b/linear_b_signs.tsv",
+    "bytes": 12875,
+    "sha256": "fce94eb4d2c79a84237e90add4ac605762db1e6d678b7ad3770b02ca09a8d943"
+  },
+  "cuc_g_cons.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/g_cons.tf",
+    "bytes": 146536,
+    "sha256": "ad79f4fcdb2f5161d812fb47dda9f909b067e7e71f8b63d6190e05ebf27f0730"
+  },
+  "cuc_language.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/language.tf",
+    "bytes": 294739,
+    "sha256": "cc17569f3f3d3339b4d054c3b0130909353348401c8f870d1dca5b6ef7ef0dc1"
+  },
+  "cuc_otype.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/otype.tf",
+    "bytes": 425,
+    "sha256": "7287299f8956c59c4c5a2bd8c819ad642db1d2422362108d0876d89d6f66394c"
+  },
+  "cuc_sign.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/sign.tf",
+    "bytes": 383232,
+    "sha256": "14e44986dc3c4a1406f7d415ddc2b97ce50218d703544ee17ec1b2a017285da5"
+  },
+  "cuc_tablet.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet.tf",
+    "bytes": 4583,
+    "sha256": "4e51049020ce21b538caf936b2980bed4c58c8b06195e41754e187655c882f11"
+  },
+  "cuc_trailer.tf": {
+    "url": "https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/trailer.tf",
+    "bytes": 49342,
+    "sha256": "b3d4e4ecba0cec3b6d8fa29bebc058983be071f206802afddc94e35f66edcb5e"
+  }
+}

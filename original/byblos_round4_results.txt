@@ -1,0 +1,48 @@
+excluded length mismatch 11 16 15
+aligned 142 270
+train c test d (204, 204)
+train d test c (132, 133)
+G13 {'shu': 1, 'ka': 6}
+B11 {'yi': 11}
+G1 {'wa': 3}
+A10 {'na': 8}
+G17 {'tu': 13}
+E23 {'`u': 8}
+B8 {'bu': 10}
+E10 {'du': 9}
+E6 {'la': 14}
+B5 {'ki': 9}
+E8 {'ti': 22}
+E7 {'ma': 37}
+H1 {'ku': 2}
+B10 {'za': 2}
+D4 {'ta': 12}
+D3 {'ba': 16}
+E14 {'h.i': 5}
+B11 G1 outside anchor Counter({('L', 'D3'): 3, ('R', 'E5'): 1, ('R', 'D4'): 1, ('R', 'E8'): 1}) Counter({('L', 'B13'): 3, ('R', 'A16'): 2, ('L', 'G13'): 2, ('R', 'F5'): 2, ('R', 'A10'): 1, ('R', 'D9'): 1, ('R', 'E1'): 1, ('L', 'D3'): 1}) overlap 1
+context B11 c 0 28 B3 G8 G13 | A10 G17 E22
+context B11 c 0 43 F5 A21 G13 | A10 E7 D3
+context B11 c 0 47 A10 E7 D3 | E5 D2 A16
+context B11 c 0 55 E8 D4 G13 | A10 E7 D3
+context B11 c 0 59 A10 E7 D3 | D4 D1 G4
+context B11 c 0 89 D3 A3 G13 | A10 G17 E22
+context B11 c 0 132 E2 E7 D3 | E8 D3 H5
+context B11 c 0 153 D3 A3 G13 | A10 G17 E22
+context B11 d 0 212 E8 G3 G17 | D3 A20 C2
+context B11 d 1 129 G7 B3 G4 | D3 A12 E8
+context B11 d 1 147 D2 E14 G17 | D2 E5 E3
+context B11 d 1 163 A21 F5 E7 | B11 F5 E6
+context B11 d 1 164 F5 E7 B11 | F5 E6 D9
+context B11 d 1 170 D9 E7 E6 | B5 G8 E20
+context G1 d 0 68 D2 G17 B13 | A16 E8 D4
+context G1 d 0 73 E8 D4 ?7 | A10 E7 D3
+context G1 d 0 83 G6 G4 G13 | ?1 G3 H6
+context G1 d 0 88 G3 H6 B13 | A16 G7 D6
+context G1 d 0 99 E8 D4 G13 | A10 E7 E6
+context G1 d 0 182 D3 A3 G13 | A10 G17 E11
+context G1 d 0 188 E11 E18 B13 | F5 A14 A18
+context G1 d 0 220 G17 E11 ?5 | D9 G17 G7
+context G1 d 0 251 E7 A21 G13 | A10 E7 E23
+context G1 d 1 53 E7 A21 G13 | A10 E7 E23
+context G1 d 1 94 G17 G8 G13 | E1 A16 B5
+context G1 d 1 189 D3 E22 D3 | F5 G8 G6

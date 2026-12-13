@@ -1,0 +1,19 @@
+KAI24 consonants 283
+KAI24
+Cartwright [-4.5778, -4.5917]
+Baalat [-4.5011, -4.5526]
+Colless [-4.5084, -4.4862]
+Date [-4.5734, -4.585]
+date delta d 0.0067 p 0.38306169383061695
+Phoenician without KAI4
+Cartwright [-4.6414, -4.6711]
+Baalat [-4.5125, -4.626]
+Colless [-4.4848, -4.4514]
+Date [-4.641, -4.5954]
+date delta d 0.0757 p 0.0044995500449955
+KAI24 + Phoenician without KAI4
+Cartwright [-4.6511, -4.683]
+Baalat [-4.5243, -4.6237]
+Colless [-4.4911, -4.4581]
+Date [-4.6442, -4.6168]
+date delta d 0.0662 p 0.0192980701929807

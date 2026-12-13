@@ -1,0 +1,26 @@
+{
+  "fetched_at_utc": "2026-12-13T17:24:36.268825+00:00",
+  "sources": {
+    "elamicon.js": {
+      "url": "https://center-for-decipherment.ch/tool/elamicon.js",
+      "description": "GEAS / Michael Maeder Online Corpus of Byblos Inscriptions (OCBI) Elm bundle",
+      "bytes": 282669,
+      "sha256": "cde1cabe09284eca13e7d82d1673f2db165758319730b3faeda41829ff6e9f29",
+      "last_modified": "Tue, 14 Apr 2026 15:40:04 GMT"
+    },
+    "text-version-dunand.txt": {
+      "url": "https://www.abjads.org/html/data/text-version-dunand.txt",
+      "description": "Abjads transcription of Byblos tablets c and d in Dunand numbering",
+      "bytes": 3430,
+      "sha256": "c9f6713739a99932a91c534308c89b10f35086664b6027661bb458af1e1f6dce",
+      "last_modified": "Thu, 26 Nov 2026 21:40:09 GMT"
+    },
+    "reconstructed-syllabic-phoenician.txt": {
+      "url": "https://www.abjads.org/html/data/reconstructed-syllabic-phoenician.txt",
+      "description": "Abjads reconstructed CV syllabic Phoenician (Tabnit & Eshmunazar II after Haelewyck)",
+      "bytes": 4032,
+      "sha256": "88e1f2cfbc9d3101dfe9827a6edd52fbc6cf93c60b3f80c0123fe6b86685c24b",
+      "last_modified": "Thu, 26 Nov 2026 21:40:09 GMT"
+    }
+  }
+}

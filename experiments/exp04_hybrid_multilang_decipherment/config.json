@@ -1,0 +1,8 @@
+{
+  "experiment_id": "exp04_hybrid_multilang_decipherment",
+  "seed": 20261216,
+  "V_c": 67,
+  "kl_weight": 1.5,
+  "restarts": 8,
+  "steps": 7000
+}

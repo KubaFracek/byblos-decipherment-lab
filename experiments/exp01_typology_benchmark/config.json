@@ -1,0 +1,13 @@
+{
+  "experiment_id": "exp01_typology_benchmark",
+  "seed": 20261213,
+  "features": [
+    "V",
+    "heaps_beta",
+    "H1",
+    "H1_norm",
+    "IC",
+    "hapax_frac",
+    "MI_corr"
+  ]
+}

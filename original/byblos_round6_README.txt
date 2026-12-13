@@ -1,0 +1,15 @@
+BYBLOS v0.6 — test 10 methods
+Run: python byblos_round6.py ; python byblos_round6_extra.py
+Dependencies: numpy, scipy, torch. The two results files are actual stdout from these commands.
+Data: prior local manually copied Abjads/Dunand transcription, not a new verification of photographs. Unknown signs and probable numeral run masked as in byblos_analysis.py. The direction is the stored transcription direction. 217+459 tokens, 77 IDs.
+1 Kober-style suffix alternations: not segmented words; 1000 randomized Euler trails, nonuniform null.
+2 Paleography: prior manually mapped proposed visual correspondences; not fresh image measurements; reserved reference excerpt already used in earlier iterations. Scores not calibrated probabilities of decipherment.
+3 Bayes: Dirichlet-multinomial integrated likelihood of one vs two sign distributions; not a language identification or posterior on phonetic keys. V from both tablets.
+4 HMM: categorical hidden states 2–4, 3 restarts, 20 EM steps, test cross-tablet, compare full-sequence bits/sign. States not validated word boundaries. Unigram smoothing different from HMM; exploratory.
+5 Genetic: 40 members, 65 generations, 3 restarts each direction, permutations of Cartwright phoneme classes. 15600 population evaluations plus final scoring; not all unique. Selection uses training only, but this corpus has been examined before.
+6 Lexicon: exact >=3-consonant substring matches (non-overlapping DP); not a full historical cognate model. Lexicon excludes overlap between reference samples. 500 random permutations per language for fixed previously selected key. Prior key selection means nominal p values are exploratory; not evidence of true words. Coverage denominator is comparable-sign subset, not full inscription.
+7 Graph: shallow directed neighbor aggregation of one-hot features, predicts held-out edges from 70% graph, five seeds each direction, 80 AdamW epochs. Compare against same graph-subset unigram/bigram. This is a lightweight GNN prototype, not a broad architecture sweep.
+8 Archaeological analysis and 10 LLM qualitative direct-read test reported in chat, no automated semantic evaluation. E19 is repeated 7 times at the end of c, single occurrences c7 and d31; possible numeral/sign ambiguity.
+9 Brute force: 6! permutations of six common phoneme classes, remaining classes fixed; evaluate each on both, select on train only.
+Important: samples of Phoenician and Ugaritic are small, normalized to reduced consonant inventory. No independent new inscription, no validated translation; none of the models establishes phonetic readings. c and d are held out only within each fitting run, not pristine research holdouts. No full ancient language corpus or verified paleographic image catalog.
+Sources: https://www.abjads.org/html/data/text-version-dunand.txt ; https://cryptcracker.blogspot.com/2021/01/byblos-syllabic-texts.html ; https://bop.unibe.ch/baf/article/view/7186 ; https://mnamon.sns.it/index.php?id=3&lang=en&page=Scrittura ; https://www.academia.edu/7961366/On_the_Byblos_Script ; https://aclanthology.org/2021.tacl-1.5/
