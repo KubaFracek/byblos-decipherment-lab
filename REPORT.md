@@ -1,528 +1,287 @@
-# BYBLOS Research Lab — raport badawczy i przekazanie projektu
-
-**Data:** 13 grudnia 2026 r.  
-**Adresat:** Astra / Codex, kontynuacja prac w lokalnym repozytorium  
-**Zakres:** tabliczki brązowe c i d z Byblos; dodatkowo wstępna obserwacja szpatułki e  
-**Status:** badanie eksploracyjne, brak zweryfikowanego rozszyfrowania
-
-## 0. Streszczenie wykonawcze
-
-Celem projektu jest odkrycie systemu pisma, języka oraz możliwie wiarygodnego odczytu inskrypcji z Byblos, przede wszystkim tabliczki d. W rozmowie wykonano sześć iteracji badań (wczesne skrypty mają odrębną numerację rund). Projekt przeszedł od statystyki znaków przez analizę formuł, porównanie konkurencyjnych kluczy, eksperymenty leksykalne i paleograficzne do HMM, algorytmów genetycznych oraz prototypu grafowego. Raport syntetyzuje rozmowę, kod i zachowane logi; logi mają pierwszeństwo przed zaokrąglonymi wypowiedziami w rozmowie. Podczas przekazania ponownie sprawdzono liczebności, entropię, indeks koincydencji, powtórzenia wewnątrz wierszy i pozycje E19 bezpośrednio na lokalnej transkrypcji. Pozostałe wartości pochodzą z wcześniejszych logów lub, w pierwszej rundzie, z rozmowy i zachowanego kodu. Nie powtórzono wszystkich długich obliczeń ani nie dokonano nowej weryfikacji fotografii i publikacji.
-
-Najważniejsze wyniki:
-
-- W lokalnym zapisie c i d jest 676 niemaskowanych pozycji i 77 typów znaków łącznie. Długi tekst d wykazuje silną powtarzalność n-gramów, również po zachowaniu liczebności wszystkich bigramów.
-- E7/G17 to interesująca para alternacji kontekstowych, ale kontrola zachowująca bigramy nie wykazuje istotności (p = 0,1768). Nie dowiedziono fleksji.
-- Czterostanowy HMM zmniejsza błąd predykcji na drugiej tabliczce względem unigramu o około 2,6% (c→d) i 1,3% (d→c). To umiarkowany, powtarzalny kierunkowo efekt w zachowanym eksperymencie, nie rozpoznanie gramatyki.
-- Z uproszczonych kluczy spółgłoskowych na d najlepiej zazwyczaj wypada klucz wyprowadzony z proponowanej sylabifikacji Briana Collessa. Nie jest to dowód jego poprawności; model testuje dopasowanie do małych próbek zachodniosemickich, a klucz powstał w podobnym założeniu językowym.
-- Genetyczna optymalizacja klas fonetycznych daje niewielką poprawę między tabliczkami; niezależnie optymalizowane mapowania nie zbiegają się do jednego klucza. Dopasowania słownikowe są ponad niektórymi prostymi kontrolami losowymi, lecz znacznie słabsze od autentycznych tekstów porównawczych.
-- Hipotezy Baalat/Gebal, daty „w siódmym roku”, imienia Ḥuru-Baʿilu, modlitwy i dokumentu polityczno-prawnego pozostają niepotwierdzone. Nie można przedstawić ich jako tłumaczenia.
-- Dalsze zwiększanie liczby losowych prób na tych samych 676 znakach nie rozwiąże głównego problemu. Priorytet: audyt korpusu, nowe inskrypcje, testy na znanych pismach i model dopuszczający sylaby, logogramy oraz niepewność znaku i segmentacji.
-
-## 1. Dane, konwencje i pochodzenie
-
-Pierwotna transkrypcja została ręcznie przepisana z projektu Abjads, który wykorzystuje oznaczenia Dunanda. Identyfikatory typu A10, E7, G17 nie oznaczają wartości fonetycznych. Zapis źródłowy przechowuje `original/byblos_analysis.py` (`raw_c`, `raw_d`), a jego kopia robocza znajduje się w `src/`. Z pliku utworzono dodatkowo TSV z identyfikatorami tabliczki, strony (roboczy podział), wiersza, pozycji, znaku surowego, zamaskowanego i flagą wykluczenia. TSV to eksport, nie niezależna transkrypcja.
-
-| Parametr | c | d |
-|---|---:|---:|
-| Wiersze | 15 | 41 |
-| Pozycje w lokalnym zapisie | 228 | 466 |
-| Pozycje niemaskowane | 217 | 459 |
-| Wykluczone pozycje | 11 | 7 |
-| Typy niemaskowanych znaków | 52 | 67 |
-| Entropia empiryczna, bity/znak | 5,160485 | 5,511482 |
-| Indeks koincydencji | 0,031618 | 0,025887 |
-
-Łączna liczba typów: 77; liczba wspólnych typów: 42. Liczby odnoszą się do lokalnego zapisu, a nie do kanonicznego katalogu znaków. W publikacjach występują inne liczby, np. około 457 lub 461 znaków d, zależnie od konwencji. Nie należy traktować 77 typów jako dowodu, że pismo ma 77 grafemów. Identyfikatory takie jak A520 i A5555 oraz oznaczenia `?n` wymagają porównania z oryginalnym katalogiem.
-
-**Przetwarzanie.** Funkcja `mask()` zastępuje dwa sporne znaki w pierwszym wierszu d oraz końcową serię siedmiu E19 w c znakami niepewnymi. Pozostałe pozycje z `?` również stanowią bariery. Nie sklejano fragmentów po obu stronach niepewnej pozycji. Analiza podstawowa liczy n-gramy w wierszach; analiza ciągła łączy wiersze z zachowaniem roboczych granic stron (c: po 13; d: po 22). Należy sprawdzić podział stron oraz kierunek odczytu na wydaniu źródłowym; skrypty przyjmują kierunek lokalnej transkrypcji jako podstawowy.
-
-**Materiał porównawczy.** `byblos_language_test.py` zawiera ręcznie zebrane fragmenty fenickie (KAI 4 i KAI 14: 807 znormalizowanych pozycji) oraz ugaryckie (KTU 1.3, 1.4 i 1.6: 1301). W rundzie 4 dodano KAI 24 (283 pozycje). Normalizacja redukuje alfabet do 22 klas, scala część odrębnych ugaryckich fonemów i mapuje część zapisu samogłoskowego na apostrof. To uproszczony model porównawczy, nie fonologicznie pełny korpus. Nie pobrano kompletnych korpusów akadyjskich, egipskich, huryckich ani hebrajskich. W rundach 4–6 porównania kluczy często ograniczono do wspólnego podzbioru 63 znaków (w d 448 pozycji unigramowych, 430 bigramowych, 415 trigramowych). Nie mieszać tych mianowników z pełnymi 459 pozycjami.
-
-## 2. Iteracja 1 — statystyka, powtórzenia i pierwsze kotwice
-
-**Kod:** `byblos_analysis.py`, `byblos_extra.py`.
-
-Zliczono częstości znaków, entropię Shannona i indeks koincydencji. Najczęstsze identyfikatory d: E7 (32), E8 (26), G3 (20), E6 (19), D2 i G8 (po 16), D3, F5 i B5 (po 15), G6 i G17 (po 14), E5 (13). Nie wyciągać wniosku, że E7 oznacza konkretną częstą głoskę; rozkład zależy od systemu pisma i gatunku.
-
-**Monte Carlo, null unigramowy.** Wygenerowano 5000 tekstów zachowujących rozkład znaków, długości wierszy oraz bariery. Statystyka to liczba par identycznych n-gramów `Σ f(g)(f(g)-1)/2`, nie liczba unikalnych słów.
-
-| n | Pary powtórzeń d w wierszach (sprawdzone przy pakowaniu) | Średnia losowa raportowana wcześniej |
-|---|---:|---:|
-| 2 | 217 | 58,056 |
-| 3 | 60 | 1,245 |
-| 4 | 20 | 0,033 |
-| 5 | 4 | 0,0004 |
-| 6 | 2 | — |
-
-Dla n = 2–5 w rozmowie raportowano brak przekroczeń w 5000 próbach, empiryczne p ≈ 0,0002. Średnie i p z pierwszej rundy nie mają zachowanego osobnego logu; kod jest dostępny do powtórzenia. Null niszczy wszystkie zależności lokalne. Wynik pokazuje uporządkowanie, nie język czy znaczenie.
-
-**Najważniejsze sekwencje (po połączeniu wierszy w obrębie strony):**
-
-| ID | Ciąg | Położenie |
-|---|---|---|
-| α | E23 E7 A21 G13 G1 A10 E7 E23 B8 E18 | d 21–22, 27 |
-| β | A17 E5 G6 E8 G3 F5 E5 E6 | d 11, 13–14 |
-| γ | G4 E8 B3 D4 A4 G8 | d 3, 23–24 |
-| δ | E6 B5 E8 E7 | d 24, 25, 28, 29 |
-| ε | A14 A18 B8 D3 D4 G6 | c 8, d 16 |
-
-Wspólne unikalne ciągi c/d: 16 trójek, 5 czwórek, 2 piątki, 1 szóstka. Pierwotna kontrola losowa zachowywała unigramy. Są to kandydaci na powtarzalne jednostki, nie zidentyfikowane wyrazy. Sekwencja α może przekraczać granicę wyrazu; nie ma pewnych separatorów.
-
-**Hipotezy fonetyczne z pieczęci cylindrycznej.** W rozmowie rozpatrywano pieczęć przypisywaną pismu Byblos z przedstawieniem rodziny Echnatona, w której Mäder proponował m.in. wartości me i pa na podstawie imion córek. H1 → pa oraz później E6 → en to robocze identyfikacje graficzne, nie potwierdzone mapowania. Przynależność pieczęci do tego pisma jest kwestionowana w Vita i Zamora (2018). Nie traktować jej jako pewnej bilingwy. Odczyty H1 → ku (Colless) i E6 → la (Colless) są konkurencyjne.
-
-## 3. Iteracja 2 — kontrola zachowująca bigramy i alternacje
-
-**Kod/log:** `byblos_round3.py`, `byblos_round3_results.txt`.
-
-Losowano 10 000 ścieżek Eulera w grafie skierowanym znaków; dla każdego segmentu zachowano jego pierwszy znak i dokładny multizbiór krawędzi (bigramów). Sprawdzono programowo zgodność bigramów dla pierwszej symulacji. Losowanie kolejności krawędzi nie jest jednostajnym rozkładem po wszystkich możliwych ciągach; dlatego p jest warunkowe wobec tej procedury.
-
-| n | Pary powtórzeń d | Średnia null | Maksimum null | p MC | Wspólne unikalne n-gramy c/d | p dla wspólności |
-|---|---:|---:|---:|---:|---:|---:|
-| 3 | 73 | 37,5127 | 58 | 0,000100 | 16 | 0,000200 |
-| 4 | 28 | 5,2651 | 19 | 0,000100 | 5 | 0,000200 |
-| 5 | 13 | 0,5904 | 7 | 0,000100 | 2 | 0,034597 |
-| 6 | 9 | 0,0772 | 4 | 0,000100 | 1 | 0,034597 |
-| 7 | 6 | 0,0107 | 3 | 0,000100 | 0 | 1 |
-| 8 | 4 | 0,0011 | 2 | 0,000100 | 0 | 1 |
-
-Wniosek: d wykazuje regularności wyższego rzędu ponad ten konkretny model bigramowy. Wspólne sekwencje między dokumentami są interesujące, ale p dla dłuższych ciągów jest słabsze i bez korekty wielokrotnych testów.
-
-**Wzorzec G13–X–A10–Y:** c: G13 B11 A10 G17 (3) oraz G13 B11 A10 E7 (2); d: G13 G1 A10 G17 (1) oraz G13 G1 A10 E7 (3). G1 występuje w d 12 razy, w c zero; B11 występuje również w d poza tym rdzeniem. Zmiany X/Y mogą być odmiennymi znakami, alografami, fonetyką lub sąsiedztwem słów. Nie wolno scalać znaków bez kontroli.
-
-## 4. Iteracja 3 — modele językowe, kotwice Baalat/Gebal i wyżarzanie
-
-**Kod/logi:** `byblos_language_test.py`, `byblos_anchor_validation.py`, `byblos_constrained.py` i odpowiadające pliki `*_results.txt`, `*_keys.json`.
-
-Model: logarytmiczne prawdopodobieństwa unigramów, bigramów i trigramów z pseudolicznikiem 0,5, wagi 0,15/0,35/0,50. Wyższy (mniej ujemny) wynik oznacza lepsze dopasowanie. To średnia ważona różnych n-gramów, nie posterior poprawnego tłumaczenia. Podstawowy klucz Cartwrighta grupuje znaki w klasy spółgłoskowe. Symulowane wyżarzanie w pierwszym teście permutowało całe klasy (12 restartów × 2500 kroków × 2 języki × 2 kierunki = 120 000 kroków). Testy kontrolne: po 5000 permutacji klas dla kluczy i kontroli pozytywnej (50 000 łącznie w tym skrypcie).
-
-**Kotwice:** G13=b, B11/G1=ʿ, A10=l, G17=t → bʿlt (Baalat); E23=g, B8=b, E10=l → gbl (Gebal/Byblos). Odczyt Cartwrighta był inny: E23 B8 E10 proponowano jako egipską nazwę miasta typu KPN. Kotwice zostały narzucone dla eksperymentu, nie odczytane niezależnie.
-
-| Model | Cartwright c / d | Kotwice c / d | p Cartwright c / d | p kotwic c / d |
-|---|---|---|---|---|
-| Fenicki | −4,6253 / −4,6601 | −4,4319 / −4,5881 | 0,0176 / 0,0192 | 0,0002 / 0,0020 |
-| Ugarycki | −4,6784 / −4,7014 | −4,5455 / −4,6571 | 0,03179 / 0,02819 | 0,0008 / 0,0106 |
-
-Kontrola po usunięciu 6 wystąpień kotwic w c oraz 3 w d, bez KAI 4 dla fenickiego modelu, z losowaniem przypisań dla tych samych znaków:
-
-| Model | Zmiana score c | p c | Zmiana score d | p d |
-|---|---:|---:|---:|---:|
-| Fenicki | +0,02456 | 0,0158 | +0,03278 | 0,07359 |
-| Ugarycki | +0,06081 | 0,09498 | +0,03600 | 0,08598 |
-
-Tylko fenicki wynik c osiąga nominalne p < 0,05; bez korekty wielokrotnych prób. W modelu z ośmioma ustalonymi znakami zamieniano przypisania pojedynczych pozostałych znaków z zachowaniem liczby znaków w klasie (10 × 4000 × 4 = 160 000 prób; część pominięta dla identycznych wartości).
-
-| Model | Zgodność najlepszych niezależnych kluczy na wspólnych znakach (wg wcześniejszej analizy) | Przy ustalonych kotwicach, wspólne wolne znaki |
-|---|---:|---:|
-| Fenicki | 0/42 | 3/35 |
-| Ugarycki | 4/42 | 2/35 |
-
-W logu kotwic także zgodność po wszystkich 77 typach: 0 fenicki, 8 ugarycki. W logu optymalizacji ograniczonej: 5/69 wolnych w obu językach. Wyniki nie potwierdzają zbieżności klucza. Po dodatkowej analizie paleograficznej hipoteza A10=l została osłabiona przez konkurencyjną wartość n. Dalszy system ma traktować nazwy własne jako miękkie hipotezy, nie sztywne fakty.
-
-## 5. Iteracja 4 — klucz Collessa, hipoteza daty i alternatywne znaczenia
-
-**Kod/logi:** `byblos_round4.py`, `byblos_round4_compare.py`, `byblos_round4_holdout.py` i logi.
-
-Ręcznie dopasowano linie proponowanych odczytów sylabicznych Collessa do lokalnych identyfikatorów; zachowano tylko linie o zgodnych liczbach pozycji, wyłączono c11 (16 vs 15). Uzyskano 142 pary z c i 270 z d. Zgodność mapowania odtworzonego na c z odczytem Collessa d wyniosła 204/204 porównywalnych pozycji; w kierunku odwrotnym 132/133. To sprawdzenie konsekwencji **tego samego autora**, nie niezależna walidacja jego wartości fonetycznych.
-
-| Klucz | Fenicki c: p | Fenicki d: p | Ugarycki c: p | Ugarycki d: p |
-|---|---:|---:|---:|---:|
-| Cartwright | 0,0218 | 0,0204 | 0,0382 | 0,0466 |
-| Baalat | 0,0002 | 0,0030 | 0,0008 | 0,0160 |
-| Colless | 0,0002 | 0,0002 | 0,0004 | 0,0002 |
-| Data | 0,0352 | 0,0030 | 0,0868 | 0,0576 |
-
-Porównanie na 63 wspólnych typach, 5000 permutacji na kombinację. Dla d score Collessa −4,4597 (fenicki), −4,4219 (ugarycki), wyższe od Cartwrighta (−4,6567, −4,7178). Nie można na tej podstawie wybrać rodziny językowej: modele mają różne rozkłady, rozmiary i normalizację, a punkt odniesienia nie jest kalibrowany między językami.
-
-**Data:** koniec c zawiera D3 E14 E8 G17 ?9 ?10 oraz 7× E19. Wzorując się na propozycji Dhorme'a, testowano b-š-n-t (formuła „w roku”). W alternatywnym kluczu zmieniono trzy wartości, G17=t było już przypisane. Wynik d, poza pierwotną formułą: Δ = +0,0677, p = 0,0062 w fenickim; Δ = −0,0022, p = 0,1068 w ugaryckim. Na dodatkowej próbce KAI24: p = 0,3831; bez KAI4: p = 0,0045; po połączeniu KAI24 z fenickim bez KAI4: p = 0,0193. Efekt nie jest stabilny względem korpusu. Nie znamy znaczenia dwóch znaków przed liczbą ani rodzaju liczebnika. E19 ma również pojedyncze wystąpienia c7 i d31.
-
-**Imię władcy:** G7 A9 D3 E11 F3 (d1), G7 A4 D3 E11 F3 (d10), G7 A3 D3 E11 F3 (d19). Colless interpretuje jako Ḥuru-Baʿilu. Zmiana drugiego znaku może być wariantem lub odmienną formą, lecz test alografów nie daje jednoznacznego wsparcia. Proponowane treści polityczne, prawo, przymierze, daniny i sankcje są hipotezami z wcześniejszych odczytów, nie nowym tłumaczeniem projektu.
-
-**Kandydat na alternację:** E6 B5 E8 + E7 (4) lub G3 (2); Colless: la-ki-ti-ma / la-ki-ti-ya. Nie dowiedziono, że to wspólny rdzeń lub że odnosi się do prawa.
-
-## 6. Iteracja 5 — paleografia, słownik, alografy i coda
-
-**Kod/log:** `byblos_round5.py`, `byblos_round5_results.txt`, README rundy 5.
-
-Ręczne mapowania inspirowane porównaniami Hoch i Morenza (Vita i Zamora 2018, fig. 23a, 26a–b, 29) zestawiono z Cartwrightem i Colless'em. Zgodne w obu mapowaniach: A10=n, A12=ʿ, A16=r, D3=b. Konflikty: D5=d/ḥ, E3=ʿ/q. Inne propozycje: G17=t, B5=k, E6=l, D4=t. Nie dokonano niezależnego pomiaru kształtu znaków; poprawność crosswalku trzeba odtworzyć z figur. Acrofonia zakłada nazwę obiektu w danym języku (np. wąż *naḥaš*, dom *baytu*, oko *ʿaynu*), lecz sama zgodność kształtu nie dowodzi fonetyki. Nie wprowadzać domyślnie E19=g do modelu, gdyż możliwa jest funkcja liczbowa.
-
-**Słownik i segmentacja DP.** Dwa małe słowniki (fenicki 96 form, ugarycki 143). Algorytm szuka optymalnego podziału, dopuszczając nieznane odcinki; nie jest to dowód segmentacji. Test kierunku odczytu: porównanie z zapisem odwróconym.
-
-| Klucz | Pokrycie ugaryckie c: normalnie / od tyłu | Pokrycie ugaryckie d: normalnie / od tyłu |
-|---|---:|---:|
-| Cartwright | 11,48 / 14,35% | 14,96 / 13,17% |
-| Baalat | 11,96 / 12,92% | 12,72 / 10,71% |
-| Colless | 17,22 / 25,36% | 21,43 / 18,97% |
-| Colless+Hoch | 18,18 / 25,36% | 21,88 / 19,20% |
-| Colless+Morenz | 17,22 / 25,36% | 20,54 / 18,53% |
-| Autentyczny tekst ugarycki | 40,50 / 21,71% (kontrola) | — |
-
-Najlepszy wariant dla d (Colless+Hoch) działa na c lepiej po odwróceniu kierunku, co podważa interpretację. W oddzielnych testach n-gramowych zmiany paleograficzne nie uzyskały p < 0,05 w kontroli losującej jedynie zmienione przypisania. Przykład d, fenicki, Colless+Hoch: Δ = +0,01852, p = 0,1509.
-
-**Test alografów:** po wyłączeniu pierwotnej formuły i jej sąsiedztwa oceniano predykcję na innych stronach. Dodatnia różnica oznacza poprawę po połączeniu. B11/G1: −0,521 bit/event w przód, −0,2414 w tył; brak wsparcia dla scalenia. A3/A4/A9: +0,0095 w przód, −0,4345 w tył; niejednoznaczne. Małe liczebności.
-
-**Coda:** zainspirowano się niezależną hipotezą strukturalną projektu GoodClaudeHunting (nierecenzowaną), postulującą podział po d30. Sprawdzono pokrycie znaków powtarzającymi się sekwencjami wewnątrz wierszy; 10 000 przestawień wierszy dla każdego progu.
-
-| Minimalna długość powtórzenia | d1–30 | d31–41 | p |
-|---|---:|---:|---:|
-| 3 | 138/347 = 39,77% | 8/112 = 7,14% | 0,0001 |
-| 4 | 87/347 = 25,07% | 4/112 = 3,57% | 0,0043 |
-| 5 | 24/347 = 6,92% | 0/112 = 0% | 0,26677 |
-
-Dane wspierają różnice w skupieniu powtórzeń dla tego podziału; null zakłada wymienialność wierszy, może nie uwzględniać różnicy stron, długości i tematyki. Nie wynika z nich liturgiczny charakter ani liczba części. Należy porównać wszystkie możliwe punkty zmiany, skorygować selekcję i uwzględnić obie strony. Nie jest to nowa, niewidziana inskrypcja.
-
-**Szpatułka e:** roboczy odpis fragmentu z fig. 13: `A17 B3 ? E4 ? ? A17 ?` / `? E3 E18 ?` / `E19 × 5`. Nie był użyty w testach ilościowych, wymaga ponownego odczytu fotografii. Seria pięciu znaków może być liczbą; nie dowodzi datowania.
-
-## 7. Iteracja 6 — test dziesięciu metod
-
-**Kod/logi:** `byblos_round6.py`, `byblos_round6_extra.py`, `byblos_round6_results.txt`, `byblos_round6_extra_results.txt`. Rozdział syntetyzuje ostatnie eksperymenty wraz z analizami jakościowymi. Nie wszystkie metody są porównywalne jednym wskaźnikiem.
-
-### 7.1. Metoda Kober: alternacje końcówkowe
-
-Dla każdej dwuznakowej podstawy zebrano różne znaki następujące po niej. Pięć par alternacji występuje na obu tabliczkach:
-
-| Para | Podstawy na c | Podstawy na d |
-|---|---|---|
-| E7 / G17 | B11 A10; E14 E8 | E8 G3; G1 A10 |
-| E5 / E8 | D3 B11 | E5 G6 |
-| E23 / F5 | E22 E7 | A10 E7 |
-| E1 / E7 | B8 E10 | B5 A12 |
-| B9 / E8 | D3 E14 | E6 B5 |
-
-Statystyka: maksymalna liczba niezależnych podstaw wspierających tę samą parę na słabszej z dwóch tabliczek. Obserwacja 2, średnia null 1,176; 1000 ścieżek Eulera; p = 0,176823. Wynik nieistotny. Opracowanie pełnej siatki Kober–Ventris wymaga więcej tekstów i wiarygodnej segmentacji. Nie narzucono fonetyki.
-
-### 7.2. Bayes: wspólny vs osobne rozkłady znaków
-
-Porównanie zintegrowanej wiarygodności modeli wielomianowych z symetrycznym priorem Dirichleta. log10 BF dodatni wspiera wspólny rozkład, ujemny dwa osobne.
-
-| α na typ znaku | log10 BF wspólny/osobny |
-|---:|---:|
-| 0,1 | +1,6489 |
-| 0,5 | −5,2506 |
-| 1 | −2,3814 |
-| 2 | +2,9561 |
-
-Silna zależność od prioru. Model częstotliwości nie odpowiada wprost na pytanie o wspólny język. To nie jest pełna bayesowska deszyfracja; ta pozostaje do wykonania.
-
-### 7.3. HMM: struktura ukryta
-
-Modele 2/3/4 stany, 3 inicjalizacje każdy, 20 iteracji EM (łącznie 18 treningów). Wygładzanie stanów i emisji, wybór inicjalizacji na podstawie wiarygodności treningowej. Słownik 77 typów z obu dokumentów jest znany z góry; uwzględnić to przy projektowaniu ścisłego holdoutu.
-
-| Model | c→d, bity/znak | d→c, bity/znak |
-|---|---:|---:|
-| Unigram | 6,323601 | 5,951764 |
-| Bigram | 6,584115 | 6,179959 |
-| HMM 2 | 6,323246 | 5,970056 |
-| HMM 3 | 6,194903 | 5,996897 |
-| HMM 4 | 6,160965 | 5,872486 |
-
-HMM4 poprawia predykcję względem unigramu o 0,16264 i 0,07928 bita/znak; potrzebne przedziały niepewności, większy sweep wygładzania i walidacja na nowych obiektach. Nie wyprowadzono granic słów. Top 5 znaków emisji modelu uczonego na d: stan 1 E7/G17/B5/E8/E5; 2 F5/A4/D3/G13/D9; 3 D2/E8/E6/G3/G6; 4 G8/G1/G3/D4/C2. Numery stanów są arbitralne i nie odpowiadają nazwanym kategoriom gramatycznym.
-
-### 7.4. Paleografia: ponowna ocena na wydzielonych próbkach językowych
-
-Użyto dotychczasowych ręcznych mapowań Hoch/Morenz, a nie świeżego pomiaru obrazu. Ocena na ostatnim fragmencie PH/UG z wcześniejszego materiału. Wyższy score = lepiej.
-
-| Klucz | Fenicki d | Ugarycki d |
-|---|---:|---:|
-| Cartwright | −4,5767 | −4,6942 |
-| Colless | −4,4457 | −4,4081 |
-| Colless+Hoch | −4,4378 | −4,4203 |
-| Colless+Morenz | −4,4449 | −4,4181 |
-| Cartwright+Hoch | −4,5697 | −4,6580 |
-| Cartwright+Morenz | −4,5609 | −4,6688 |
-| Baalat | −4,5190 | −4,6368 |
-
-Brak konsekwentnej poprawy po narzuceniu wartości paleograficznych. Zgodność hipotez A10=n, A12=ʿ, A16=r, D3=b nie jest niezależnym dowodem fonetycznym.
-
-### 7.5. Algorytm genetyczny
-
-Populacja 40, 65 pokoleń, elita 8, 3 seedy na kierunek, 6 przebiegów, 15 600 ocen populacji (plus ocena końcowa). Krzyżowanie porządkowe i mutacja zamiany. Optymalizacja **permutacji klas Cartwrighta**, nie dowolnej mapy 77 znaków na sylaby.
-
-| Kierunek | Bazowy train | Nowy train | Bazowy test | Nowy test |
-|---|---:|---:|---:|---:|
-| c→d | −4,59649 | −4,21267 | −4,63013 | −4,51810 |
-| d→c | −4,63013 | −4,27887 | −4,59649 | −4,49956 |
-
-Transfer dodatni, znacznie większa poprawa treningowa. Brak uzasadnienia, by utożsamiać optimum statystyczne z tłumaczeniem. Skrypt nie eksportuje kluczy GA i HMM jako trwałych artefaktów; następna wersja powinna zapisywać pełne parametry, stan RNG, wyniki wszystkich restartów.
-
-### 7.6. Słownik / przybliżona analiza wyrazów pokrewnych
-
-Wyrazy o długości ≥3 z próbek fenickich (81 form) i ugaryckich (124), po usunięciu wspólnych form z obu słowników. Maksymalizacja pokrycia przez niepokrywające się dopasowania podciągów (DP). Nie jest to analiza historycznych odpowiedniości fonetycznych w ścisłym sensie ani morfologiczna segmentacja.
-
-| Klucz | Pokrycie UG c | Pokrycie UG d |
-|---|---:|---:|
-| Cartwright | 2,87% | 2,68% |
-| Colless | 8,61% | 10,27% |
-| Colless+Hoch | 8,61% | 8,93% |
-| Colless+Morenz | 8,61% | 9,38% |
-| Cartwright+Hoch | 1,44% | 2,68% |
-| Cartwright+Morenz | 0% | 2,01% |
-| Baalat | 9,09% | 4,91% |
-
-Autentyczna próbka UG (ostatni fragment): 26,16%; autentyczna PH: 32,43%. Kontrola 500 permutacji dla wcześniej wybranego Colless+Hoch na d: UG 8,93%, p=0,001996; PH 3,35%, p=0,027944. Wartości p eksploracyjne, po wcześniejszej selekcji modeli, nie skorygowane. Podciągi UG w tym wariancie: rbʿ (3), l'm (3), brk (2), bʿl (1), ybn (1), ydšn (1), bty (1), ḥmš (1). PH: tḥt (2), bnm (2), ykn (1). Znaczenia potencjalne: cztery, błogosławić, pan, budować, mój dom, pięć; zależą od morfologii i kontekstu. Nie uzyskano spójnego zdania ani granic tych słów.
-
-### 7.7. GNN: predykcja krawędzi grafu znaków
-
-Prototyp PyTorch: one-hot + znormalizowane wiersze macierzy wejściowej i wyjściowej sąsiadów; warstwa 32, ReLU, predykcja softmax; 70% par z tabliczki treningowej buduje graf, pozostałe służą do uczenia predykcji, test na drugiej tabliczce. Pięć seedów na kierunek, 80 epok AdamW. Średnie bity na przewidywany znak docelowy:
-
-| Model | c→d | d→c |
-|---|---:|---:|
-| Unigram (ten sam podzbiór grafu) | 6,28587 | 5,93544 |
-| Bigram | 6,49956 | 6,16841 |
-| Prototyp grafowy | 7,43733 | 6,99562 |
-
-Wynik negatywny dla tej architektury. Nie porównywać bezpośrednio wartości z tabelą HMM (inny podział danych i mianownik). Na małym korpusie priorytet mają prostsze modele.
-
-### 7.8. Kontekst archeologiczny (jakościowo)
-
-Wcześniejsza kwerenda wskazywała, że tabliczki c/d i szpatułka b pochodzą ze wspólnego kontekstu wiązanego ze środkową epoką brązu. Wymaga sprawdzenia oryginalnego raportu wykopaliskowego. Hipotezy: tekst liturgiczny (powtórzenia), prawny lub królewski (potencjalne formuły), gospodarczy (liczebniki). Żaden gatunek nie został rozstrzygnięty. Pojedyncze E19 w d i siedmiokrotne w c osłabiają prostą hipotezę liczbowego rejestru dla d, ale nie wykluczają liczebników zapisanych słownie. Brak ilościowego klasyfikatora gatunku.
-
-### 7.9. Brute force ograniczony do 6 klas
-
-Wszystkie 720 permutacji klas h, r, w, t, ḥ, m; reszta klucza nieruszona. Wybór wyłącznie na podstawie treningu. Dla c→d wynik testowy −4,6410 (baza −4,6301), percentyl 45,42%; dla d→c −4,7007 (baza −4,5965), percentyl 2,78%. Ograniczony brute force przetrenowuje. Nie dowodzi nieskuteczności wszystkich metod dokładnych (np. SAT/SMT, beam search na ograniczonym modelu).
-
-### 7.10. Bezpośrednie tłumaczenie LLM (jakościowo)
-
-Wiersz d28: `B10 H1 D4 E6 B5 E8 E7 B10 H1 D4 A13 G3`. W propozycji Collessa: `za ku ta la ki ti ma za ku ta zu ya`. Robocza segmentacja `zakuta / lakitima / zakuta / zuya` pozwala spekulować o semickim rdzeniu związanym z czystością lub zwolnieniem z obowiązku; brak gramatycznie spójnego i niezależnie sprawdzalnego tłumaczenia. LLM służy wyłącznie generowaniu testowalnych hipotez i krytyce. Nie oceniano ilościowo jakości tłumaczenia.
-
-## 8. Podsumowanie stanu hipotez
-
-| Hipoteza | Stan | Następny test rozstrzygający |
-|---|---|---|
-| Tekst ma strukturę wyższego rzędu niż unigram/bigram | Wsparta konkretnymi kontrolami statystycznymi | Alternatywne nulle, analiza całego korpusu |
-| E7/G17 to końcówki fleksyjne | Słaba, niepotwierdzona | Nowe podstawy, segmentacja, kontrola maksimum |
-| B11=G1 (alografy) | Nie wsparta po wyłączeniu formuły | Kształt, skryba, nowe wystąpienia |
-| A3/A4/A9 to warianty | Niejednoznaczna | Klasyfikacja obrazu i predykcja |
-| Pismo sylabiczne/logosylabiczne | Wiarygodna hipoteza robocza, nie dowiedziona | Model syllabary vs abjad vs logosyllabary na kontrolach |
-| Zachodniosemicki język | Trop, nie dowiedziony | Kalibrowane porównanie wielu rodzin i języków |
-| Colless najlepszym kluczem | Najczęściej najlepszy dla d w testowanych konfiguracjach | Niezależne inskrypcje, pełny syllabary model |
-| Baalat/Gebal | Osłabiona; kotwice wymuszone | Niezależna fonetyka i gramatyka |
-| Data bšnt + 7 | Niejednolita zależnie od korpusu | Inskrypcja e i inne formuły liczbowe |
-| H1=pa, E6=en | Słabe; pieczęć sporna | Zweryfikowany crosswalk i niezależne imiona |
-| Ḥuru-Baʿilu | Propozycja Collessa, nie odczyt własny | Potwierdzona fonetyka i tytulatura |
-| Coda d31–41 | Wsparta jako różnica powtórzeń dla podanego podziału | Analiza changepoint z korektą selekcji |
-| Modlitwa / dokument prawny | Nierozstrzygnięte | Modele gatunkowe i nowy odczyt formuł |
-| Pełne tłumaczenie | Nieosiągnięte | Stabilny klucz, niezależne przewidywania |
-
-## 9. Audyt ryzyka i ograniczenia
-
-1. Dane: ręczny odpis jednego internetowego źródła, bez niezależnej kontroli skanów. Weryfikacji wymagają inwentarz znaków, homografie, alografy, oznaczenia uszkodzeń, orientacja, podział stron. Nie mamy pełnych 15 inskrypcji wspominanych w badaniach Mädera. Nie należy ekstrapolować 77 typów na cały korpus.
-2. c i d są holdoutami wyłącznie w ramach poszczególnych treningów. Obie wcześniej oglądano i wielokrotnie używano do selekcji metod, dlatego nie stanowią ślepego zbioru walidacyjnego. Ostatnie fragmenty PH/UG też były wcześniej używane w innych rundach.
-3. Małe korpusy, wymuszone redukcje 30→22 klas w przypadku UG i uproszczona normalizacja zmieniają rozkłady. Nieporównywalne wyniki między językami bez kalibracji. Przyszłe modele powinny zachować oryginalne grafemy/fonemy i przechowywać warianty normalizacji.
-4. Zbyt prosty model klucza: pełne pismo może kodować sylaby, logogramy, liczby, determinatywy, homofony i warianty. N-gram spółgłoskowy nie odzyskuje samogłosek ani morfologii. Optymalizacja klas nie przeszukuje całej przestrzeni kluczy.
-5. Statystyka: p dotyczy konkretnego modelu zerowego, nie prawdopodobieństwa poprawnego odczytu. Wartości po selekcji hipotez wymagają korekt i replikacji. Euler-shuffle jest niejednostajny; tasowanie wierszy zakłada wymienialność. Rozmiar efektu, kontrola wyboru maksimum i kalibracja powinny towarzyszyć wynikom.
-6. Klucze Cartwrighta/Collessa i paleograficzne crosswalki są lokalnymi rekonstrukcjami. Zgodność Collessa z własnymi odczytami jest niemal tautologiczna, nie walidacja zewnętrzna. Ręczne przypisania mogą być błędne. Nie oznaczać ich jako potwierdzone.
-7. Klasyfikacje gatunku i znaczenia słów są interpretacjami, nie obserwacjami. Wymagana replikacja na wcześniej niebadanych tekstach i konsultacja epigraficzna. Nie ma gwarancji, że obecnie istniejące dane pozwalają na jednoznaczną deszyfrację.
-8. Reprodukowalność: zachowano oryginalne skrypty/logi, zrobiono przenośne kopie z poprawionymi ścieżkami JSON. Pierwsze skrypty nie zapisywały logów automatycznie, nie wszystkie poprzednie testy ponowiono. Brakuje zamrożonych wersji pakietów, testów jednostkowych, pełnej historii danych, parametrów niektórych modeli. Nie przedstawiać wszystkich wypowiedzi rozmowy jako zweryfikowanych faktów archeologicznych.
-
-## 10. Dalsza strategia badawcza — instrukcja naukowa dla Astry
-
-### Etap A. Audyt i dane (priorytet najwyższy)
-
-Pozyskaj oryginalne tablice Dunanda, Vita i Zamora (2018), katalog Mnamon oraz dane GEAS/Mäder. Sprawdź każdy znak c/d, wprowadź pełny korpus, oddziel niepewne identyfikacje od uszkodzonych miejsc. Zapisuj źródło, stronę, figurę, współrzędne obrazu, transkrybenta, wariant i pewność. Nie uzupełniaj luk przez zgadywanie. Rozdziel korpus przed eksperymentami na training/development/test według całych zabytków; jeśli wszystkie zostały wcześniej wykorzystane, raportuj brak ślepego holdoutu. Ustal licencje przed dołączaniem źródeł. Zbuduj parser i testy zgodności z historycznymi wynikami. Zapisuj wersje środowiska, seed i hash danych.
-
-### Etap B. Benchmark na znanych pismach
-
-Zbuduj kontrolę pozytywną: zakoduj fragmenty tekstów znanych języków w sposób symulujący nieznany abjad, sylabariusz CV/VC, pismo mieszane, homofony, brak separatorów, uszkodzenia i wielkość naszego korpusu. Przetestuj także autentyczny zanonimizowany zapis linearny B lub ugarycki. Wymagaj odzyskania wartości znaków, granic słów i rodziny językowej w realistycznie małej próbce. Kontrole negatywne: losowy tekst, niepowiązane języki, modele zachowujące długości i bigramy, teksty formułowe bez wspólnej semantyki. Skalibruj oczekiwany błąd i fałszywe odkrycia. Nie zakładaj, że sukces na dużym korpusie przenosi się na Byblos.
-
-### Etap C. Struktura bez fonetyki
-
-Zastosuj metodę Kober do wszystkich długości rdzeni z kontrolą wielokrotnej selekcji, graf alternacji i klasteryzację kontekstową. Porównaj HMM z wygładzanymi n-gramami, HSMM (jawne długości segmentów), unigramowym modelem subword, MDL i bayesowską segmentacją. Zapisuj posterior granic, nie tylko jedną segmentację. Analizuj nieznaną granicę cody za pomocą changepoint oraz permutacji warunkowych. Zweryfikuj hipotezy alografów zarówno graficznie, jak i kontekstowo; nie scalaj znaków automatycznie.
-
-### Etap D. Paleografia i kotwice
-
-Utwórz macierz hipotez `znak × wartość` z uzasadnieniem źródłowym; porównaj egipskie hieroglify, protosemickie znaki i możliwe konwencje zapisu sylab. Reprezentuj wartości jako rozkłady a priori, nie twarde podstawienia, chyba że istnieje niezależny dowód. Analizuj liczby (E19), potencjalne imiona władców, nazwy miejsc i bóstw, chronologię, formuły darów i przymierzy. Zweryfikuj status pieczęci cylindrycznej i identyczność poszczególnych grafemów. Testuj kotwice z usunięciem trafień oraz sąsiedztwa, na innych artefaktach. Stosuj modele bez kotwic jako punkt odniesienia.
-
-### Etap E. Wielojęzyczna deszyfracja
-
-Pozyskaj rzeczywiste, licencjonowane korpusy fenickie, ugaryckie, wczesnohebrajskie, akadyjskie, egipskie, huryckie; dodaj kontrolne języki niespokrewnione. Ustal, czy używać transliteracji spółgłoskowej, syllabic, czy obu. Rozwijaj podejścia historycznej fonologii/cognate matching (Luo i współautorzy), nie jedynie dopasowanie podciągów. Porównaj warianty abjad, CV/VC/CVC, system mieszany z determinatywami, liczebnikami i logogramami. Modeluj łączną wiarygodność klucza K, segmentacji B, języka L i tekstu D z priorami paleograficznymi oraz karą złożoności; np. `log p(D | K,B,L) + log p(K | paleografia) + log p(B,L)`, jawnie określając model generatywny i nie mnożąc dwukrotnie tej samej informacji. Użyj MCMC/wyżarzania, beam search, optymalizacji ewolucyjnej lub dokładnych ograniczeń w podproblemach. Zachowuj kilka konkurencyjnych kluczy i niepewność per znak. Kryterium: kalibrowane wyniki na nowych artefaktach, nie score treningowy.
-
-### Etap F. Weryfikacja semantyczna
-
-Odtwórz możliwe pełne zdania tylko przy konsekwentnym kluczu. Wyjaśnij morfologię, składnię, sens historyczny i użycie znaków; policz wszystkie nierozwiązane pozycje i wyjątki. Zapisz przewidywania dla nieużytych inskrypcji przed ich odsłonięciem. Jeśli model nie przewiduje nowych danych lepiej od kontroli, obniż rangę hipotezy. Nie przedstawiaj generowanego przez LLM tłumaczenia jako odkrycia.
-
-### Architektura zespołu agentów
-
-Role: archeolog (kontekst, datowanie, typologia), lingwista (historyczna fonologia/morfologia), kryptograf (model zerowy i optymalizacja), programista (reprodukowalność, pipeline), recenzent (próbuje obalić wyniki). Role mogą być realizowane przez jednego agenta w oddzielnych krokach, nie wymagają faktycznych równoległych agentów. Pętla: hipoteza → przewidywanie → eksperyment → kontrola → decyzja → log → następna hipoteza. Nie zatrzymuj się po samym zaproponowaniu eksperymentu, ale przestrzegaj limitów narzędzi, czasu i zasobów. Brak możliwości rozstrzygnięcia raportuj jako wynik.
-
-## 11. Źródła i literatura do weryfikacji
-
-Poniższy wykaz zawiera adresy zachowane w rozmowie i kodzie. Nie są ponownie zweryfikowane podczas przygotowania handoffu. Artykuły recenzowane, opracowania historyczne i niepeer-reviewowane projekty należy traktować oddzielnie. Przy pozyskiwaniu pełnych danych sprawdź wersję i licencję.
-
-**Bezpośrednio Byblos:**
-
-- Abjads, transkrypcja wg Dunanda: https://www.abjads.org/html/data/text-version-dunand.txt — źródło ręcznego odpisu, nie edycja krytyczna.
-- Vita, J.-P. i Zamora, J. Á. (2018), *The Byblos Script*: https://www.garshin.ru/linguistics/scripts/alphabet/proto-abc/proto-byblos/_pdf/byblos-script%20%28vita%2C%20zamora%2C%20smea%202018-1%29.pdf — figury, katalog, kontekst, przegląd prób odczytu.
-- Mnamon: https://mnamon.sns.it/index.php?id=3&lang=en&page=Scrittura — katalog i kontekst pisma.
-- Mäder (2022), *Detecting word boundaries in the Byblos syllabary*: https://bop.unibe.ch/baf/article/view/7186 — segmentacja i korpus.
-- GEAS: https://center-for-decipherment.ch/tool/#script=byblos — potencjalne dane i narzędzia.
-- Brian Colless, proponowane odczyty (blog, nie konsensus): https://cryptcracker.blogspot.com/2021/01/byblos-syllabic-texts.html
-- Dhorme, 1946 (historyczna propozycja): https://www.persee.fr/doc/syria_0039-7946_1946_num_25_1_4447?pageId=T1_3
-- *On the Byblos Script*: https://www.academia.edu/7961366/On_the_Byblos_Script — link zachowany w README, sprawdzić metadane.
-- GoodClaudeHunting, hipoteza refrenów i cody (nierecenzowana): https://www.goodclaudehunting.com/discoveries/byblos-syllabary-refrain-framed-liturgical-structure
-- Do odnalezienia w wydaniach pierwotnych: Dunand (1945), prace Hoch (1990), Morenza (2011), Zauzicha (2015), Mendenhalla (1985), Schmutz i Mädera o pieczęci z imionami córek Echnatona. Poprzednie rozmowy cytowały te prace, ale pełnych tekstów i bibliografii nie zachowano w pakiecie. Nie przypisuj im szczegółowych twierdzeń bez sprawdzenia.
-
-**Materiał porównawczy:**
-
-- KAI 4 (Jehimilk), KAI 14 (Eszmunazar), KTU 1.3, 1.4, 1.6 — odpisy robocze w `byblos_language_test.py`; dokładne edycje każdej linii wymagają audytu.
-- KAI 24 (Kilamuwa): https://deaps.osu.edu/text_objects/11464 — dodatkowa próbka, ręczna normalizacja w `byblos_round4_holdout.py`.
-
-**Metody:**
-
-- John Chadwick, *The Decipherment of Linear B*: https://www.cambridge.org/core/books/decipherment-of-linear-b/355010F0D2E60DAF395D7986C7A224B5/listing — metoda Kober–Ventris, test Blegena.
-- *Neural Decipherment via Minimum-Cost Flow* (2019): https://aclanthology.org/P19-1303/ — model wyrazów pokrewnych.
-- *Deciphering Undersegmented Ancient Scripts Using Phonetic Prior*: https://research.google/pubs/deciphering-undersegmented-ancient-scripts-using-phonetic-prior/ ; wersja ACL: https://aclanthology.org/2021.tacl-1.5/ — jednoczesne modelowanie segmentacji i fonetyki.
-- *On automatic decipherment of lost ancient scripts* (2025): https://pmc.ncbi.nlm.nih.gov/articles/PMC12162589/ — podejścia kombinatoryczne.
-
-Historyczne analogie: Champollion korzystał z bilingwalnego/trójpisemnego materiału i imion własnych; Grotefend z przewidywalnych formuł genealogicznych; Kober z alternacji bez wcześniejszego założenia języka, Ventris z siatki fonetycznej i toponimów, Blegen z niezależnej walidacji. Strategia Byblos powinna łączyć te idee z metodami probabilistycznymi, ale nie zakładać, że korpus Byblos zawiera tyle informacji co tamte pisma.
-
-## 12. Struktura przekazania
-
-- `REPORT.md`: ten raport.
-- `AGENTS.md`: instrukcje dla Codexa, kryteria akceptacji i roadmapa.
-- `README.md`: środowisko i kolejność uruchamiania.
-- `original/`: zachowane skrypty, logi, klucze JSON i README rund, bez zmian.
-- `src/`: kopie skryptów z poprawionymi trzema ścieżkami JSON na względne; wcześniejsze pliki kluczy jako stan wejściowy. Uruchamiać z katalogu `src`.
-- `data/`: raw/masked TXT obu tabliczek oraz TSV z 694 pozycjami (676 niemaskowanych). Robocze granice stron, nie niezależne źródło.
-- `legacy_archives/`: oryginalne pakiety iteracji 3–6.
-- `requirements.txt`: NumPy, SciPy, PyTorch; wersje niezablokowane.
-- `MANIFEST.sha256`: sumy kontrolne plików pakietu (z wyłączeniem samego manifestu).
-
-**Cel końcowy:** uzyskać możliwie wiarygodne rozszyfrowanie, a jeśli dostępne dane nie pozwalają na jednoznaczne odczytanie, udokumentować najlepiej wspierane częściowe wyniki oraz to, jakie dodatkowe świadectwo mogłoby rozstrzygnąć konkurencyjne hipotezy. Aktualnie nie ma potwierdzonego odczytu żadnego pełnego zdania.
+# BYBLOS Research Lab — Comprehensive Research Report
+
+**Date:** December 13, 2026  
+**Scope:** Bronze Tablets `c` and `d` from Byblos + Full GEAS/OCBI Byblos Corpus (43 records, 14 canonical Dunand 1945/1978 artifacts `a–n`) + 6 External Ancient-Language Comparanda Corpora  
+**Status:** Full Phase I (Rounds 1–6) and Phase II (Experiments `exp00`–`exp07`) Completed — Writing System Typology, Key Falsifications, Information-Theoretic Decipherability Bounds, and Macro-Structural Architecture of Bronze Tablet `d` Verified; No Phonetic Translation of Any Full Sentence Confirmed
 
 ---
 
-## 13. Faza II — Realizacja pełnego programu badawczego (Etapy A–F, Eksperymenty `exp00`–`exp06`)
+## 0. Executive Summary
 
-Poniższa sekcja dokumentuje rzeczywistą realizację całego planu badawczego z sekcji 10 (Etapy A–F), wykonaną w pełni reprodukowalnie w katalogach `experiments/exp00_corpus_audit/` – `experiments/exp06_tablet_d_deep_structure/` oraz modułach `src/ocbi_corpus.py` i `src/comparanda.py`. Katalogi `original/` oraz `legacy_archives/` pozostały nienaruszone (zweryfikowano 54/54 sumy kontrolne w `MANIFEST.sha256`).
+The goal of **BYBLOS Research Lab** is to determine the writing system, linguistic affiliation, structural grammar, and — if information-theoretically supported — a verifiable decipherment of the **Byblos pseudohieroglyphic bronze tablets**, with special focus on **Bronze Tablet `d`**.
 
-### 13.1. Etap A (`exp00_corpus_audit`): Audyt danych i pozyskanie pełnego korpusu Byblos (GEAS/OCBI)
+The project was executed in two major phases:
+- **Phase I (Rounds 1–6, preserved intact in `original/` and `legacy_archives/`):** Exploratory statistical, formulaic, cryptanalytic, HMM, genetic-algorithm, and graph-prototype experiments restricted to the local transcription of Bronze Tablets `c` and `d` (676 unmasked tokens, 77 sign types).
+- **Phase II (Experiments `exp00`–`exp07`, reproducible pipeline in `experiments/` and `src/`):** Complete acquisition of the **GEAS / Michael Mäder Online Corpus of Byblos Inscriptions (OCBI)** (43 records; 1,108 non-divider legible tokens across Dunand `a–n` and 1,196 across all confirmed `BYBL`), six full uncollapsed comparative ancient-language corpora (CUC Ugaritic/Hurrian/Akkadian, DEAPS Phoenician, Haelewyck CV Phoenician, Mycenaean Greek Linear B, Linear Elamite OCLEI, Middle Egyptian AES), calibrated positive/negative benchmarks, strict blind holdout validation on **12 previously untouched Dunand artifacts (`a, b, e, f, g, h, i, j, k, l, m, n`)**, factorized `(C, V)` syllabic decipherment, empirical phase-transition bounds, non-bigram logosyllabic/CSP/PPMI-SVD analyses, and complete macro-structural dissection of Bronze Tablet `d`.
 
-1. **Reprodukcja bazowych metryk `c`/`d` (100% zgodności):** `c`: 15 wierszy, 217 tokenów niemaskowanych (`H = 5.160485`, `IC = 0.031618`); `d`: 41 wierszy, 459 tokenów niemaskowanych (`H = 5.511482`, `IC = 0.025887`); 77 typów znaków, 42 wspólne; pary powtórzeń wewnątrzwierszowych `d`: `(217, 60, 20, 4, 2)`.
-2. **Pozyskanie pełnego korpusu OCBI (GEAS / Michael Mäder, `elamicon.js`):** zapisano w `data/external/` wraz z manifestem SHA-256 i przetworzono do `data/processed/ocbi_full_corpus.json` oraz `ocbi_tokens.tsv`. Korpus obejmuje **43 rekordy**: 14 kanonicznych zabytków Dunanda (1945/1978, `a–n`), 4 dodatkowe potwierdzone inskrypcje `BYBL` (`o–s`) oraz 14 niepewnych `BYBL?` (`t–d'`), dając **1 108 czytelnych tokenów fonograficznych w kanonie Dunanda `a–n` (93 grupy `syl9`)** oraz **1 196 tokenów we wszystkich potwierdzonych zabytkach `BYBL`**.
-3. **Odkrycia epigraficzne i korekty danych:**
-   - **Separator wyrazów (`syl9_001`):** `syl9_001` (`U+E402`, `U+E404`, `U+E498`) nie występuje w `c`/`d` (`0×`), lecz pojawia się **4× na szpatułce `b` (dokładnie w wierszach 1, 2, 3, 6)**, **13× na szpatułce `i`**, `1×` w `j`, `1×` w `k` (wiersz 4 poz. 5), `2×` w `m`, `1×` w `q` — dokładnie zgodnie z Vita & Zamora (2018). Zapewnia to **22 realne epigraficzne granice słów** (23–25 segmentów).
-   - **Audyt `A5555` (`d10:8`):** w OCBI pozycja jest oznaczona jako uszkodzona (`DAMAGED`), co potwierdza, że kod `A5555` z `abjads.org` był artefaktem transkrypcji.
-   - **Audyt `c15` (`b-šnt 7`):** Dunand podaje `D3 E14 E8 G17 ?9 ?10 E19×7`, podczas gdy OCBI czyta `x x x x x E14 E8 x a a E19×7` — ani `D3`, ani `G17` nie są czytelne w edycji Mädera, co osłabia używanie `c15` jako „twardej” kotwicy.
-   - **Zamrożony ślepy podział po zabytkach (`data/processed/splits.json`):** `c + d` (eksplorowane wcześniej) → **12 nigdy wcześniej nieużywanych kanonicznych artefaktów Dunanda (`a, b, e, f, g, h, i, j, k, l, m, n`)** jako ślepy zbiór testowy. Inwentarz `syl9` z `c + d` pokrywa **84,6% (401/474)** czytelnych tokenów w zbiorze testowym.
+### Headline Scientific Verdicts
 
-### 13.2. Etap B (`exp01_typology_benchmark`): Odcisk typologiczny pisma i kalibracja benchmarku
+1. **Writing System Typology (`exp01`, `exp07`):** Byblos is **decisively falsified** as a pure abjad or an allograph-inflated abjad (3× random or positional allographs). Its joint statistical profile (`V = 93`, Heaps `β = 0.417`, `H1 = 5.820`, `IC = 0.0219`, `Hapax = 17.2%`, bias-corrected `MI_corr = 0.390`, spectral bipartiteness `λ_min = −0.4862`, carved divider-bounded word length `3.26 ± 1.36` signs) combined with a **3.2× higher single-document sign concentration than pure Linear B CV (`27.6%` vs `8.5%`)** supports a **~93–110-sign CV / C(V) syllabary with a ~35-sign core phonetic kernel (76.0% of tokens) plus a tail of logograms/numerals and asymmetric affixes/determinatives**, alongside a confirmed epigraphic word divider (`syl9_001`) on bronze spatulas.
+2. **Decisive Falsification of All Published Keys (`exp03`):** Evaluated on the 12 blind held-out Dunand artifacts with pure sequential MI-transfer (`SeqGain = lp2 − lp1`) and reversal controls (`←`), **every existing published/proposed key fails** (Colless consonantal, Colless full CV, Cartwright, Baalat/Gebal anchors, Hoch, Morenz, Mäder hints). **Brian Colless's (1992–2021) consonantal key scores WORSE forward than REVERSED in all four tested languages** (Phoenician, Ugaritic, Hurrian, Middle Egyptian), and his full CV syllabic values land in the **bottom 2% of random permutations (`p_seq = 0.981`)**.
+3. **Empirical Information-Theoretic Decipherability Limit (`exp04`–`exp05`):** A calibrated hybrid solver (`PMI − 1.5·KL`, **zero false positives** on shuffled negative controls) breaks a ground-truth 22-letter Phoenician abjad with **80.2% token accuracy at `N = 648` (`p = 0.0020`)** and **99.4% at `N = 2,000`**, and its 8× parameter-reduced factorized `(C, V)` model recovers **42.9% consonants of ground-truth Phoenician CV at just `N = 350` (`p = 0.040`)**. Yet on the 12 unseen Byblos artifacts, no target language/script achieves statistical significance (`p = 0.061..0.888`) or restart convergence (`2.1%–6.9%`). Phase-transition experiments on **ground-truth Linear B CV** prove that blind statistical decoding of a ~60–93-sign CV syllabary recovers only `6–16%` exact syllables even at **`N = 4,800` tokens (>4× the entire surviving Byblos corpus)**. Without a bilingual or a 4–5× larger corpus, full phonetic translation is provably underdetermined.
+4. **Verified Architecture of Bronze Tablet `d` & Cross-Artifact Network (`exp02`, `exp06`, `exp07`):** Bronze Tablet `d` (`d1–d41`) exhibits a confirmed **tripartite macro-structure**: Obverse (`d1–22`, sharing the exact 6-sign formula `A14-A18-B8-D3-D4-G6` with `c08` and the `d ↔ a` 4-gram bridge `G13-G1-A10-E7`) → Reverse formulaic climax (`d23–30`, four occurrences of `E6-B5-E8-E7` framing `G4-E8-B3` and the second `d ↔ a` bridge) → **Coda / Colophon (`d31–41`)**, bounded by a changepoint surviving full maximum-selection correction (**`z = 6.233, p_max = 0.0006`**) whose sign profile **shifts significantly toward Tablet `c` (`cos = 0.779 vs 0.730, p = 0.0422`)**. Additional non-bigram analyses isolate epigraphic morphemes (`G17-E22` in `k:4` ↔ `c`, `E15-H1` vs `E15-H1-A18-E20` in `i`), standalone numeral `E19` (`b:1`), and PPMI-SVD contextual twins (`B11 ↔ G1`, `E19 ↔ syl9_083`).
 
-Pozyskano pełne, nieskompresowane korpusy porównawcze w `data/external/comparanda/`:
-- **Copenhagen Ugaritic Corpus (CUC):** 30 818 słów ugaryckich (nieskompresowany 30-znakowy alfabet!), 681 słów huryckich, 130 słów akadyjskich;
-- **DEAPS Fenicki (KAI 10, 13, 26):** 3 515 spółgłosek fenickich;
-- **Haelewyck Reconstructed Syllabic Phoenician:** sylabiczny zapis CV/C(V) fenickiego (`reconstructed-syllabic-phoenician.txt`);
-- **Linear B (mykeński grecki):** 2 364 słowa / 8 370 sylabogramów CV;
-- **Linear Elamite (OCLEI):** 62 inskrypcje z `elamicon.js`;
-- **Średnioegipski (AES Tübinger Stelen):** 247 zdań / 6 213 tokenów.
+---
 
-**Wyniki typologii pisma (zrównane długością `N = 1080`, `exp01/typology_fingerprint.png`):**
+# PART I — PHASE I ARCHIVE (ROUNDS 1–6: EXPLORATORY BASELINE ON TABLETS `c` AND `d`)
 
-| System pisma (`N ≈ 1080`) | Liczba typów `V` | Wykładnik Heapsa `β` | Entropia `H1` | `IC` | Hapax % | `MI_corr` (skoryg. o bias) | Status względem Byblos |
+## 1. Phase I Data, Conventions & Provenance
+
+The initial local transcription was copied from the Abjads Dunand transcription (`original/byblos_analysis.py`, `raw_c`, `raw_d`, exported to `data/transcription.tsv`). Dunand codes (`A10`, `E7`, `G17`) are purely graphic identifiers, not phonetic values.
+
+| Metric | Tablet `c` | Tablet `d` |
+|---|---:|---:|
+| Lines | 15 | 41 |
+| Total positions in local transcription | 228 | 466 |
+| Unmasked positions | 217 | 459 |
+| Excluded / masked positions | 11 | 7 |
+| Unmasked sign types | 52 | 67 |
+| Empirical entropy (bits/sign) | 5.160485 | 5.511482 |
+| Index of Coincidence (`IC`) | 0.031618 | 0.025887 |
+
+Combined types across local `c + d`: 77 (42 shared). `mask()` treated two disputed signs in `d1`, the trailing `E19×7` tally in `c15`, and all `?n` tokens as hard barriers. Phase I comparative baselines in `byblos_language_test.py` were small, manually normalized 22-class consonant snippets (Phoenician KAI 4 & 14: 807 positions; Ugaritic KTU 1.3/1.4/1.6 collapsed from 30→22 letters: 1,301 positions; later KAI 24: 283 positions) — limitations explicitly corrected in Phase II (`exp01`).
+
+## 2. Round 1 — Basic Statistics, Unigram Null & Repeated Sequences
+
+**Code:** `original/byblos_analysis.py`, `original/byblos_extra.py`.  
+Most frequent signs on `d`: `E7` (32), `E8` (26), `G3` (20), `E6` (19), `D2` & `G8` (16 each), `D3`, `F5`, `B5` (15 each), `G6` & `G17` (14 each), `E5` (13).
+
+| `n` | Within-line repeat pairs on `d` (re-verified) | Unigram-null mean (5,000 trials) |
+|---|---:|---:|
+| 2 | 217 | 58.056 |
+| 3 | 60 | 1.245 |
+| 4 | 20 | 0.033 |
+| 5 | 4 | 0.0004 |
+| 6 | 2 | — |
+
+**Major recurring sequences on `c`/`d` (page-continuous):**
+
+| ID | Sign Sequence | Attestation |
+|---|---|---|
+| α | `E23 E7 A21 G13 G1 A10 E7 E23 B8 E18` | `d` 21–22, 27 |
+| β | `A17 E5 G6 E8 G3 F5 E5 E6` | `d` 11, 13–14 |
+| γ | `G4 E8 B3 D4 A4 G8` | `d` 3, 23–24 |
+| δ | `E6 B5 E8 E7` | `d` 24, 25, 28, 29 |
+| ε | `A14 A18 B8 D3 D4 G6` | `c` 8, `d` 16 |
+
+Shared unique sequences between `c` and `d`: 16 trigrams, 5 four-grams, 2 five-grams, 1 six-gram. Speculative phonetic proposals from a disputed cylinder seal (`H1 → pa`, `E6 → en`, Mäder/Schmutz vs Vita & Zamora 2018) were noted as unverified hypotheses.
+
+## 3. Round 2 — Bigram-Preserving Euler-Shuffle Control
+
+**Code/Log:** `original/byblos_round3.py`, `original/byblos_round3_results.txt` (10,000 Eulerian paths preserving exact bigram multisets).
+
+| `n` | Repeat pairs on `d` | Euler-null mean | Null max | MC `p` | Shared unique `c/d` `n`-grams | Shared `p` |
+|---|---:|---:|---:|---:|---:|---:|
+| 3 | 73 | 37.5127 | 58 | 0.000100 | 16 | 0.000200 |
+| 4 | 28 | 5.2651 | 19 | 0.000100 | 5 | 0.000200 |
+| 5 | 13 | 0.5904 | 7 | 0.000100 | 2 | 0.034597 |
+| 6 | 9 | 0.0772 | 4 | 0.000100 | 1 | 0.034597 |
+| 7 | 6 | 0.0107 | 3 | 0.000100 | 0 | 1.000000 |
+| 8 | 4 | 0.0011 | 2 | 0.000100 | 0 | 1.000000 |
+
+Tablet `d` exhibits strong higher-order sequential structure beyond bigrams. The `G13–X–A10–Y` motif alternates between `B11` on `c` (`G13 B11 A10 G17` 3×, `G13 B11 A10 E7` 2×) and `G1` on `d` (`G13 G1 A10 G17` 1×, `G13 G1 A10 E7` 3×).
+
+## 4. Round 3 — Consonantal N-Gram Models, Baalat/Gebal Anchors & Simulated Annealing
+
+**Code/Logs:** `byblos_language_test.py`, `byblos_anchor_validation.py`, `byblos_constrained.py`.  
+Weighted log-probability `(0.15 uni + 0.35 bi + 0.50 tri)` on 22-class consonantal models. Forcing `bʿlt` (`G13=b, B11/G1=ʿ, A10=l, G17=t`) and `gbl` (`E23=g, B8=b, E10=l`) improved raw scores over Cartwright, but **removing anchor occurrences** dropped significance on `d` (`p = 0.074` Ph, `0.086` Ug) and independent SA restarts **failed to converge** (`0/42` shared signs in Phoenician, `4/42` in Ugaritic; `3/35` and `2/35` with anchors fixed).
+
+## 5. Round 4 — Colless Key Reconstruction & `b-šnt 7` Date Hypothesis
+
+**Code/Logs:** `byblos_round4.py`, `byblos_round4_compare.py`, `byblos_round4_holdout.py`.  
+Reconstructing Brian Colless's consonantal projection on `c` and `d` yielded internal author consistency (`204/204` `c→d`, `132/133` `d→c` — self-consistency, not external validation) and the highest raw 63-sign score on `d` (`−4.4597` Ph, `−4.4219` Ug; `p = 0.0002` against random permutations). The `c15` `b-šnt 7` date anchor proved unstable across comparative corpora (`KAI 24: p = 0.3831`). *(Phase II `exp03` subsequently proved that Colless's apparent raw score on `c`/`d` was an unigram-frequency artifact that collapses completely on 12 unseen Dunand artifacts.)*
+
+## 6. Round 5 — Paleography, DP Lexicon, Allographs & Initial Coda Check
+
+**Code/Log:** `byblos_round5.py`, `byblos_round5_results.txt`.  
+Paleographic comparison (Hoch 1990, Morenz 2011; consensus candidates `A10=n, A12=ʿ, A16=r, D3=b`) did not significantly improve n-gram scores (`p = 0.1509`). In DP lexical coverage on `c`, Colless+Hoch scored higher **reversed (`25.36%`) than forward (`18.18%`)**, a red flag later confirmed across the entire corpus in `exp03`. Allograph merge tests did not support merging `B11/G1` (`−0.521` bits/event). Testing the `d30 | d31` coda split proposed by GoodClaudeHunting gave `39.77%` vs `7.14%` repeat coverage (`p = 0.0001` before selection correction).
+
+## 7. Round 6 — Ten-Method Exploratory Suite
+
+**Code/Logs:** `byblos_round6.py`, `byblos_round6_extra.py`.  
+- **Kober alternations:** Top pair `E7/G17` (`2` shared stems on weaker tablet vs `1.176` Euler null, `p = 0.1768` — not significant).
+- **Dirichlet-Multinomial Bayes Factor:** Strongly prior-dependent (`log10 BF = +1.65` at `α=0.1`, `−5.25` at `α=0.5`, `+2.96` at `α=2.0`).
+- **4-state HMM (`c↔d`):** Reduced cross-entropy by `0.163` bits (`c→d`) and `0.079` bits (`d→c`) over unigrams within `c`/`d` *(later falsified on 12 unseen artifacts in `exp02`)*.
+- **Genetic Algorithm:** Modest `c↔d` transfer (`−4.630 → −4.518`), without key convergence.
+- **PyTorch GNN edge predictor:** Negative result (`7.437 / 6.996` bits vs `6.286 / 5.935` unigram).
+- **6-class brute force (720 permutations):** Overfit training (`d→c` test percentile `2.78%`).
+
+## 8. Phase I Limitations Identified Prior to Phase II
+
+Phase I was restricted to only 2 artifacts (`c` and `d`), lacked any blind held-out inscriptions, collapsed 30-letter Ugaritic into 22 classes, lacked calibrated positive/negative benchmarks on known CV syllabaries, and lacked non-Semitic language families (Middle Egyptian, Hurrian, Mycenaean Greek, Linear Elamite). Phase II systematically resolved every one of these limitations.
+
+---
+
+# PART II — PHASE II EXECUTION (STAGES A–F, EXPERIMENTS `exp00`–`exp07`)
+
+All Phase II experiments live in `experiments/exp00_*` – `experiments/exp07_*` with deterministic seeds, `config.json`, `metrics.json`, `notes.md`, and high-resolution figures. `original/` and `legacy_archives/` remain 100% untouched (53/53 handoff files verified intact against `MANIFEST.sha256`).
+
+---
+
+## 9. Stage A (`exp00_corpus_audit`) — Corpus Audit & Full OCBI Acquisition
+
+1. **Exact Reproduction of Phase I Baseline:** `c` (15 lines, 217 unmasked, `H = 5.160485`, `IC = 0.031618`), `d` (41 lines, 459 unmasked, `H = 5.511482`, `IC = 0.025887`), 77 types, 42 shared, `d` within-line repeat pairs `(217, 60, 20, 4, 2)` — 100% verified.
+2. **Acquisition of the Complete GEAS / OCBI Corpus (`src/ocbi_corpus.py`, `data/processed/ocbi_full_corpus.json`):** Downloaded and checksummed (`data/external/elamicon.js`, `sources_manifest.json`) the complete Michael Mäder / GEAS Byblos database: **43 records** comprising all **14 canonical Dunand 1945/1978 inscriptions (`a–n`)**, **4 extra confirmed `BYBL` inscriptions (`o–s`)**, and **14 tentative `BYBL?` inscriptions/seals (`t–d'`)**, yielding **1,108 non-divider legible phonographic tokens across Dunand `a–n` (93 `syl9` sign groups)** and **1,196 across all confirmed `BYBL`**.
+3. **Epigraphic Audit Discoveries:**
+   - **Real Epigraphic Word Divider (`syl9_001`):** `syl9_001` (`U+E402`, `U+E404`, `U+E498`) occurs `0×` in `c`/`d`, **4× in Spatula `b` (exact lines `[1, 2, 3, 6]`)**, **13× in Spatula `i`**, `1×` in `j`, `1×` in `k` (line 4 pos 5), `2×` in `m`, `1×` in `q` — matching Vita & Zamora (2018) and providing **22 genuine epigraphic word boundaries** (25 legible bounded segments).
+   - **`A5555` (`d10:8`):** Marked `DAMAGED` (`x`) in OCBI, confirming the `abjads.org` code was a transcription artifact.
+   - **`c15` (`b-šnt 7` anchor):** Dunand prints `D3 E14 E8 G17 ?9 ?10 E19×7`, whereas OCBI reads `x x x x x E14 E8 x a a E19×7` — neither `D3` nor `G17` is legible in Mäder's edition.
+   - **Frozen Blind Holdout Split (`data/processed/splits.json`):** Training/explored set `c + d` → **12 previously unseen canonical Dunand artifacts (`a, b, e, f, g, h, i, j, k, l, m, n`)**. The `c + d` `syl9` inventory covers **84.6% (401/474)** of legible tokens in the held-out test set.
+
+---
+
+## 10. Stage B (`exp01_typology_benchmark`) — Script Typology Fingerprinting & Calibration Audit
+
+Six full, uncollapsed external comparative corpora were acquired and verified in `src/comparanda.py` and `data/external/comparanda/`:
+- **Copenhagen Ugaritic Corpus (CUC):** 30,818 Ugaritic words (full uncollapsed 30-letter alphabet), 681 Hurrian words, 130 Akkadian words;
+- **DEAPS Phoenician (KAI 10, 13, 26):** 3,515 Phoenician consonants;
+- **Haelewyck Reconstructed Syllabic Phoenician:** CV/C(V) syllabic Phoenician (`reconstructed-syllabic-phoenician.txt`);
+- **Mycenaean Greek Linear B:** 2,364 words / 8,370 CV syllabograms;
+- **Linear Elamite (OCLEI):** 62 inscriptions extracted from `elamicon.js`;
+- **Middle Egyptian (AES Tübinger Stelen):** 247 sentences / 6,213 tokens.
+
+### Writing System Typology Comparison (Length-Matched `N ≈ 1,080`)
+
+| Script System (`N ≈ 1,080`) | Types `V` | Heaps `β` | Entropy `H1` | `IC` | Hapax % | Bias-Corr. `MI_corr` | Verdict vs Byblos |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **Byblos Full Dunand (`a–n`, `syl9`)** | **93** | **0.417** | **5.820** | **0.0219** | **17.2%** | **0.390 (`d`: 0.435)** | **OBSERWACJA** |
-| Czyste abjady (Fenicki / Ugarycki / Egipski) | 21–29 | 0.06–0.12 | 3.85–4.21 | 0.057–0.072 | 0–4% | 0.25–0.44 | **SFALSYFIKOWANE** |
-| Abjad + 3× losowe alografy | 64 | 0.174 | 5.45 | 0.024 | 2.9% | 0.221 | **SFALSYFIKOWANE** |
-| Abjad + 3× pozycyjne alografy | 64 | 0.210 | 5.46 | 0.025 | 4.9% | 1.038 | **SFALSYFIKOWANE** |
-| Losowy szum Zipf-70 (Null) | 70 | 0.34 | 5.65 | 0.023 | 14% | −0.009 | **SFALSYFIKOWANE** |
-| Linear B (sylabariusz CV) | 64 | 0.29 | 5.41 | 0.024 | 11% | 0.380 | Zgodny rząd wielkości (`V` wyższe w Byblos) |
-| **Fenicki CV/C(V) (Haelewyck, ~110 zn.)** | **101.6** | **0.363** | **5.59** | **0.032** | **25.6%** | **0.41** | **NAJBLIŻSZY TYPOLOGICZNIE** |
+| **Byblos Full Dunand (`a–n`, `syl9`)** | **93** | **0.417** | **5.820** | **0.0219** | **17.2%** | **0.390 (`d`: 0.435)** | **OBSERVED** |
+| Pure Abjads (Phoenician / Ugaritic / Egyptian) | 21–29 | 0.06–0.12 | 3.85–4.21 | 0.057–0.072 | 0–4% | 0.25–0.44 | **FALSIFIED** |
+| 3× Random-Allograph Abjad | 64 | 0.174 | 5.45 | 0.024 | 2.9% | 0.221 | **FALSIFIED** |
+| 3× Positional-Allograph Abjad | 64 | 0.210 | 5.46 | 0.025 | 4.9% | 1.038 | **FALSIFIED** |
+| Random Zipf-70 Noise (Null) | 70 | 0.34 | 5.65 | 0.023 | 14% | −0.009 | **FALSIFIED** |
+| Linear B (Pure CV Syllabary) | 64 | 0.29 | 5.41 | 0.024 | 11% | 0.380 | Same class (`V` higher in Byblos) |
+| **Phoenician CV/C(V) (Haelewyck, ~110 signs)** | **101.6** | **0.363** | **5.59** | **0.032** | **25.6%** | **0.41** | **CLOSEST MATCH** |
 
-- **Długości realnych wyrazów ograniczonych separatorem `syl9_001` (`n = 23`):** średnia **`3,26 ± 1,36`** znaku, mediana `3,0`, histogram długości `1..6 = [2, 6, 5, 5, 4, 1]` — dokładnie między abjadami północno-zachodniosemickimi (`2,81–2,97`) a sylabicznym pismem linearnym B (`3,54`).
-- **Krytyczne odkrycie kalibracyjne (błąd Rund 3–6):** przy `N_tr = 450, N_te = 215` nieograniczona optymalizacja SA wielo-do-jednego (`V = 65 → 22` spółgłoski) daje **czystemu losowemu szumowi Zipf-65 wynik `test_z = +6.18` (`−3.8372`), wyższy niż prawdziwemu sylabicznemu fenickiemu (`−4.0993`, `z = +5.28`, odzysk spółgłosek tylko `5,1%` przy losowości `4,5%`)!** Zmusza to do stosowania wyłącznie celów z **karą KL na rozkład brzegowy** i **czystego sekwencyjnego transferu PMI (`SeqGain = lp2 − lp1`)**.
+- **Carved Word Lengths (`syl9_001`, `n = 23`):** `mean = 3.26 ± 1.36`, `median = 3.0`, histogram `1..6 = [2, 6, 5, 5, 4, 1]` — sitting squarely between Northwest Semitic abjads (`2.81–2.97`) and Linear B CV (`3.54`).
+- **Critical Calibration Flaw Exposed in Rounds 3–6:** At `N_train = 450, N_test = 215`, unconstrained many-to-1 Simulated Annealing (`V = 65 → 22` Phoenician consonants) gives **pure Random Zipf-65 noise `test_z = +6.18` (`−3.8372`), BEATING true syllabic Phoenician (`−4.0993`, `z = +5.28`, true consonant recovery only `5.1%` vs `4.5%` chance)!** This proves that raw n-gram log-likelihood without marginal capacity constraints and entropy normalization is completely invalid for many-to-1 decipherment.
 
-![Odcisk typologiczny pisma Byblos](experiments/exp01_typology_benchmark/typology_fingerprint.png)
+![Byblos Script Typology Fingerprint](experiments/exp01_typology_benchmark/typology_fingerprint.png)
 
-### 13.3. Etap C (`exp02_structural_full_corpus`): Pełnokorpusowa analiza strukturalna bez fonetyki
+---
 
-1. **Punkt zmiany na tabliczce `d` (`30 | 31`) PRZEŻYWA pełną korektę selekcji maksimum:** skan wszystkich 32 podziałów `k = 5..36` wskazuje maksimum dokładnie w `30 | 31`: dla `min_n = 3`: **`z = 6.233`, `p_max = 0.0006`** (40,2% vs 7,6% pokrycia powtórzeń); dla `min_n = 4`: **`z = 5.576`, `p_max = 0.0146`** (30,5% vs 3,8%). Nie jest to artefakt strony awers/rewers (`22 | 23`), ponieważ wiersze rewersu `d23–d30` utrzymują najwyższą gęstość powtórzeń (~45%).
-2. **Kreski liczbowe (ciągi ≥ 3):** potwierdzono w 4 zabytkach `BYBL`: `c15` (`E19×7`), `e3` (`E19×5`), `q2` (`G13×7`) oraz nowo odnotowane **`l10` (`syl9_083×4`)**.
-3. **Audyt alografów:** jedynie scalenie **`A6 + A8 + A8'` (`syl9_035`)** ma silnie dodatnie poparcie kontekstowe (`+0.360` fwd / `+1.050` bwd bitów/zdarzenie). Pozostałe scalenia `syl9` (`B8+B9`, `A21+D9`, `A14+A18`, `D6+D7+D8`, `E1+E2+B12`) oraz `B11+G1` dają wyniki ujemne (`−0.166 .. −0.538`).
-4. **Dwudzielność spektralna (`λ_min = −0.4862`):** wyklucza alfabet spółgłoskowo-samogłoskowy (V/C).
-5. **Ważne wyniki negatywne:**
-   - **HMM nie generalizuje na 12 niewidzianych artefaktów Dunanda** (423 tokeny, 48 UNK): wygładzony unigram (`α = 2.0`, `6.2779` bitów) pokonuje bigram (`7.0611`) i wszystkie `HMM_2..6` (`6.578..6.323`).
-   - **Nienadzorowane segmentery nie przewidują realnych separatorów `syl9_001`:** `Neg_PMI AUC = 0.474`, `Branching_Entropy AUC = 0.522`, `Line_Edge AUC = 0.447`, `MDL p = 0.755`. Brak korelacji krawędzi wiersza z separatorem (`r = −0.026 / +0.034, p > 0.75`) dowodzi przenoszenia wyrazów między wierszami (*scriptio continua*).
-   - **Alternacje Kober na pełnym korpusie pod Euler-shuffle są nieistotne** (`p = 0.14..1.0`).
+## 11. Stage C (`exp02_structural_full_corpus`) — Full-Corpus Phonetics-Free Structural Analysis
 
-![Punkt zmiany 30|31 na brązowej tabliczce d](experiments/exp02_structural_full_corpus/tablet_d_changepoint.png)
+1. **Tablet `d` Changepoint `30 | 31` Survives Full Maximum-Selection Correction:** Scanning all 32 candidate splits `k = 5..36`, the global maximum lands at exact line `30 | 31`: for `min_n = 3`: **`z = 6.233, p_max = 0.0006`** (40.2% vs 7.6% repeat coverage); for `min_n = 4`: **`z = 5.576, p_max = 0.0146`** (30.5% vs 3.8%). It is NOT an obverse/reverse artifact (`22 | 23`), since reverse lines `d23–30` remain at peak repeat density (~45%).
+2. **Tally Runs (`≥ 3` identical signs) in Confirmed `BYBL`:** 4 artifacts: `c15` (`E19×7`), `e3` (`E19×5`), `q2` (`G13×7`), and newly identified **`l10` (`syl9_083×4`)**.
+3. **Allograph Audit:** Only **`A6 + A8 + A8'` (`syl9_035`)** shows strong positive contextual interchangeability (`+0.360` fwd / `+1.050` bwd bits/event). All other `syl9` merges (`B8+B9`, `A21+D9`, `A14+A18`, `D6+D7+D8`, `E1+E2+B12`) and `B11+G1` score negatively (`−0.166 .. −0.538`).
+4. **Spectral Bipartiteness (`λ_min = −0.4862`):** Rules out a V/C alphabet, consistent with a syllabary/abjad.
+5. **Important Negative Results:**
+   - **HMM fails strict cross-artifact generalization:** On the 12 unseen Dunand artifacts (423 tokens, 48 UNK), a tuned Unigram (`α = 2.0`, `6.2779` bits) beats Bigram (`7.0611`) and all `HMM_2..6` (`6.578..6.323`).
+   - **Unsupervised segmenters fail to predict real dividers (`syl9_001`):** `Neg_PMI AUC = 0.474`, `Branching_Entropy AUC = 0.522`, `Line_Edge AUC = 0.447`, `MDL p = 0.755`. Zero correlation between line edges and dividers (`r = −0.026 / +0.034, p > 0.75`) proves words wrap across line endings (*scriptio continua*).
+   - **Full-corpus Kober alternations under Euler shuffle are null** (`p = 0.14..1.0`).
 
-### 13.4. Etap D (`exp03_paleography_and_keys`): Macierz paleograficzna i ślepa falsyfikacja opublikowanych kluczy
+![Bronze Tablet d Changepoint 30|31](experiments/exp02_structural_full_corpus/tablet_d_changepoint.png)
 
-Zbudowano pełną macierz źródeł `data/processed/paleographic_prior_matrix.json` i przetestowano **wszystkie konkurencyjne klucze** (Colless C, Colless pełny CV, Cartwright, kotwice Baalat/Gebal, Colless+Hoch, Colless+Morenz, Colless+Mäder) na **12 nigdy wcześniej niebadanych artefaktach Dunanda (`HeldOut_12_Dunand`)** w 5 językach oraz w teście zerowej segmentacji na realnych wyrazach ograniczonych separatorem `syl9_001`:
+---
 
-1. **Rozstrzygająca falsyfikacja klucza Collessa (1992–2021):**
-   - **Upadek sekwencyjności i kierunkowości na 12 ślepych artefaktach:** na `HeldOut_12_Dunand` klucz Collessa wypada **GORZEJ w przód niż OD TYŁU (`←`) w KAŻDYM z czterech testowanych języków!**
-     - Fenicki: `SeqGain = −0.5248` (`z = −0.49`, `p = 0.675`) vs od tyłu `−0.3828` (`Comp`: fwd `−4.8213` vs **rev `−4.8132`**);
-     - Ugarycki: fwd `−4.5809` vs **rev `−4.3840`** (+0,20 bita na korzyść czytania od tyłu!);
-     - Hurycki i średnioegipski: **czytanie od tyłu również bije przód.**
-     - Pozornie wysoki wynik `Comp z ≈ +3.0..+5.3` z Rund 4–6 pochodził wyłącznie z **niezależnego od kierunku dopasowania częstości unigramów** (przypisania częstych znaków Byblos częstym spółgłoskom `m, n, t, b, l`) oraz nadmiernego dopasowania do `c`/`d`.
-   - **Test pełnych sylab CV Collessa (Test D3 vs Haelewyck CV Fenicki):** na `Explored_c+d`: `p_seq = 0.811`; na **`HeldOut_12_Dunand`: `obs_seq = −0.5394` vs null `−0.0676`, `p_seq = 0.981` (dolne 2% losowych permutacji!)**.
-   - **Test całych wyrazów ograniczonych separatorem `syl9_001` (Test D2):** z 11 całkowicie zmapowanych wyrytych słów w `b` i `i`, Colless trafia `5/11` w połączonym leksykonie północno-zachodniosemickim (`p = 0.176`), tyle samo co tekst czytany **od tyłu (`rev = 5/11`)**, przy **0/4 trafień dla słów 4–5-znakowych** (`kybs`, `ḥ'mtt`, `rḥbk`, `mkṭw`).
-2. **Brak istotnego transferu dla pozostałych kluczy:** Cartwright (`p_sq = 0.444` fen., `0.083` ugar.), kotwice Baalat (`p_sq = 0.387`), Colless+Hoch (`0.655`), Colless+Morenz (`0.610`) oraz Colless+Mäder (`0.458`) również **nie osiągają istotności statystycznej** na 12 ślepych artefaktach.
+## 12. Stage D (`exp03_paleography_and_keys`) — Paleographic Prior Matrix & Blind Falsification of Competing Keys
 
-### 13.5. Etap E (`exp04` i `exp05`): Skalibrowany hybrydowy model wielojęzyczny i granice informacyjne deszyfrowalności
+Built a traceable `syl9 × phonetic_value` prior matrix (`data/processed/paleographic_prior_matrix.json`) and evaluated all competing keys on **`HeldOut_12_Dunand`** across 5 ancient languages using **pure sequential MI-transfer (`SeqGain = lp2 − lp1`)**, **reversal controls (`←`)**, **full CV syllables**, and **zero-segmentation carved divider words**:
 
-Skonstruowano skalibrowany solver `J(m) = mean_PMI(m) − 1.5 · KL(p_mapped ‖ p_target)` (z wersją 1-do-1 dla sylabariuszy CV, wersją z kontrolą brzegową dla systemów spółgłoskowych oraz **zredukowanym 8× faktoryzowanym modelem siatki `(C, V)`**), przetestowany na 6 docelowych systemach oraz na ślepych pozytywnych i negatywnych kontrolach (`exp04/multilang_decipherment_benchmark.png`, `exp05/phase_transition_and_ocp.png`):
+1. **Decisive Falsification of Brian Colless's (1992–2021) Decipherment:**
+   - **Directionality & Sequential Transfer Collapse on `HeldOut_12_Dunand`:** Under Colless's consonantal key, **REVERSED text (`←`) outperforms FORWARD text (`→`) in EVERY SINGLE TESTED LANGUAGE**:
+     - Phoenician: `SeqGain = −0.5248` (`z = −0.49, p = 0.675`) vs reversed `−0.3828` (`Comp`: fwd `−4.8213` vs **rev `−4.8132`**);
+     - Ugaritic: fwd `−4.5809` vs **rev `−4.3840`** (+0.20 bits in favor of reading backwards!);
+     - Hurrian & Middle Egyptian: **reversed beats forward in both.**
+     - Diagnosis: Colless's high raw composite score (`z = +5.28` on `c+d`, `+2.97` on held-out) is purely **direction-invariant unigram frequency alignment** (mapping common Byblos signs onto common consonants `m, n, t, b, l`) plus overfitting to `c`/`d`.
+   - **Full CV Syllabic Test (Test D3 vs Haelewyck CV Phoenician):** `Explored_c+d`: `p_seq = 0.811`; **`HeldOut_12_Dunand`: `obs_seq = −0.5394` vs null `−0.0676`, `p_seq = 0.981` (bottom 2% of random permutations!)**.
+   - **Zero-Segmentation Divider-Word Test (Test D2):** Across 11 fully mapped carved words in `b` and `i`, Colless hits `5/11` in combined NWS (`p = 0.176`), tied identically with reversed text (`5/11`), with **`0/4` hits on 4–5-sign carved words** (`kybs`, `ḥ'mtt`, `rḥbk`, `mkṭw`).
+2. **All Other Published/Proposed Keys Fail Held-Out Sequential Transfer:** Cartwright (`p_sq = 0.444` Ph, `0.083` Ug), Baalat anchors (`0.387`), Colless+Hoch (`0.655`), Colless+Morenz (`0.610`), and Colless+Mäder hints (`0.458`) all fail `p_seq < 0.05` on `HeldOut_12_Dunand`.
 
-| Eksperyment / cel (`c+d → 12 ślepych artefaktów`) | Tryb | `ho_seq` (PMI) | `ho_rev` (od tyłu) | `z`-score | `p`-val | Zgodność restartów | Prawdziwa dokładność (kontrola) |
+---
+
+## 13. Stage E (`exp04` & `exp05`) — Calibrated Hybrid Multi-Language Decipherment & Information-Theoretic Phase Transition
+
+Designed a calibrated solver `J(m) = mean_PMI(m) − 1.5 · KL(p_mapped ‖ p_target)` (strict 1-to-1 bijection for CV syllabaries, marginal-KL regularized many-to-one for consonantal systems, plus an **8× parameter-reduced Factorized `(C, V)` Grid Model**), tested across 6 target language/script systems plus blind positive and negative controls:
+
+| Experiment / Target (`c+d → 12 Unseen Artifacts`) | Mode | `ho_seq` (PMI) | `ho_rev` (`←`) | `z`-score | `p`-val | Restart Agree | Ground-Truth Accuracy |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **KONTROLA POZ.: Fenicki Abjad (`V=22, N=648`)** | biject. | **−0.0166** | −0.3772 | **+2.79** | **0.0020** | **16.9%** | **80.2% tokenów!** |
-| **KONTROLA POZ.: Fenicki CV Faktoryzowany `(C,V)` (`N=350`)** | `(C,V)` | **−0.3688** | −1.1317 | **+1.74** | **0.0400** | — | **42.9% C / 32.9% V** |
-| KONTROLA POZ.: Linear B CV nie-fakt. (`V=60, N=648`) | biject. | −0.6586 | −0.5805 | −1.72 | 0.9700 | 6.7% | 2.5% |
-| KONTROLA NEG.: Potasowany Byblos vs Fenicki Abjad | many→1 | −0.5417 | −0.6236 | +0.70 | 0.2428 | 7.6% | — (0 fałszywych alarmów) |
-| **Byblos vs Fenicki Abjad (22)** | many→1 | −0.6497 | −0.6978 | +0.38 | 0.3537 | 4.2% | — |
-| **Byblos vs Ugarycki nieskompresowany (30)** | many→1 | −0.3380 | −0.3834 | +1.48 | 0.0609 | 6.4% | — (`p_bonf = 0.365`) |
-| **Byblos vs Średnioegipski (23)** | many→1 | −0.7152 | −0.8629 | +1.53 | 0.0659 | 6.5% | — (`p_bonf = 0.395`) |
-| **Byblos vs Hurycki (30)** | many→1 | −0.6067 | −0.5901 | −0.20 | 0.5954 | 6.9% | — |
-| **Byblos vs Fenicki CV (`biject.` / `(C,V)`)** | CV | −0.225 / −1.043 | −0.529 / −0.928 | −0.95 / −0.74 | 0.818 / 0.769 | 2.1% | — |
-| **Byblos vs Linear B Grecki CV (`biject.` / `(C,V)`)** | CV | −0.463 / −0.194 | −0.388 / −0.198 | −1.22 / −0.10 | 0.888 / 0.540 | 3.1% | — |
+| **POS CTRL: True Phoenician Abjad (`V=22, N=648`)** | biject. | **−0.0166** | −0.3772 | **+2.79** | **0.0020** | **16.9%** | **80.2% tokens!** |
+| **POS CTRL: True Phoenician CV Factorized `(C,V)` (`N=350`)** | `(C,V)` | **−0.3688** | −1.1317 | **+1.74** | **0.0400** | — | **42.9% C / 32.9% V** |
+| POS CTRL: True Linear B CV unfactored (`V=60, N=648`) | biject. | −0.6586 | −0.5805 | −1.72 | 0.9700 | 6.7% | 2.5% |
+| NEG CTRL: Shuffled Byblos vs Phoenician Abjad | many→1 | −0.5417 | −0.6236 | +0.70 | 0.2428 | 7.6% | — (0 false positives) |
+| **Byblos vs Phoenician Abjad (22)** | many→1 | −0.6497 | −0.6978 | +0.38 | 0.3537 | 4.2% | — |
+| **Byblos vs Uncollapsed Ugaritic (30)** | many→1 | −0.3380 | −0.3834 | +1.48 | 0.0609 | 6.4% | — (`p_bonf = 0.365`) |
+| **Byblos vs Middle Egyptian (23)** | many→1 | −0.7152 | −0.8629 | +1.53 | 0.0659 | 6.5% | — (`p_bonf = 0.395`) |
+| **Byblos vs Hurrian (30)** | many→1 | −0.6067 | −0.5901 | −0.20 | 0.5954 | 6.9% | — |
+| **Byblos vs Phoenician CV (`biject.` / `(C,V)`)** | CV | −0.225 / −1.043 | −0.529 / −0.928 | −0.95 / −0.74 | 0.818 / 0.769 | 2.1% | — |
+| **Byblos vs Linear B Greek CV (`biject.` / `(C,V)`)** | CV | −0.463 / −0.194 | −0.388 / −0.198 | −1.22 / −0.10 | 0.888 / 0.540 | 3.1% | — |
 
-**Kluczowe wnioski Etapu E:**
-1. **Empiryczne przejście fazowe deszyfrowalności (`exp05/phase_transition_and_ocp.png`):**
-   - Prawdziwy **22-znakowy abjad fenicki** przechodzi gwałtowne przejście fazowe między `N = 1 100` (śr. 25,4%, maks. 53,4%) a **`N = 2 000` (śr. 70,0%, maks. 99,4% dokładności tokenów)**.
-   - Prawdziwy **~60-znakowy sylabariusz CV (Linear B)** — nawet z 8× redukcją parametrów w modelu faktoryzowanym `(C, V)` — pozostaje **poniżej progu identyfikowalności nawet przy `N = 4 800` tokenów (>4× cały zachowany korpus Byblos!)**, osiągając zaledwie `6,2%–16,1%` dokładności dokładnego CV (`28,9%` spółgłosek).
-   - **Dowód granicy informacyjnej:** ślepe kryptograficzne odzyskanie ~93-znakowego sylabariusza CV/logosylabicznego z `N = 1 108` tokenów (i zaledwie 22 separatorami wyrazów) **jest informacyjnie niezdeterminowane bez zewnętrznej bilingwy, paraleli onomastycznej lub wielokrotnie większego korpusu.**
-2. **Bezkliczowy inwariant antygeminacji (OCP) `R_self = P(x_t = x_{t-1}) / IC`:** tabliczka `d` wykazuje silne tłumienie bezpośrednich powtórzeń znaku **`R_self = 0.471`**, mieszczące się dokładnie w paśmie pism semickich/afroazjatyckich i linearnego B (`Phoenician_CV = 0.354`, `Phoenician_Abjad = 0.360`, `Linear_B = 0.388`, `Ugaritic = 0.532`, `Hurrian = 0.579`).
+Soft paleographic prior ablation (`A10=n, A12=ʿ, A16=r, D3=b`) remained non-significant (`Phoenician+SoftPaleo: z = +1.14, p = 0.119`; `Ugaritic+SoftPaleo: z = +0.39, p = 0.362`).
 
-![Skalibrowany benchmark wielojęzycznej deszyfracji](experiments/exp04_hybrid_multilang_decipherment/multilang_decipherment_benchmark.png)
+### Empirical Phase-Transition Curve & Key-Free OCP Invariant (`exp05`)
+1. **True Phoenician Abjad (`V = 22`):** Sharp phase transition between `N = 1,100` (`mean 25.4%, max 53.4%`) and **`N = 2,000` (`mean 70.0%, single-run peak 99.4%` exact token recovery)**.
+2. **True Linear B CV Syllabary (`V ≈ 60`, factorized `(C, V)`):** Remains firmly below the identifiability threshold **even at `N = 4,800` tokens (>4× the entire surviving Byblos corpus)**, achieving only `28.9%` consonant accuracy and `6.2%–16.1%` exact CV recovery without bilingual or proper-name anchors.
+3. **Key-Free OCP Anti-Gemination Ratio (`R_self = P(x_t = x_{t-1}) / IC`):** Bronze Tablet `d` exhibits strong adjacent-repeat suppression **`R_self = 0.471`**, squarely within the Semitic / Afroasiatic / Linear B band (`Phoenician_CV = 0.354`, `Phoenician_Abjad = 0.360`, `Linear_B = 0.388`, `Ugaritic = 0.532`, `Hurrian = 0.579`).
 
-![Empiryczne przejście fazowe deszyfrowalności i OCP](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/phase_transition_and_ocp.png)
+![Calibrated Multi-Language Decipherment Benchmark](experiments/exp04_hybrid_multilang_decipherment/multilang_decipherment_benchmark.png)
 
-### 13.6. Etap F (`exp06_tablet_d_deep_structure`): Zweryfikowana architektura strukturalna tabliczki `d` i sieć międzyartefaktowa
+![Information-Theoretic Phase Transition and OCP](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/phase_transition_and_ocp.png)
 
-Niezależnie od braku potwierdzonego odczytu fonetycznego, pełnokorpusowa analiza (`exp06/tablet_d_structural_architecture.png`) ustala z wysoką pewnością strukturę tekstową **brązowej tabliczki `d`** oraz jej powiązania z pozostałymi zabytkami Dunanda:
+---
 
-1. **Trójdzielna makrostruktura tabliczki `d` (`d1–d41`):**
-   - **Strefa 1 — Awers (`d1–d22`):** wprowadza główne powtarzające się formuły (`E6-B5-E8`, `G4-E8-B3`, `G1-A10-E7`, `D3-E11-F3-F5` w `d1, d10, d19`), dokładną **6-znakową formułę wspólną z tabliczką `c` (`c08` i `d16`: `A14-A18-B8-D3-D4-G6`)** oraz pierwsze pełne wystąpienie **4-gramowego mostu `d ↔ a` (`G13-G1-A10-E7`, `d09`)**.
-   - **Strefa 2 — Kulminacja formułowa rewersu (`d23–d30`):** tuż po odwróceniu tabliczki następuje maksymalne zagęszczenie powtórzeń: w 6 kolejnych wierszach (`d24–d29`) czterokrotnie pojawia się pełny 4-gram **`E6-B5-E8-E7`** (`d24, d25, d28, d29`, przesuwający się w lewo poz. `9 → 8 → 4 → 3`), otaczając `G4-E8-B3` (`d26`) oraz drugie pełne wystąpienie mostu **`G13-G1-A10-E7`** (`d27`).
-   - **Strefa 3 — Coda / kolofon (`d31–d41`, punkt zmiany `p_max = 0.0006`):** gwałtowny spadek powtórzeń (`40,2% → 7,6%`), całkowity zanik znaków `A3` (`11→0`), `E11` (`11→0`), `D4` (`10→0`) oraz formuł `G4-E8-B3`, `G1-A10-E7` i `G13-G1-A10-E7`.
-2. **Statystycznie istotne przesunięcie rejestru `d_coda ↔ c`:** profil znakowy cody tabliczki `d` (`d31–41`) jest **bliższy tabliczce `c` (`cos = 0.7794`) niż głównemu korpusowi samej tabliczki `d` (`cos(d_body, c) = 0.7303`, test permutacji wierszy `p = 0.0422`)**, a także wyraźnie zbliża się do szpatułki `b` (`0.59` vs `0.40`). Sugeruje to, że `d31–41` zawiera konwencjonalną formułę końcową (np. kolofon, klauzulę sankcyjną, dedykację lub listę świadków/bóstw) wspólną gatunkowo z rejestrem tabliczki `c` i szpatułki `b`.
-3. **Nowo skatalogowane mosty międzyartefaktowe i potwierdzona epigraficznie granica morfemu:**
-   - Poza mostami `c ↔ d` (`A14-A18-B8-D3-D4-G6`, `E20-E7-E10-E19`, `E23-B8-E10`) i `a ↔ d` (`G13-G1-A10-E7`), pełny korpus ujawnia nowe wspólne 3-gramy: `A17-E5-G6` (`d` 2×, `f recto` 1×), `A17-B3-B11` (`b` 1×, `e` 1×), `F1-G17-B3` (`c` 1×, `g` 1×), `A17-G17-E22` (`c` 1×, `k` 1×).
-   - **Potwierdzony epigraficznie morfem `G17-E22`:** w inskrypcji `k:4` ciąg `G17-E22` jest **jawnie odcięty wyrytym separatorem wyrazu `syl9_001`**, po `A17` — dokładnie ten sam ciąg `G17-E22` zamyka wielokrotnie wiersze tabliczki `c` (`c1, c2, c6, c10`) oraz występuje po `A17` w `c13`.
-   - **Podział gatunkowy korpusu Dunanda:** analiza podobieństwa kosinusowego wyodrębnia wyraźny klaster monumentalno-tabliczkowy (`d_body`, `d_coda`, `c`, stela `a`, `g`) oraz osobny klaster szpatułek brązowych (`b ↔ e = 0.49`, `b ↔ f = 0.45`).
+## 14. Stage F (`exp06` & `exp07`) — Bronze Tablet `d` Architecture, Cross-Artifact Network & Non-Bigram Attacks
 
-![Trójdzielna architektura tabliczki d i sieć podobieństwa korpusu](experiments/exp06_tablet_d_deep_structure/tablet_d_structural_architecture.png)
+### 14.1. Tripartite Macro-Structure of Bronze Tablet `d` & Cross-Artifact Network (`exp06`)
+1. **Three Structural Zones of Tablet `d` (`d1–d41`):**
+   - **Zone 1 — Obverse (`d1–d22`):** Introduces core recurring phrases (`E6-B5-E8`, `G4-E8-B3`, `G1-A10-E7`, `D3-E11-F3-F5` at `d1, d10, d19`), the exact **6-sign formula shared verbatim with Tablet `c08` (`A14-A18-B8-D3-D4-G6` on `d16`)**, and the first full `d ↔ a` 4-gram bridge (`G13-G1-A10-E7` on `d09`).
+   - **Zone 2 — Reverse Formulaic Climax (`d23–d30`):** Immediately after turning the tablet, six consecutive lines (`d24–d29`) concentrate four complete occurrences of **`E6-B5-E8-E7`** (`d24, d25, d28, d29`, shifting leftward pos `9 → 8 → 4 → 3`), framing `G4-E8-B3` (`d26`) and the second complete `G13-G1-A10-E7` bridge (`d27`).
+   - **Zone 3 — Coda / Colophon (`d31–d41`, changepoint `p_max = 0.0006`):** Abrupt collapse in repeat coverage (`40.2% → 7.6%`) and complete disappearance of `A3` (`11→0`), `E11` (`11→0`), `D4` (`10→0`), `G4-E8-B3`, `G1-A10-E7`, and `G13-G1-A10-E7`.
+2. **Statistically Significant Register Shift (`d_coda ↔ Tablet c`):** `cos(d_coda, c) = 0.7794` exceeds `cos(d_body, c) = 0.7303` (`diff = +0.0491`, line-permutation null mean `−0.0590`, **`p = 0.0422`**), alongside a jump in similarity to Spatula `b` (`0.59` vs `0.40`). This suggests `d31–41` carries a conventional closing clause / colophon / sanction or dedication formula sharing register with `c` and `b`.
+3. **Cross-Artifact Bridges & Confirmed Epigraphic Morpheme Boundary:**
+   - Newly cataloged 3-gram bridges beyond `c`/`d`: `A17-E5-G6` (`d` 2×, `f recto` 1×), `A17-B3-B11` (`b` 1×, `e` 1×), `F1-G17-B3` (`c` 1×, `g` 1×), `A17-G17-E22` (`c` 1×, `k` 1×).
+   - **Confirmed morpheme `G17-E22`:** Explicitly isolated by a carved word divider `syl9_001` in `k:4` right after `A17` — the exact sequence closing multiple lines of Tablet `c` (`c1, c2, c6, c10`) and following `A17` in `c13`.
+   - **Genre clustering:** Monumental/tablet cluster (`d_body`, `d_coda`, `c`, Stela `a`, `g`) vs bronze-spatula cluster (`b ↔ e = 0.49`, `b ↔ f = 0.45`).
 
-### 13.7. Eksperyment `exp07` (Ataki nie-bigramowe: morfologia wyrytych słów, diagnostyka logosylabiczna i PPMI-SVD)
+![Bronze Tablet d Structural Architecture and Corpus Network](experiments/exp06_tablet_d_deep_structure/tablet_d_structural_architecture.png)
 
-Po wykazaniu bariery informacyjnej dla metod bigramowych wykonano trzy niezależne testy strukturalne (`experiments/exp07_onomastic_csp_and_logosyllabic/`):
-- **Morfologia wyrytych słów (`syl9_001`) i selekcja `BYBL?`:** na szpatułce `i` potwierdzono parę rdzeń + sufiks (`W15 = E15-H1` vs `W18 = E15-H1-A18-E20`), wspólną rodzinę słów `E22 / G7 / syl9_072-G13` między `i` a `k` oraz dwa 1-znakowe wyrazy (`E19` jako samodzielny liczebnik w `b:1` oraz `| syl9_088 |` w `i:9`). Spośród 14 niepewnych zabytków `BYBL?` inskrypcje `t`, `u` (wspólny 3-gram `F6-B10-G17`) i `v` należą w 100% do inwentarza Byblos, podczas gdy `b'a–c` i `y` są spoza systemu. Łączny solver CSP całych słów na 23 wyrazach osiąga wyniki równe lub niższe od potasowanych kontroli zerowych (fenicki `72.96` vs `null_max = 72.96`; ugarycki `15/23` vs `null_mean = 16.4/23`).
-- **Diagnostyka logosylabiczna:** **35 rdzennych sylabogramów** (33% typów) generuje **76,0% (909/1 196)** tokenów, ale Byblos ma **3,2× wyższy odsetek znaków ograniczonych do pojedynczego artefaktu (`27,6%`) niż czysty sylabariusz Linear B (`8,5%`)** przy zrównanych długościach dokumentów — co wspiera model sylabariusza z „ogonem” logogramów/liczebników (`B5`, `C2`, `A12`, `G4`, `syl9_017`, `E19`, `syl9_088`) i asymetrycznych afiksów/determinatywów (`H_L − H_R`: prefiksowe `B5, E11, G4, E10`; sufiksowe `A15, E23, A17, G17, E19`).
-- **Kontekstowe bliźniaki PPMI-SVD i audyt wycieku (`verify_leakfree_svd.py`):** pełnokorpusowe SVD niezależnie sparowało oba znaki kresek liczbowych **`E19 ↔ syl9_083` (`cos = 0.790`)** oraz `A3 ↔ A6` (`0.854`), a SVD liczone ściśle tylko na `c + d` wytypowało jako #2 parę **`B11 ↔ G1` (`cos = 0.896`)** (wymienną w formule `G13-(B11/G1)-A10-E7` między `c`, `d` i `a`). Po usunięciu wycieku danych scalanie bliźniaków z samego `c + d` nie daje jednak istotnej poprawy generalizacji na 12 ślepych artefaktach (`p = 0.150..0.795`).
+### 14.2. Three Non-Bigram Attacks: Carved-Word Morphology, Logosyllabic Diagnostic & PPMI-SVD (`exp07`)
+1. **Morphology of the 25 Carved Words (`syl9_001`), `BYBL?` Triage & Joint CSP Calibration:**
+   - Confirmed stem + suffix pair on Spatula `i`: `W15 (i:5) = E15-H1` vs `W18 (i:6) = E15-H1-A18-E20`.
+   - Shared morphological family across Spatula `i` and `k`: `W14 (i:5, |...|) = E22-A16-G7-syl9_072-G13` vs `W23 (k:4) = E22-syl9_072-G13-syl9_088` (plus `W11`, `W12`, `W09`).
+   - Two genuine **1-sign carved words**: `W02 (b:1) = E19` (the tally numeral sign standing alone after a divider!) and `W20 (i:9) = | syl9_088 |` (also word-final in `k:4`).
+   - **Triage of 14 `BYBL?` seals/fragments:** `t` (`5/5`), `u` (`10/10`, sharing exact 3-gram `F6-B10-G17` with confirmed `BYBL`), and `v` (`3/3`) belong 100% to the Byblos sign inventory; `b'a–c` (`0/4, 1/5, 0/2`) and `y` (`3/10`) do not.
+   - **Joint CSP Whole-Word Solver:** Unconstrained whole-word matching across 23 carved words hits `15/23` in Phoenician (`score = 72.96`) and `15/23` in Ugaritic (`67.41`), **but length-matched shuffled-word null controls match or beat these exact scores** (`Phoenician null_max = 72.96`, `Ugaritic null_mean = 16.4/23, max = 87.31`).
+2. **Quantitative Logosyllabic / Determinative Diagnostic:**
+   - **35 Core Syllabograms** (`33.3%` of types) generate **`76.0%` (909/1,196)** of all confirmed tokens (`71` core+peripheral cover `92.6%`).
+   - In length-matched 18-document comparisons, Byblos shows **`27.6%` single-artifact signs** — **3.2× higher than pure Linear B CV (`8.5%`)** and 6× higher than Phoenician Abjad (`4.5%`), sitting between pure CV and logosyllabic Linear Elamite (`42.4%`).
+   - **5 artifact-bursty candidate logograms/toponyms (`≥ 80%` in 1 inscription):** `B5` (`14/17` in `d`), `C2` (`8/9` in `d`), `A12` (`7/8` in `d`), `G4/syl9_080` (`6/6` in `d`), `syl9_017` (`4/5` in `a`).
+   - **Directional context asymmetry (`|H_L − H_R| ≥ 0.70`):** Prefix/word-initial candidates: `B5 (−0.90)`, `E11 (−0.89)`, `G4 (−0.86)`, `E10 (−0.73)`; Suffix/word-final candidates: `A15 (+0.95)`, `E23 (+0.76)`, `A17 (+0.75)`, `G17 (+0.67)`, `E19 (+0.63)`.
+3. **PPMI-SVD Distributional Twins & Leakage Audit (`verify_leakfree_svd.py`):**
+   - Full-corpus SVD independently pairs **`E19 (syl9_049) ↔ syl9_083` (`cos = 0.790`)** — the exact two tally-numeral signs (`c15/e3` and `l10`)! — and `A3 ↔ A6` (`cos = 0.854`, same Dunand class).
+   - Strict `c+d`-only SVD ranks **`B11 ↔ G1` #2 overall (`cos = 0.896`)**, confirming contextual interchangeability in `G13-(B11/G1)-A10-E7` across `c`, `d`, and `a`, plus 3 same-Dunand-class pairs (`G13↔G4`, `G8↔G4`, `F5↔F3`).
+   - **Leakage Audit:** While in-sample SVD merging looked significant (`p = 0.004`), **strictly leak-free `c+d`-only SVD merges do not beat random merges on the 12 unseen Dunand artifacts (`p = 0.150..0.795`)**.
 
-![Diagnostyka logosylabiczna i asymetria kontekstowa](experiments/exp07_onomastic_csp_and_logosyllabic/logosyllabic_and_asymmetry_diagnostic.png)
+![Logosyllabic Diagnostic and Context Asymmetry](experiments/exp07_onomastic_csp_and_logosyllabic/logosyllabic_and_asymmetry_diagnostic.png)
 
-### 13.8. Co musiałoby się pojawić, aby jednoznacznie złamać pismo Byblos?
+---
 
-Na podstawie udowodnionej w `exp05` granicy informacyjnej oraz falsyfikacji wszystkich dotychczasowych kluczy w `exp03`–`exp04`, jednoznaczne, naukowo weryfikowalne rozszyfrowanie fonetyczne pisma z Byblos wymaga **co najmniej jednego** z poniższych nowych źródeł zewnętrznych:
-1. **Krótkiej bilingwy** (np. egipsko-bybloskiej lub akadyjsko-bybloskiej inskrypcji królewskiej z Byblos z II tys. p.n.e., dostarczającej ≥ 8–12 pewnych wartości znaków poprzez imiona władców i bóstw, np. *bʿlt gbl* / imiona królewskie z epoki Średniego lub Nowego Państwa);
-2. **Rozszerzenia korpusu do ≥ 4 000–6 000 czytelnych tokenów** (lub kilkuset wyrytych wyrazów oddzielonych `syl9_001` z powtarzającą się morfologią paradygmatyczną jak w tabliczkach z Pylos dla linearnego B), co przeniosłoby problem ponad próg przejścia fazowego udokumentowany w `exp05`;
-3. **Katalogu wariantów graficznych o wysokiej rozdzielczości (3D/RTI)** dla wszystkich 43 zabytków (zwłaszcza pieczęci cylindrycznych i fragmentów `a–s`), pozwalającego bezpiecznie zredukować inwentarz alografów z 93 do rzeczywistej liczby grafemów bez arbitralnego scalania.
+## 15. What New Evidence Is Required to Break the Byblos Script?
 
-### 13.9. Reprodukowalność Fazy II (komendy uruchomienia)
+Based on the empirical phase-transition bound (`exp05`) and the falsification of all current keys (`exp03`–`exp04`), a verifiable phonetic decipherment requires **at least one** of the following external breakthroughs:
+1. **A short bilingual inscription** (e.g., an Egyptian–Byblos or Akkadian–Byblos royal/votive text from 2nd-millennium BCE Byblos providing `≥ 8–12` secure phonetic values via royal/divine names such as *bʿlt gbl* or Middle/New Kingdom kings of Byblos);
+2. **Corpus expansion to `≥ 4,000–6,000` legible tokens** (or several hundred divider-separated words showing paradigmatic inflectional tables comparable to Pylos Linear B);
+3. **High-resolution 3D/RTI paleographic cataloging** of all 43 artifacts to rigorously collapse graphic allographs independently of distributional context.
 
-Wszystkie eksperymenty Fazy II uruchamiają się deterministycznie (stałe ziarna `SEED`) z katalogu głównego `BYBLOS_Codex_Handoff` (Python 3.14, `numpy`, `scipy`, `pandas`, `matplotlib`, `requests`):
+---
+
+## 16. Primary Sources & Key References
+
+- **OCBI / GEAS (Michael Mäder):** `https://center-for-decipherment.ch/tool/#script=byblos` (`elamicon.js`, archived in `data/external/`)
+- **Dunand, M. (1945):** *Byblia Grammata* & **Dunand (1978)** (digital transcription via `abjads.org`, `data/external/text-version-dunand.txt`)
+- **Vita, J.-P. & Zamora, J. Á. (2018):** *The Byblos Script*, SMEA NS 4
+- **Mäder, M. (2022):** *Detecting word boundaries in the Byblos syllabary*, BAF
+- **Colless, B. E. (1992–2021):** Proposed syllabic readings (`cryptcracker.blogspot.com`, falsified in `exp03`)
+- **Dhorme, É. (1946):** *Déchiffrement des inscriptions pseudo-hiéroglyphiques de Byblos*, Syria 25
+- **Comparative Corpora:** Copenhagen Ugaritic Corpus (CUC), DEAPS Phoenician (KAI 10/13/26), Haelewyck Reconstructed Syllabic Phoenician, Linear B (DAMOS/LiBER), Linear Elamite (OCLEI), Middle Egyptian (AES Tübinger Stelen).
+- **Computational Decipherment Methodology:** Chadwick (*The Decipherment of Linear B*); Luo, Cao & Barzilay (2019, ACL *Neural Decipherment via Minimum-Cost Flow*); Luo et al. (2021, TACL *Deciphering Undersegmented Ancient Scripts Using Phonetic Prior*).
+
+---
+
+## 17. Reproducibility Commands
+
+All Phase II experiments run deterministically from the repository root (`Python 3.11+`, `pip install -r requirements.txt`):
+
 ```bash
 python experiments/exp00_corpus_audit/run.py
 python experiments/exp01_typology_benchmark/run.py
@@ -534,5 +293,3 @@ python experiments/exp06_tablet_d_deep_structure/run.py
 python experiments/exp07_onomastic_csp_and_logosyllabic/run.py
 python experiments/exp07_onomastic_csp_and_logosyllabic/verify_leakfree_svd.py
 ```
-Każdy katalog `experiments/exp0*` zawiera `run.py`, `config.json`, `metrics.json`, `notes.md` oraz wygenerowane wykresy PNG.
-

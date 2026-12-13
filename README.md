@@ -1,77 +1,78 @@
-# BYBLOS Research Lab — Computational & Epigraphic Investigation of the Byblos Syllabary (Bronze Tablets `c`, `d` & Full OCBI Corpus)
+# BYBLOS Research Lab — Computational, Cryptographic & Epigraphic Investigation of the Byblos Pseudohieroglyphic Script
 
-> **Pełny, szczegółowy raport badawczy (Faza I: Rundy 1–6 + Faza II: Eksperymenty `exp00`–`exp07`) znajduje się w pliku [`REPORT.md`](REPORT.md).**
+> **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*
 
-Repozytorium dokumentuje w pełni reprodukowalne, wieloetapowe badania obliczeniowe, kryptograficzne, lingwistyczne i epigraficzne nad nierozszyfrowanym **pismem pseudohieroglificznym z Byblos** (~II tys. p.n.e., Liban) — ze szczególnym uwzględnieniem dwóch najdłuższych zachowanych brązowych tabliczek (`c` i `d`) oraz całego korpusu inskrypcji **OCBI / GEAS** (43 rekordy, 14 kanonicznych zabytków Dunanda `a–n`, 1 196 potwierdzonych tokenów).
-
----
-
-## Najważniejsze ustalenia (TL;DR)
-
-1. **System pisma został rozstrzygnięty typologicznie (`exp01`, `exp07`):**
-   - Pismo z Byblos **nie jest** czystym abjadem ani abjadem z 3× mnożeniem alografów (obie hipotezy jednoznacznie sfalsyfikowane wobec 10 zrównanych długością systemów odniesienia).
-   - Dane (`V = 93`, wykładnik Heapsa `β = 0.417`, `H1 = 5.820`, `IC = 0.0219`, `Hapax = 17.2%`, `MI_corr = 0.390`, dwudzielność spektralna `λ_min = −0.4862`, długości realnych wyrazów ograniczonych wyrytym separatorem `syl9_001`: `3,26 ± 1,36` znaku) oraz **3,2× wyższa koncentracja znaków w pojedynczych zabytkach niż w czystym Linear B (`27,6%` vs `8,5%`)** wskazują na **~93–110-znakowy sylabariusz CV / C(V) z ~35-znakowym rdzeniem (76,0% tokenów) i „ogonem” logogramów/liczebników oraz asymetrycznych afiksów/determinatywów**.
-2. **Rozstrzygająca falsyfikacja opublikowanych kluczy na 12 ślepych zabytkach (`exp03`):**
-   - Na zamrożonym ślepym zbiorze testowym **12 niewidzianych artefaktów Dunanda (`a, b, e, f, g, h, i, j, k, l, m, n`)** wszystkie testowane klucze (Colless spółgłoskowy, Colless pełny CV, Cartwright, kotwice Baalat, Hoch, Morenz, wskazówki Mädera) **nie przechodzą testu czystego transferu sekwencyjnego (`SeqGain = lp2 − lp1`)**.
-   - Klucz **Briana Collessa (1992–2021)** wypada na 12 ślepych zabytkach **gorzej czytany w przód niż od tyłu (`←`) we wszystkich czterech językach** (fenicki, ugarycki, hurycki, średnioegipski), jego pełne wartości CV lokują się w **dolnych 2% losowych permutacji (`p_seq = 0.981`)**, a na 11 całkowicie zmapowanych wyrytych wyrazach ograniczonych separatorem `syl9_001` trafia `0/4` słów 4–5-znakowych (tyle samo trafień od tyłu co w przód).
-3. **Empiryczny dowód granicy informacyjnej (`exp04`–`exp05`):**
-   - Skalibrowany hybrydowy solver (`PMI − 1.5·KL`, zero fałszywych alarmów na potasowanej kontroli negatywnej) łamie **prawdziwy 22-znakowy abjad fenicki** z dokładnością **80,2% przy `N = 648` (`p = 0.0020`)** i **99,4% przy `N = 2 000`**, a w wersji faktoryzowanej `(C, V)` odzyskuje **42,9% spółgłosek prawdziwego sylabicznego fenickiego już przy `N = 350` (`p = 0.040`)**.
-   - Ten sam solver na 12 ślepych artefaktach Byblos nie daje istotnego sygnału dla żadnego z 6 testowanych języków/systemów (`p = 0.061..0.888`, brak zbieżności między niezależnymi restartami: `2,1%–6,9%`).
-   - Krzywa przejścia fazowego na **prawdziwym piśmie linearnym B** dowodzi, że bez bilingwy lub paraleli onomastycznej nawet przy **`N = 4 800` znakach (>4× cały zachowany korpus Byblos!)** ślepy solver odzyskuje zaledwie `6–16%` dokładnych sylab CV. **Bez nowego materiału zewnętrznego (krótkiej bilingwy lub 4–5× większego korpusu) pełne fonetyczne tłumaczenie tabliczek jest informacyjnie niezdeterminowane.**
-4. **Zweryfikowana makrostruktura tabliczki `d` i sieci korpusu (`exp02`, `exp06`, `exp07`):**
-   - **Trójdzielna architektura brązowej tabliczki `d` (`d1–d41`):** Awers (`d1–22`, z 6-znakowym mostem `c08 ↔ d16: A14-A18-B8-D3-D4-G6` i pierwszym mostem `d ↔ a: G13-G1-A10-E7`) → Kulminacja formułowa rewersu (`d23–30`, 4× refren `E6-B5-E8-E7` + drugie `G13-G1-A10-E7`) → **Coda / kolofon (`d31–41`)** z punktem zmiany przeżywającym pełną korektę selekcji maksimum (**`z = 6.233, p_max = 0.0006`**), którego profil znakowy **przesuwa się statystycznie w stronę tabliczki `c` (`cos = 0.779 vs 0.730, p = 0.0422`)**.
-   - **Potwierdzone granice morfologiczne i pary kontekstowe:** wyodrębniony separatorem `syl9_001` morfem `G17-E22` (`k:4` ↔ końce wierszy `c`), para rdzeń + sufiks `E15-H1` vs `E15-H1-A18-E20` na szpatułce `i`, samodzielny znak liczbowy `E19` po separatorze w `b:1` oraz kontekstowe pary PPMI-SVD **`B11 ↔ G1` (`cos = 0.896`)** i **`E19 ↔ syl9_083` (`cos = 0.790` — oba znaki kresek liczbowych)**.
+This repository documents a fully reproducible, multi-stage computational, cryptographic, linguistic, and epigraphic investigation of the undeciphered **Byblos pseudohieroglyphic script** (~2nd millennium BCE, Lebanon) — focusing on the two longest surviving bronze tablets (**Tablets `c` and `d`**) together with the **complete GEAS / OCBI corpus** (43 records, 14 canonical Dunand 1945/1978 artifacts `a–n`, 1,196 confirmed phonographic tokens) benchmarked against **6 external ancient-language corpora** (Phoenician, uncollapsed Ugaritic, Hurrian, Middle Egyptian, Mycenaean Greek Linear B, and Linear Elamite).
 
 ---
 
-## Przegląd wykresów i wyników eksperymentów
+## Executive Verdict (TL;DR)
 
-### 1. Odcisk typologiczny pisma Byblos vs 10 systemów odniesienia (`exp01`)
-![Odcisk typologiczny pisma Byblos](experiments/exp01_typology_benchmark/typology_fingerprint.png)
-
-### 2. Punkt zmiany `30 | 31` na brązowej tabliczce `d` (`exp02`)
-![Punkt zmiany 30|31 na brązowej tabliczce d](experiments/exp02_structural_full_corpus/tablet_d_changepoint.png)
-
-### 3. Skalibrowany benchmark wielojęzycznej deszyfracji (`exp04`)
-![Skalibrowany benchmark wielojęzycznej deszyfracji](experiments/exp04_hybrid_multilang_decipherment/multilang_decipherment_benchmark.png)
-
-### 4. Empiryczna krzywa przejścia fazowego (Abjad vs CV) i inwariant OCP (`exp05`)
-![Empiryczne przejście fazowe deszyfrowalności i OCP](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/phase_transition_and_ocp.png)
-
-### 5. Trójdzielna architektura brązowej tabliczki `d` i sieć podobieństwa korpusu Dunanda (`exp06`)
-![Trójdzielna architektura tabliczki d i sieć podobieństwa korpusu](experiments/exp06_tablet_d_deep_structure/tablet_d_structural_architecture.png)
-
-### 6. Diagnostyka logosylabiczna i asymetria kierunkowa znaków (`exp07`)
-![Diagnostyka logosylabiczna i asymetria kontekstowa](experiments/exp07_onomastic_csp_and_logosyllabic/logosyllabic_and_asymmetry_diagnostic.png)
+1. **Writing System Typology Resolved (`exp01`, `exp07`):**
+   - Byblos is **NOT** a pure abjad, nor an abjad inflated by 3× random or positional allographs (all decisively falsified against 10 length-matched reference systems).
+   - Its joint distributional fingerprint (`V = 93`, Heaps `β = 0.417`, `H1 = 5.820`, `IC = 0.0219`, `Hapax = 17.2%`, bias-corrected `MI_corr = 0.390`, spectral bipartiteness `λ_min = −0.4862`, carved divider-bounded word lengths `3.26 ± 1.36` signs) plus **3.2× higher single-artifact sign concentration than pure Linear B CV (`27.6%` vs `8.5%`)** points to a **~93–110-sign CV / C(V) syllabary with a ~35-sign core phonetic kernel (76.0% of all tokens), a tail of logograms/numerals, and asymmetric affixes/determinatives**, alongside a confirmed epigraphic word divider (`syl9_001`) on bronze spatulas.
+2. **Decisive Falsification of Published Phonetic Keys on 12 Blind Held-Out Artifacts (`exp03`):**
+   - On a frozen blind holdout of **12 previously untouched Dunand 1945/1978 artifacts (`a, b, e, f, g, h, i, j, k, l, m, n`)**, **none** of the published or proposed keys (Colless consonantal, Colless full CV, Cartwright, Baalat/Gebal anchors, Hoch, Morenz, Mäder seal hints) achieves statistically significant sequential prediction (`SeqGain = lp2 − lp1`).
+   - **Brian Colless's (1992–2021) decipherment collapses under directionality and CV controls:** on the 12 unseen artifacts, Colless's consonantal key scores **WORSE forward than REVERSED (`←`) in EVERY SINGLE ONE of four tested languages** (Phoenician, Ugaritic, Hurrian, Middle Egyptian); his full CV syllabic values land in the **bottom 2% of random permutations (`p_seq = 0.981`)**; and on 11 fully mapped carved words bounded by `syl9_001`, his key matches `0/4` of the 4–5-sign words (tying reversed text `5/11` vs `5/11` overall).
+3. **Empirical Proof of the Information-Theoretic Decipherability Limit (`exp04`–`exp05`):**
+   - A calibrated hybrid solver (`PMI − 1.5·KL`, yielding **zero false positives** on shuffled negative controls) breaks a **ground-truth 22-letter Phoenician abjad** with **80.2% token accuracy at `N = 648` (`p = 0.0020`)** and **99.4% at `N = 2,000`**, and in its 8× parameter-reduced **factorized `(C, V)` form** recovers **42.9% consonants of ground-truth Phoenician CV at just `N = 350` (`p = 0.040`)**.
+   - On the 12 unseen Byblos artifacts, the exact same solver finds **no statistically significant transfer** across all 6 candidate target languages/scripts (`p = 0.061..0.888`, zero restart convergence: `2.1%–6.9%`).
+   - An empirical phase-transition curve on **ground-truth Linear B CV** demonstrates that even at **`N = 4,800` tokens (>4× the ENTIRE surviving Byblos corpus)**, blind statistical decoding recovers only `6–16%` exact CV syllables without bilingual or proper-name anchors. **Full phonetic translation of Tablet `d` is provably underdetermined from the surviving 1,108-token corpus without a bilingual or a 4–5× corpus expansion.**
+4. **Verified Macro-Structural Architecture of Bronze Tablet `d` & Cross-Artifact Network (`exp02`, `exp06`, `exp07`):**
+   - **Tripartite architecture of Bronze Tablet `d` (`d1–d41`):** Obverse (`d1–22`, carrying the exact 6-sign formula shared with Tablet `c08`: `A14-A18-B8-D3-D4-G6`, and the first occurrence of the `d ↔ a` 4-gram bridge `G13-G1-A10-E7`) → Reverse formulaic climax (`d23–30`, four consecutive-block occurrences of `E6-B5-E8-E7` framing `G4-E8-B3` and the second `d ↔ a` bridge) → **Coda / Colophon (`d31–41`)**, separated by a changepoint surviving full maximum-selection correction (**`z = 6.233, p_max = 0.0006`**) whose sign-frequency profile **shifts significantly toward Bronze Tablet `c` (`cos = 0.779 vs 0.730, p = 0.0422`)**.
+   - **Confirmed morphological boundaries, word families & contextual twins:** epigraphically isolated morpheme `G17-E22` (`k:4` ↔ line-finals of `c`), stem + suffix pair `E15-H1` vs `E15-H1-A18-E20` on Spatula `i`, standalone numeral `E19` after a divider in `b:1`, and PPMI-SVD contextual twins **`B11 ↔ G1` (`cos = 0.896`)** and **`E19 ↔ syl9_083` (`cos = 0.790` — both tally numeral signs)**.
 
 ---
 
-## Mapa eksperymentów (`experiments/`)
+## Visual Summary of Key Findings
 
-| Eksperyment | Zakres | Kluczowy wynik | Dokumentacja |
+### 1. Script Typology Fingerprint vs 10 Reference Systems (`exp01`)
+![Byblos Script Typology Fingerprint](experiments/exp01_typology_benchmark/typology_fingerprint.png)
+
+### 2. Bronze Tablet `d` Changepoint `30 | 31` (`exp02`)
+![Bronze Tablet d Changepoint 30|31](experiments/exp02_structural_full_corpus/tablet_d_changepoint.png)
+
+### 3. Calibrated Multi-Language Decipherment Benchmark (`exp04`)
+![Calibrated Multi-Language Decipherment Benchmark](experiments/exp04_hybrid_multilang_decipherment/multilang_decipherment_benchmark.png)
+
+### 4. Empirical Information-Theoretic Phase Transition (Abjad vs CV) & Key-Free OCP (`exp05`)
+![Information-Theoretic Phase Transition and OCP](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/phase_transition_and_ocp.png)
+
+### 5. Tripartite Architecture of Bronze Tablet `d` & Cross-Artifact Similarity Matrix (`exp06`)
+![Bronze Tablet d Structural Architecture and Corpus Network](experiments/exp06_tablet_d_deep_structure/tablet_d_structural_architecture.png)
+
+### 6. Logosyllabic Diagnostic & Directional Context Asymmetry (`exp07`)
+![Logosyllabic Diagnostic and Context Asymmetry](experiments/exp07_onomastic_csp_and_logosyllabic/logosyllabic_and_asymmetry_diagnostic.png)
+
+---
+
+## Experiment Index (`experiments/`)
+
+| Experiment | Scope | Verified Result | Notes |
 |---|---|---|---|
-| `exp00_corpus_audit` | Audyt `c`/`d`, pozyskanie pełnego korpusu OCBI/GEAS, separator `syl9_001`, zamrożony split `c+d → 12` | 43 rekordy, 1 108 tokenów Dunand `a–n`, 22 separatory, `A5555` = `DAMAGED` | [`notes.md`](experiments/exp00_corpus_audit/notes.md) |
-| `exp01_typology_benchmark` | Porównanie typologii pisma przeciwko 6 korpusom starożytnym + kalibracja błędu SA | Abjad i alografy sfalsyfikowane; sylabariusz CV/C(V); wykrycie błędu `z = +6.18` na szumie | [`notes.md`](experiments/exp01_typology_benchmark/notes.md) |
-| `exp02_structural_full_corpus` | Pełnokorpusowa struktura bez fonetyki: changepoint `30|31`, tallies, alografy, HMM, segmentacja, Kober | `30|31` potwierdzone (`p_max = 0.0006`); nowe `l10` (`syl9_083×4`); HMM & segmentery = null | [`notes.md`](experiments/exp02_structural_full_corpus/notes.md) |
-| `exp03_paleography_and_keys` | Macierz paleograficzna + ślepy test kluczy Collessa (C i CV), Cartwrighta, Baalat, Hocha, Morenza | Falsyfikacja Collessa (rev > fwd we wszystkich 4 językach; CV `p = 0.981`) i pozostałych kluczy | [`notes.md`](experiments/exp03_paleography_and_keys/notes.md) |
-| `exp04_hybrid_multilang_decipherment` | Skalibrowany solver `PMI − 1.5·KL` dla 6 systemów docelowych + kontrole poz./neg. + ablacja paleografii | Fenicki abjad: 80,2% (`p = 0.002`); szum: 0 fałszywych alarmów; Byblos: brak sygnału (`p ≥ 0.061`) | [`notes.md`](experiments/exp04_hybrid_multilang_decipherment/notes.md) |
-| `exp05_factorized_cv_limits_and_tablet_d_grammar` | Faktoryzowany model `(C, V)`, krzywa przejścia fazowego `N = 200..4800`, bezkluczowy OCP `R_self` | Fenicki CV `(C,V)`: 42,9% C przy `N=350` (`p=0.04`); Linear B <16% nawet przy `N=4800`; `d` OCP `0.471` | [`notes.md`](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/notes.md) |
-| `exp06_tablet_d_deep_structure` | Kompletna architektura 41 wierszy tabliczki `d`, katalog mostów, klasteryzacja zabytków | Trójdzielność `d`; przesunięcie `d_coda ↔ c` (`p = 0.0422`); morfem `G17-E22` (`k:4` ↔ `c`) | [`notes.md`](experiments/exp06_tablet_d_deep_structure/notes.md) |
-| `exp07_onomastic_csp_and_logosyllabic` | Ataki nie-bigramowe: CSP na 25 wyrytych słowach, selekcja `BYBL?`, diagnostyka logosylabiczna, PPMI-SVD | 35-znakowy rdzeń (76%), `27,6%` 1-doc znaków, `E15-H1(+A18-E20)`, `B11↔G1`, `E19↔syl9_083`, audyt wycieku | [`notes.md`](experiments/exp07_onomastic_csp_and_logosyllabic/notes.md) |
+| `exp00_corpus_audit` | `c`/`d` audit, full OCBI/GEAS acquisition, `syl9_001` word divider, frozen `c+d → 12` split | 43 records, 1,108 Dunand `a–n` tokens, 22 dividers, `A5555` = `DAMAGED` | [`notes.md`](experiments/exp00_corpus_audit/notes.md) |
+| `exp01_typology_benchmark` | Typological fingerprinting against 6 ancient corpora + SA calibration audit | Abjad & allograph-abjad falsified; CV/C(V) syllabary supported; exposed `z = +6.18` noise bug | [`notes.md`](experiments/exp01_typology_benchmark/notes.md) |
+| `exp02_structural_full_corpus` | Full-corpus phonetics-free structure: changepoint `30|31`, tallies, allographs, HMM, segmentation, Kober | `30|31` confirmed (`p_max = 0.0006`); new `l10` (`syl9_083×4`); HMM & segmenters = null | [`notes.md`](experiments/exp02_structural_full_corpus/notes.md) |
+| `exp03_paleography_and_keys` | Paleographic prior matrix + blind test of Colless (C & CV), Cartwright, Baalat, Hoch, Morenz | Colless falsified (rev > fwd in all 4 languages; CV `p = 0.981`); all competing keys fail | [`notes.md`](experiments/exp03_paleography_and_keys/notes.md) |
+| `exp04_hybrid_multilang_decipherment` | Calibrated `PMI − 1.5·KL` solver across 6 target systems + pos/neg controls + paleographic ablation | True Ph. Abjad: 80.2% (`p = 0.002`); noise: 0 FP; Byblos: no significant signal (`p ≥ 0.061`) | [`notes.md`](experiments/exp04_hybrid_multilang_decipherment/notes.md) |
+| `exp05_factorized_cv_limits_and_tablet_d_grammar` | Factorized `(C, V)` model, phase-transition curve `N = 200..4800`, key-free OCP `R_self` | True Ph. CV `(C,V)`: 42.9% C at `N=350` (`p=0.04`); Linear B <16% even at `N=4800`; `d` OCP `0.471` | [`notes.md`](experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/notes.md) |
+| `exp06_tablet_d_deep_structure` | Complete 41-line architecture of Tablet `d`, cross-artifact formula catalog, register clustering | Tripartite `d`; `d_coda ↔ c` shift (`p = 0.0422`); epigraphic morpheme `G17-E22` (`k:4` ↔ `c`) | [`notes.md`](experiments/exp06_tablet_d_deep_structure/notes.md) |
+| `exp07_onomastic_csp_and_logosyllabic` | Non-bigram attacks: CSP on 25 carved words, `BYBL?` seal triage, logosyllabic diagnostic, PPMI-SVD | 35-sign core (76%), `27.6%` 1-doc signs, `E15-H1(+A18-E20)`, `B11↔G1`, `E19↔syl9_083`, leak audit | [`notes.md`](experiments/exp07_onomastic_csp_and_logosyllabic/notes.md) |
 
 ---
 
-## Struktura repozytorium
+## Repository Layout
 
-- `REPORT.md` — pełny, szczegółowy raport naukowy (Rundy 1–6 + Faza II `exp00`–`exp07`).
-- `experiments/exp00_*` – `exp07_*` — deterministyczne skrypty (`run.py`), konfiguracje (`config.json`), wyniki (`metrics.json`), notatki (`notes.md`) i wykresy PNG.
-- `src/` — moduły korpusowe (`ocbi_corpus.py`, `comparanda.py`) oraz przenośne kopie skryptów z Fazy I.
-- `data/` — źródłowe transkrypcje, zamrożony korpus zewnętrzny OCBI + 6 korpusów porównawczych (`data/external/`) oraz przetworzone zbiory (`data/processed/`).
-- `original/` i `legacy_archives/` — nienaruszone artefakty historyczne z Fazy I (zweryfikowane sumami SHA-256 w `MANIFEST.sha256`).
+- `REPORT.md` — full English scientific report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`).
+- `REPORT_PL.md` — archived Polish report.
+- `experiments/exp00_*` – `exp07_*` — deterministic scripts (`run.py`), configs (`config.json`), outputs (`metrics.json`), notes (`notes.md`), and high-res PNG plots.
+- `src/` — corpus loaders (`ocbi_corpus.py`, `comparanda.py`) and portable Phase I scripts.
+- `data/` — raw transcriptions, frozen external OCBI + 6 comparative corpora (`data/external/`), and processed datasets (`data/processed/`).
+- `original/` and `legacy_archives/` — untouched Phase I artifacts (checksum-verified via `MANIFEST.sha256`).
 
 ---
 
-## Reprodukowalność (Python 3.11+)
+## Reproducibility (Python 3.11+)
 
 ```bash
 python -m venv .venv
@@ -79,7 +80,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 
-# Uruchomienie wszystkich eksperymentów Fazy II (z katalogu głównego):
+# Run all Phase II experiments deterministically from repo root:
 python experiments/exp00_corpus_audit/run.py
 python experiments/exp01_typology_benchmark/run.py
 python experiments/exp02_structural_full_corpus/run.py
@@ -91,7 +92,7 @@ python experiments/exp07_onomastic_csp_and_logosyllabic/run.py
 python experiments/exp07_onomastic_csp_and_logosyllabic/verify_leakfree_svd.py
 ```
 
-### Uruchomienie historycznych skryptów Fazy I (Rundy 1–6)
+### Legacy Phase I Scripts (Rounds 1–6)
 ```bash
 cd src
 python byblos_analysis.py
