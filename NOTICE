@@ -1,0 +1,9 @@
+# Third-Party Notices
+
+## Data
+- Online Corpus of Byblos Inscriptions (OCBI / GEAS, Michael Mäder): center-for-decipherment.ch
+- Abjads Dunand transcription & Haelewyck syllabic Phoenician: abjads.org
+- Comparative corpora (CUC Ugaritic/Hurrian, DEAPS Phoenician, Linear B, OCLEI Linear Elamite, AES Middle Egyptian): see `data/external/comparanda/comparanda_manifest.json`
+
+## Fonts
+- ClueSurf MarkByblosScript-Regular.otf (`assets/fonts/`): SIL Open Font License 1.1 (github.com/cluesurf/mark)\n

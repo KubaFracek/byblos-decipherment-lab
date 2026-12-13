@@ -1,6 +1,6 @@
-MIT License (Code & Analysis Scripts)
+MIT License
 
-Copyright (c) 2026 KubaFracek
+Copyright (c) 2026 Kuba Fracek
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Primary External Data & Font Attribution:
-- Online Corpus of Byblos Inscriptions (OCBI / GEAS, Michael Mäder): center-for-decipherment.ch
-- Abjads Dunand transcription & Haelewyck syllabic Phoenician: abjads.org
-- Comparative corpora (CUC Ugaritic/Hurrian, DEAPS Phoenician, Linear B, OCLEI Linear Elamite, AES Middle Egyptian): respective open academic releases (see data/external/comparanda/comparanda_manifest.json)
-- ClueSurf MarkByblosScript-Regular.otf (assets/fonts/): SIL Open Font License 1.1 (github.com/cluesurf/mark)

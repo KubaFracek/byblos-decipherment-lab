@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+type: software
+title: "BYBLOS Research Lab — Computational Investigation of the Byblos Pseudohieroglyphic Script"
+authors:
+  - family-names: Fracek
+    given-names: Kuba
+repository-code: "https://github.com/KubaFracek/byblos-decipherment-lab"
+url: "https://github.com/KubaFracek/ancient-scripts-decipherment-lab"
+abstract: >-
+  BYBLOS Research Lab: reproducible computational, cryptographic, and epigraphic investigation of the Byblos pseudohieroglyphic script (Bronze Tablets c & d + full OCBI corpus).
+keywords:
+  - computational-linguistics
+  - decipherment
+  - epigraphy
+  - historical-linguistics
+  - byblos
+  - bronze-age
+  - syllabary
+  - reproducible-research
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
