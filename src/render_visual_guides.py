@@ -1,19 +1,11 @@
 """
-Render publication-grade, layperson-accessible visual plates for the Byblos
-Pseudo-Hieroglyphic Script using authentic Dunand (1945) glyph forms from
-ClueSurf MarkByblosScript-Regular.otf (SIL OFL 1.1).
+Academic monograph plates (black ink on pure white paper, Times New Roman serif
+typography) for the Byblos Pseudo-Hieroglyphic Script using authentic Dunand
+(1945) glyph forms from ClueSurf MarkByblosScript-Regular.otf (SIL OFL 1.1).
 
 Outputs:
   1. assets/byblos_script_primer_plates.png
-     - Plain-English guide to how the Byblos script looks (~1800-1500 BCE),
-       real carved divider-bounded words on Bronze Spatulas i/k/b,
-       the verbatim 6-sign formula shared by Bronze Tablets c & d,
-       the Tablet d liturgical refrain & Stela a bridge, and why
-       the surviving 1,108-token corpus hits an information-theoretic limit.
   2. assets/byblos_glyph_atlas_discoveries.png
-     - Visual Glyph Atlas of the Top-8 Core Kernel Syllabograms,
-       Directional Prefix vs. Suffix candidates, Artifact-Bursty Logograms,
-       and PPMI-SVD Contextual Twins (B11 <-> G1, A3 <-> A6, F5 <-> F3).
 """
 from __future__ import annotations
 
@@ -26,8 +18,17 @@ ASSETS = ROOT / "assets"
 FONT_BYBLOS = ASSETS / "fonts" / "MarkByblosScript-Regular.otf"
 MAPPING_JSON = ASSETS / "fonts" / "mapping.json"
 
-FONT_SANS = Path(r"C:\Windows\Fonts\segoeui.ttf")
-FONT_SANS_B = Path(r"C:\Windows\Fonts\segoeuib.ttf")
+F_REG = Path(r"C:\Windows\Fonts\times.ttf")
+F_BOLD = Path(r"C:\Windows\Fonts\timesbd.ttf")
+F_ITAL = Path(r"C:\Windows\Fonts\timesi.ttf")
+
+INK = "#000000"
+MUTED = "#333333"
+LIGHT = "#555555"
+RULE = "#111111"
+HAIR = "#B0B0B0"
+TINT = "#F5F5F5"
+RUBRIC = "#8B1E1E"
 
 _RAW_MAP = json.loads(MAPPING_JSON.read_text(encoding="utf-8"))
 SIGN: dict[str, str] = {
@@ -40,21 +41,21 @@ def f_byblos(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONT_BYBLOS), size)
 
 
-def f_sans(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONT_SANS_B if bold else FONT_SANS), size)
+def f_ser(size: int, bold: bool = False, italic: bool = False) -> ImageFont.FreeTypeFont:
+    if bold:
+        return ImageFont.truetype(str(F_BOLD), size)
+    if italic:
+        return ImageFont.truetype(str(F_ITAL), size)
+    return ImageFont.truetype(str(F_REG), size)
 
 
-def rounded_box(draw: ImageDraw.ImageDraw, xy, fill, outline=None, radius=14, width=2):
-    draw.rounded_rectangle(xy, radius=radius, fill=fill, outline=outline, width=width)
-
-
-def center_text(draw: ImageDraw.ImageDraw, cx: float, y: float, text: str, font, fill="#111827"):
+def center_text(draw: ImageDraw.ImageDraw, cx: float, y: float, text: str, font, fill=INK):
     bbox = draw.textbbox((0, 0), text, font=font)
     tw = bbox[2] - bbox[0]
     draw.text((cx - tw / 2, y), text, font=font, fill=fill)
 
 
-def draw_byblos_glyph(draw: ImageDraw.ImageDraw, cx: float, cy: float, code: str, size: int, fill="#0F172A"):
+def draw_byblos_glyph(draw: ImageDraw.ImageDraw, cx: float, cy: float, code: str, size: int, fill=INK):
     ch = SIGN[code]
     font = f_byblos(size)
     bbox = draw.textbbox((0, 0), ch, font=font)
@@ -63,182 +64,176 @@ def draw_byblos_glyph(draw: ImageDraw.ImageDraw, cx: float, cy: float, code: str
     draw.text((cx - tw / 2 - bbox[0], cy - th / 2 - bbox[1]), ch, font=font, fill=fill)
 
 
-def draw_sign_tile(draw: ImageDraw.ImageDraw, x: int, y: int, w: int, h: int, code: str, bg="#FFFFFF", border="#0284C7", glyph_col="#0F172A", sublabel: str | None = None):
-    rounded_box(draw, (x, y, x + w, y + h), fill=bg, outline=border, radius=10, width=2)
+def draw_sign_tile(draw: ImageDraw.ImageDraw, x: int, y: int, w: int, h: int, code: str, fill="#FFFFFF", outline=RULE, glyph_col=INK, sublabel: str | None = None):
+    draw.rectangle((x, y, x + w, y + h), fill=fill, outline=outline, width=1)
     if code == "|":
-        # Carved epigraphic vertical word divider (syl9_001)
         mx = x + w // 2
-        draw.rectangle((mx - 4, y + 18, mx + 4, y + h - 38), fill="#B45309")
-        center_text(draw, x + w / 2, y + h - 26, "DIV", f_sans(12, True), fill="#92400E")
+        draw.rectangle((mx - 3, y + 18, mx + 3, y + h - 36), fill=RUBRIC)
+        center_text(draw, x + w / 2, y + h - 24, "DIV", f_ser(12, bold=True), RUBRIC)
     else:
         gsize = int(min(w * 0.62, (h - 26) * 0.72))
         draw_byblos_glyph(draw, x + w / 2, y + (h - 24) / 2 + 2, code, gsize, fill=glyph_col)
-        center_text(draw, x + w / 2, y + h - 24, sublabel or code, f_sans(13, True), fill="#334155")
+        center_text(draw, x + w / 2, y + h - 23, sublabel or code, f_ser(14, bold=True), INK)
+
+
+def draw_section_rule(draw: ImageDraw.ImageDraw, W: int, y: int, title: str, subtitle: str):
+    draw.line((64, y, W - 64, y), fill=RULE, width=2)
+    draw.text((64, y + 12), title, font=f_ser(22, bold=True), fill=INK)
+    draw.text((64, y + 42), subtitle, font=f_ser(16, italic=True), fill=MUTED)
 
 
 # ===========================================================================
-# PLATE 1: Layperson Visual Primer — How Byblos Pseudo-Hieroglyphic Works
+# PLATE I: Byblos Script Primer & Real Epigraphic Specimens
 # ===========================================================================
 def build_primer_plate() -> None:
     W, H = 1900, 1480
-    img = Image.new("RGB", (W, H), "#F8FAFC")
+    img = Image.new("RGB", (W, H), "#FFFFFF")
     draw = ImageDraw.Draw(img)
 
-    # Top banner
-    draw.rectangle((0, 0, W, 118), fill="#0F172A")
-    center_text(draw, W / 2, 18, "HOW THE BYBLOS PSEUDO-HIEROGLYPHIC SCRIPT LOOKS & WORKS", f_sans(33, True), fill="#FFFFFF")
-    center_text(
-        draw, W / 2, 68,
-        "Byblos, Lebanon (~1800–1500 BCE)  •  ~93–110-Sign CV Syllabary + Logographic Tail  •  Authentic Dunand (1945) Glyphs (MarkByblosScript OFL)",
-        f_sans(18), fill="#CBD5E1",
+    draw.line((64, 34, W - 64, 34), fill=RULE, width=3)
+    draw.line((64, 40, W - 64, 40), fill=RULE, width=1)
+    center_text(draw, W / 2, 54, "PLATE I.  THE BYBLOS PSEUDO-HIEROGLYPHIC SCRIPT: EPIGRAPHIC SPECIMENS & FORMULAS", f_ser(27, bold=True), INK)
+    center_text(draw, W / 2, 92, "Byblos, Lebanon (~1800–1500 BCE)  ·  ~93–110-Sign CV Syllabary + Logographic Tail  ·  Dunand (1945) Forms (MarkByblosScript OFL)", f_ser(17, italic=True), MUTED)
+    draw.line((64, 124, W - 64, 124), fill=RULE, width=1)
+
+    # ---------------- SECTION 1 ----------------
+    s1_y = 148
+    draw_section_rule(
+        draw, W, s1_y,
+        "1.  Carved Word Dividers ( | = syl9_001 ) and Isolated Morphological Units on Bronze Spatulas",
+        "Although visually resembling simplified Egyptian hieroglyphs, exp01 establishes a CV syllabary (mean 3.26 signs per carved word), not a 22-letter abjad.",
     )
+    p_y = s1_y + 78
+    th = 104
 
-    # ---------------- SECTION 1: Carved Word Dividers & Real Morphological Families ----------------
-    s1_y = 140
-    rounded_box(draw, (36, s1_y, W - 36, s1_y + 312), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, s1_y, 50, s1_y + 312), fill="#0284C7")
-    draw.text((70, s1_y + 16), "1. REAL CARVED WORDS ON BRONZE SPATULAS — Separated by Vertical Word Dividers ( | = syl9_001 )", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, s1_y + 46), "Though signs resemble simplified Egyptian hieroglyphs, exp01 proves Byblos is a CV syllabary (~3.26 signs/word), NOT a 22-letter alphabet:", font=f_sans(15), fill="#475569")
-
-    p_y = s1_y + 80
-    # Panel 1A: Stem + Suffix pair on Spatula i (E15-H1 vs E15-H1-A18-E20)
-    rounded_box(draw, (70, p_y, 955, p_y + 206), fill="#F0F9FF", outline="#7DD3FC", radius=14, width=2)
-    center_text(draw, 512, p_y + 10, "A. Stem + 2-Sign Suffix Pair Carved on Bronze Spatula 'i' (exp07)", f_sans(16, True), fill="#0369A1")
-
-    # Word W15: E15-H1
-    tw, th = 86, 102
-    wx = 96
+    # 1A: Spatula i stem+suffix
+    draw.rectangle((64, p_y, 960, p_y + 210), fill="#FFFFFF", outline=HAIR, width=1)
+    center_text(draw, 512, p_y + 10, "(a) Stem + 2-Sign Ending Pair Carved on Bronze Spatula i  [exp07]", f_ser(16, bold=True), INK)
+    wx = 90
     for i, c in enumerate(["E15", "H1"]):
-        draw_sign_tile(draw, wx + i * 96, p_y + 44, tw, th, c, bg="#DBEAFE", border="#0284C7")
-    center_text(draw, wx + 91, p_y + 154, "W15 (i:5): 2-sign stem", f_sans(13, True), fill="#0369A1")
-    center_text(draw, wx + 91, p_y + 174, "(E15-H1)", f_sans(12), fill="#475569")
+        draw_sign_tile(draw, wx + i * 96, p_y + 44, 86, th, c, fill=TINT, outline=RULE)
+    center_text(draw, wx + 91, p_y + 158, "W15 (i:5): 2-sign stem", f_ser(14, bold=True), INK)
+    center_text(draw, wx + 91, p_y + 178, "(E15–H1)", f_ser(13, italic=True), MUTED)
 
-    center_text(draw, 336, p_y + 82, "vs.", f_sans(22, True), fill="#0284C7")
+    center_text(draw, 330, p_y + 84, "vs.", f_ser(18, italic=True), MUTED)
 
-    # Word W18: E15-H1-A18-E20
-    wx2 = 382
+    wx2 = 376
     for i, c in enumerate(["E15", "H1", "A18", "E20"]):
-        bg = "#DBEAFE" if i < 2 else "#FEF3C7"
-        bdr = "#0284C7" if i < 2 else "#D97706"
-        draw_sign_tile(draw, wx2 + i * 96, p_y + 44, tw, th, c, bg=bg, border=bdr)
-    center_text(draw, wx2 + 187, p_y + 154, "W18 (i:6): Same stem + 2-sign ending", f_sans(13, True), fill="#0369A1")
-    center_text(draw, wx2 + 187, p_y + 174, "(E15-H1) + (A18-E20)", f_sans(12), fill="#92400E")
+        draw_sign_tile(draw, wx2 + i * 96, p_y + 44, 86, th, c, fill=TINT if i < 2 else "#FFFFFF", outline=RUBRIC if i >= 2 else RULE, glyph_col=RUBRIC if i >= 2 else INK)
+    center_text(draw, wx2 + 187, p_y + 158, "W18 (i:6): Same stem + 2-sign ending", f_ser(14, bold=True), INK)
+    center_text(draw, wx2 + 187, p_y + 178, "(E15–H1) + (A18–E20)", f_ser(13, italic=True), RUBRIC)
 
-    # Plus divider legend on right of panel 1A
-    draw_sign_tile(draw, 810, p_y + 44, 114, th, "|", bg="#FEFCE8", border="#D97706")
-    center_text(draw, 867, p_y + 154, "Word divider", f_sans(13, True), fill="#92400E")
-    center_text(draw, 867, p_y + 174, "(22× in corpus)", f_sans(12), fill="#78350F")
+    draw_sign_tile(draw, 808, p_y + 44, 118, th, "|", fill="#FFFFFF", outline=RULE)
+    center_text(draw, 867, p_y + 158, "Word divider", f_ser(14, bold=True), INK)
+    center_text(draw, 867, p_y + 178, "(22× in OCBI)", f_ser(13, italic=True), MUTED)
 
-    # Panel 1B: Epigraphic Morpheme G17-E22 (k:4)
-    rounded_box(draw, (982, p_y, 1492, p_y + 206), fill="#F0FDF4", outline="#86EFAC", radius=14, width=2)
-    center_text(draw, 1237, p_y + 10, "B. Isolated Morpheme (Spatula k:4 ↔ Tablet c)", f_sans(16, True), fill="#15803D")
+    # 1B: Morpheme G17-E22
+    draw.rectangle((984, p_y, 1492, p_y + 210), fill="#FFFFFF", outline=HAIR, width=1)
+    center_text(draw, 1238, p_y + 10, "(b) Isolated Morpheme (Spatula k:4 ↔ Tablet c)", f_ser(16, bold=True), INK)
     kx = 1020
-    for i, c in enumerate(["|", "G17", "E22", "|"]):
+    for c in ["|", "G17", "E22", "|"]:
         w_i = 68 if c == "|" else 112
-        draw_sign_tile(draw, kx, p_y + 44, w_i, th, c, bg="#FEFCE8" if c == "|" else "#DCFCE7", border="#D97706" if c == "|" else "#16A34A")
+        draw_sign_tile(draw, kx, p_y + 44, w_i, th, c, fill="#FFFFFF" if c == "|" else TINT, outline=RULE)
         kx += w_i + 14
-    center_text(draw, 1237, p_y + 154, "Carved between dividers on k:4;", f_sans(13, True), fill="#15803D")
-    center_text(draw, 1237, p_y + 174, "also ends lines c1, c2, c6, c10, c13!", f_sans(12), fill="#334155")
+    center_text(draw, 1238, p_y + 158, "Isolated between dividers on k:4;", f_ser(14, bold=True), INK)
+    center_text(draw, 1238, p_y + 178, "also closes lines c1, c2, c6, c10, c13.", f_ser(13, italic=True), MUTED)
 
-    # Panel 1C: Standalone Numeral Sign E19 (b:1 & c15/e3)
-    rounded_box(draw, (1518, p_y, W - 64, p_y + 206), fill="#FFF7ED", outline="#FDBA74", radius=14, width=2)
-    center_text(draw, 1677, p_y + 10, "C. Tally / Numeral Sign", f_sans(16, True), fill="#C2410C")
-    draw_sign_tile(draw, 1548, p_y + 44, 62, th, "|", bg="#FEFCE8", border="#D97706")
-    draw_sign_tile(draw, 1624, p_y + 44, 106, th, "E19", bg="#FFEDD5", border="#EA580C")
-    draw_sign_tile(draw, 1744, p_y + 44, 62, th, "|", bg="#FEFCE8", border="#D97706")
-    center_text(draw, 1677, p_y + 154, "Standalone word (b:1)", f_sans(13, True), fill="#C2410C")
-    center_text(draw, 1677, p_y + 174, "& tally runs on c15, e3", f_sans(12), fill="#7C2D12")
+    # 1C: Numeral E19
+    draw.rectangle((1516, p_y, W - 64, p_y + 210), fill="#FFFFFF", outline=HAIR, width=1)
+    center_text(draw, 1676, p_y + 10, "(c) Tally / Numeral Sign", f_ser(16, bold=True), INK)
+    draw_sign_tile(draw, 1546, p_y + 44, 62, th, "|", fill="#FFFFFF", outline=RULE)
+    draw_sign_tile(draw, 1622, p_y + 44, 108, th, "E19", fill=TINT, outline=RULE)
+    draw_sign_tile(draw, 1744, p_y + 44, 62, th, "|", fill="#FFFFFF", outline=RULE)
+    center_text(draw, 1676, p_y + 158, "Standalone word (b:1)", f_ser(14, bold=True), INK)
+    center_text(draw, 1676, p_y + 178, "& tally runs on c15, e3.", f_ser(13, italic=True), MUTED)
 
-    # ---------------- SECTION 2: Verbatim 6-Sign Formula Shared Between Tablet c & Tablet d ----------------
-    s2_y = 474
-    rounded_box(draw, (36, s2_y, W - 36, s2_y + 270), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, s2_y, 50, s2_y + 270), fill="#0D9488")
-    draw.text((70, s2_y + 16), "2. VERBATIM 6-SIGN CROSS-ARTIFACT FORMULA — Shared Identically by Bronze Tablet 'c' (Line c08) & Tablet 'd' (Line d16)", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, s2_y + 46), "Proves Tablets 'c' and 'd' share an identical multi-word institutional or dedicatory formula (transcription order; original engraved Right→Left):", font=f_sans(15), fill="#475569")
-
+    # ---------------- SECTION 2: Verbatim 6-Sign Formula ----------------
+    s2_y = 468
+    draw_section_rule(
+        draw, W, s2_y,
+        "2.  Verbatim 6-Sign Formula Shared Between Bronze Tablet c (Line c08) and Tablet d (Line d16)",
+        "Shown in left-to-right transcription order (originally engraved right-to-left); probability of random 6-sign match < 10⁻⁹.",
+    )
     formula6 = [
-        ("A14", "Sign 1", "A14 (syl9_047)"),
-        ("A18", "Sign 2", "A18 (syl9_047)"),
-        ("B8", "Sign 3", "B8 (syl9_005)"),
-        ("D3", "Sign 4", "D3 (syl9_040)"),
-        ("D4", "Sign 5", "D4 (syl9_019)"),
-        ("G6", "Sign 6", "G6 (syl9_033)"),
+        ("A14", "1. A14 (syl9_047)"),
+        ("A18", "2. A18 (syl9_047)"),
+        ("B8", "3. B8 (syl9_005)"),
+        ("D3", "4. D3 (syl9_040)"),
+        ("D4", "5. D4 (syl9_019)"),
+        ("G6", "6. G6 (syl9_033)"),
     ]
-    fx = 104
-    for i, (code, step, note) in enumerate(formula6):
-        draw_sign_tile(draw, fx, s2_y + 84, 152, 130, code, bg="#F0FDFA", border="#0D9488")
-        center_text(draw, fx + 76, s2_y + 224, f"{step}  •  {note}", f_sans(13, True), fill="#0F766E")
+    fx = 92
+    for i, (code, note) in enumerate(formula6):
+        draw_sign_tile(draw, fx, s2_y + 82, 152, 126, code, fill="#FFFFFF", outline=RULE)
+        center_text(draw, fx + 76, s2_y + 216, note, f_ser(14, italic=True), MUTED)
         if i < len(formula6) - 1:
-            center_text(draw, fx + 186, s2_y + 132, "→", f_sans(30, True), fill="#64748B")
-        fx += 224
+            center_text(draw, fx + 188, s2_y + 132, "→", f_ser(24), LIGHT)
+        fx += 226
 
-    # Right-side callout badge in Section 2
-    rounded_box(draw, (1470, s2_y + 88, W - 68, s2_y + 236), fill="#ECFDF5", outline="#10B981", radius=12, width=2)
-    center_text(draw, 1651, s2_y + 104, "EXACT 6-SIGN MATCH", f_sans(17, True), fill="#065F46")
-    center_text(draw, 1651, s2_y + 134, "Bronze Tablet c (Line 08)", f_sans(15, True), fill="#0F172A")
-    center_text(draw, 1651, s2_y + 158, "Bronze Tablet d (Line 16)", f_sans(15, True), fill="#0F172A")
-    center_text(draw, 1651, s2_y + 190, "Random chance < 1 in 10^9", f_sans(14, True), fill="#047857")
+    draw.rectangle((1462, s2_y + 82, W - 64, s2_y + 226), fill=TINT, outline=RULE, width=1)
+    center_text(draw, 1649, s2_y + 98, "EXACT 6-SIGN MATCH", f_ser(16, bold=True), INK)
+    center_text(draw, 1649, s2_y + 128, "Bronze Tablet c, line 08", f_ser(15), MUTED)
+    center_text(draw, 1649, s2_y + 152, "Bronze Tablet d, line 16", f_ser(15), MUTED)
+    center_text(draw, 1649, s2_y + 186, "Identical institutional formula", f_ser(14, italic=True), LIGHT)
 
-    # ---------------- SECTION 3: Bronze Tablet 'd' Reverse Climax & Contextual Twin Proof ----------------
-    s3_y = 766
-    rounded_box(draw, (36, s3_y, W - 36, s3_y + 332), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, s3_y, 50, s3_y + 332), fill="#7C3AED")
-    draw.text((70, s3_y + 16), "3. BRONZE TABLET 'd' ARCHITECTURAL CLIMAX (Lines d24–d29) & CONTEXTUAL TWIN PROOF (exp02, exp06, exp07)", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, s3_y + 46), "Immediately before the sharp changepoint at Line 30 | 31 (p_max = 0.0006), Tablet 'd' repeats a 4-sign refrain 4 times and bridges directly to Stone Stela 'a':", font=f_sans(15), fill="#475569")
-
-    # Left half: Refrain E6-B5-E8-E7 (4x on d24, d25, d28, d29)
-    rounded_box(draw, (70, s3_y + 82, 916, s3_y + 306), fill="#FAF5FF", outline="#C4B5FD", radius=14, width=2)
-    center_text(draw, 493, s3_y + 94, "A. Liturgical / Formulaic Refrain — Repeated 4× on d24, d25, d28, d29", f_sans(16, True), fill="#6D28D9")
-    rx = 114
+    # ---------------- SECTION 3: Tablet d Climax & Twin Bridge ----------------
+    s3_y = 750
+    draw_section_rule(
+        draw, W, s3_y,
+        "3.  Bronze Tablet d Reverse Climax (Lines d24–d29) and Cross-Artifact Contextual Twin Proof  [exp02, exp06–07]",
+        "Immediately preceding the changepoint at d30 | d31 (p_max = 0.0006), Tablet d repeats a 4-sign refrain four times and shares a 4-sign bridge with Stela a.",
+    )
+    # Left panel: Refrain
+    draw.rectangle((64, s3_y + 80, 916, s3_y + 306), fill="#FFFFFF", outline=HAIR, width=1)
+    center_text(draw, 490, s3_y + 92, "(a) Formulaic Refrain — Repeated 4× on Lines d24, d25, d28, d29", f_ser(16, bold=True), INK)
+    rx = 112
     for i, c in enumerate(["E6", "B5", "E8", "E7"]):
-        draw_sign_tile(draw, rx + i * 168, s3_y + 130, 128, 120, c, bg="#FFFFFF", border="#7C3AED")
+        draw_sign_tile(draw, rx + i * 168, s3_y + 128, 128, 118, c, fill="#FFFFFF", outline=RULE)
         if i < 3:
-            center_text(draw, rx + i * 168 + 148, s3_y + 172, "→", f_sans(26, True), fill="#8B5CF6")
-    center_text(draw, 493, s3_y + 266, "Immediately after Line d30, repeat density plunges 40.2% → 7.6% and Tablet 'd' shifts toward Tablet 'c' (p = 0.0422).", f_sans(13, True), fill="#5B21B6")
+            center_text(draw, rx + i * 168 + 148, s3_y + 172, "→", f_ser(24), LIGHT)
+    center_text(draw, 490, s3_y + 266, "After d30, repeat coverage drops 40.2% → 7.6% and d_coda shifts toward Tablet c (p = 0.0422).", f_ser(14, italic=True), MUTED)
 
-    # Right half: Bridge d<->a vs c proving B11 <-> G1
-    rounded_box(draw, (944, s3_y + 82, W - 64, s3_y + 306), fill="#EEF2FF", outline="#A5B4FC", radius=14, width=2)
-    center_text(draw, 1390, s3_y + 94, "B. Cross-Artifact 4-Sign Bridge Proving Contextual Twins B11 ↔ G1 (cos = 0.896)", f_sans(16, True), fill="#3730A3")
-
-    # Top mini-row: Tablet d (d09, d27) & Stela a: G13 - G1 - A10 - E7
-    draw.text((972, s3_y + 146), "Tablet d & Stela a:", font=f_sans(14, True), fill="#1E1B4B")
+    # Right panel: Bridge B11 <-> G1
+    draw.rectangle((942, s3_y + 80, W - 64, s3_y + 306), fill="#FFFFFF", outline=HAIR, width=1)
+    center_text(draw, 1389, s3_y + 92, "(b) 4-Sign Bridge Proving Contextual Twins B11 ↔ G1 (PPMI-SVD cos = 0.896)", f_ser(16, bold=True), INK)
+    draw.text((968, s3_y + 146), "Tablet d & Stela a:", font=f_ser(15, bold=True), fill=INK)
     for i, c in enumerate(["G13", "G1", "A10", "E7"]):
         is_swap = (i == 1)
-        draw_sign_tile(draw, 1144 + i * 118, s3_y + 124, 96, 76, c, bg="#FEF08A" if is_swap else "#FFFFFF", border="#CA8A04" if is_swap else "#6366F1")
-    draw.text((1628, s3_y + 146), "(uses G1)", font=f_sans(14, True), fill="#A16207")
+        draw_sign_tile(draw, 1140 + i * 120, s3_y + 122, 98, 76, c, fill=TINT if is_swap else "#FFFFFF", outline=RUBRIC if is_swap else RULE, glyph_col=RUBRIC if is_swap else INK)
+    draw.text((1630, s3_y + 146), "(uses G1)", font=f_ser(15, italic=True), fill=RUBRIC)
 
-    # Bottom mini-row: Tablet c (c02, c03, c04, c06): G13 - B11 - A10 - E7
-    draw.text((972, s3_y + 232), "Tablet c (4 lines):", font=f_sans(14, True), fill="#1E1B4B")
+    draw.text((968, s3_y + 234), "Tablet c (4 lines):", font=f_ser(15, bold=True), fill=INK)
     for i, c in enumerate(["G13", "B11", "A10", "E7"]):
         is_swap = (i == 1)
-        draw_sign_tile(draw, 1144 + i * 118, s3_y + 210, 96, 76, c, bg="#FEF08A" if is_swap else "#FFFFFF", border="#CA8A04" if is_swap else "#6366F1")
-    draw.text((1628, s3_y + 232), "(swaps B11!)", font=f_sans(14, True), fill="#A16207")
+        draw_sign_tile(draw, 1140 + i * 120, s3_y + 210, 98, 76, c, fill=TINT if is_swap else "#FFFFFF", outline=RUBRIC if is_swap else RULE, glyph_col=RUBRIC if is_swap else INK)
+    draw.text((1630, s3_y + 234), "(swaps B11)", font=f_ser(15, italic=True), fill=RUBRIC)
 
-    # ---------------- SECTION 4: Why Byblos Cannot Yet Be Translated (Visual Scientific Verdict) ----------------
-    s4_y = 1120
-    rounded_box(draw, (36, s4_y, W - 36, s4_y + 324), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, s4_y, 50, s4_y + 324), fill="#DC2626")
-    draw.text((70, s4_y + 16), "4. WHY NO FULL TRANSLATION IS POSSIBLE YET — Visual Proof of the Information-Theoretic Limit (exp03–exp05)", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, s4_y + 46), "Instead of guessing speculative readings, our calibrated experiments prove exactly why existing decipherments fail and what is needed next:", font=f_sans(15), fill="#475569")
-
-    cards4 = [
-        ("#FEF2F2", "#DC2626", "#991B1B",
-         "1. Existing Keys Fail Blind Tests (exp03)",
-         "On 12 unseen inscriptions, Brian Colless's\nproposed key scores HIGHER BACKWARDS\nthan forwards in all 4 ancient languages,\nand his CV values fall in the bottom 2%\nof random permutations (p = 0.981)."),
-        ("#FFFBEB", "#D97706", "#92400E",
-         "2. Too Few Signs for a 93-Sign Syllabary (exp05)",
-         "Our solver cracks a 22-letter Phoenician\nalphabet at 80.2% accuracy with only 648\nsigns — yet on real Linear B CV syllabary,\neven 4,800 signs (>4× ALL Byblos text)\nrecovers <16% exact syllables blind."),
-        ("#ECFDF5", "#059669", "#065F46",
-         "3. What Will Actually Crack Byblos Next?",
-         "Because 1,108 surviving tokens are provably\nunderdetermined for ~93 syllabograms,\nfull phonetic decipherment requires either\na short bilingual inscription (e.g. Egyptian/\nPhoenician) or 4–5× more excavated text."),
+    # ---------------- SECTION 4: Scientific Verdict ----------------
+    s4_y = 1094
+    draw_section_rule(
+        draw, W, s4_y,
+        "4.  Information-Theoretic Decipherability Limit — Why Full Phonetic Translation Remains Underdetermined  [exp03–exp05]",
+        "Calibrated against ground-truth Phoenician Abjad, Phoenician CV, and Linear B CV on identical corpus lengths.",
+    )
+    cards = [
+        ("(a) Proposed Keys Fail Blind Validation (exp03)",
+         "On 12 untouched Dunand artifacts (a, b, e–n), Brian\nColless’s consonantal key scores higher BACKWARDS\nthan forwards in all 4 tested ancient languages, and\nhis full CV values rank in the bottom 2% of random\npermutations (p_seq = 0.981)."),
+        ("(b) Empirical Phase-Transition Bound (exp04–05)",
+         "Our calibrated solver cracks a 22-letter Phoenician\nabjad at 80.2% accuracy with N = 648 tokens (0 FP),\nyet on ground-truth Linear B CV even N = 4,800\ntokens (>4× the entire surviving Byblos corpus)\nrecovers only 6–16% exact syllables blind."),
+        ("(c) Requirement for Phonetic Breakthrough",
+         "Because 1,108 surviving tokens are mathematically\nunderdetermined for a ~93–110-sign CV syllabary,\nverifiable phonetic decipherment requires either a\nshort bilingual inscription (e.g. Egyptian–Byblian)\nor a 4–5× expansion of excavated text."),
     ]
-    cw4 = 562
-    for i, (bg, bdr, hcol, title, body) in enumerate(cards4):
-        cx = 70 + i * (cw4 + 34)
-        rounded_box(draw, (cx, s4_y + 84, cx + cw4, s4_y + 294), fill=bg, outline=bdr, radius=14, width=2)
-        center_text(draw, cx + cw4 / 2, s4_y + 98, title, f_sans(17, True), fill=hcol)
-        for li, line in enumerate(body.splitlines()):
-            center_text(draw, cx + cw4 / 2, s4_y + 136 + li * 28, line, f_sans(15), fill="#1E293B")
+    cw4 = 564
+    for i, (hdr, body) in enumerate(cards):
+        cx = 64 + i * (cw4 + 40)
+        draw.rectangle((cx, s4_y + 82, cx + cw4, s4_y + 290), fill="#FFFFFF", outline=HAIR, width=1)
+        draw.line((cx, s4_y + 118, cx + cw4, s4_y + 118), fill=HAIR, width=1)
+        center_text(draw, cx + cw4 / 2, s4_y + 92, hdr, f_ser(16, bold=True), INK)
+        for li, ln in enumerate(body.splitlines()):
+            draw.text((cx + 22, s4_y + 132 + li * 28), ln, font=f_ser(15), fill=MUTED)
+
+    draw.line((64, H - 52, W - 64, H - 52), fill=RULE, width=1)
+    center_text(draw, W / 2, H - 38, "Byblos Computational Decipherment Lab  ·  Reproducible via src/render_visual_guides.py  ·  Typography: MarkByblosScript (SIL OFL 1.1) & Times New Roman", f_ser(14, italic=True), LIGHT)
 
     out = ASSETS / "byblos_script_primer_plates.png"
     img.save(out, "PNG", optimize=True)
@@ -246,145 +241,138 @@ def build_primer_plate() -> None:
 
 
 # ===========================================================================
-# PLATE 2: Visual Glyph Atlas of Key Byblos Structural Discoveries (exp01-07)
+# PLATE II: Byblos Academic Glyph Atlas (Core Kernel, Affixes, Twins)
 # ===========================================================================
 def build_atlas_plate() -> None:
     W, H = 1900, 1520
-    img = Image.new("RGB", (W, H), "#F8FAFC")
+    img = Image.new("RGB", (W, H), "#FFFFFF")
     draw = ImageDraw.Draw(img)
 
-    draw.rectangle((0, 0, W, 114), fill="#0F172A")
-    center_text(draw, W / 2, 18, "VISUAL GLYPH ATLAS OF BYBLOS CORE SYLLABOGRAMS, AFFIXES & TWINS", f_sans(32, True), fill="#FFFFFF")
-    center_text(
-        draw, W / 2, 68,
-        "Every Key Structural Sign Discovered in exp01–exp07 Rendered in Authentic Dunand (1945) Typography (No Abstract Codes Alone)",
-        f_sans(18), fill="#CBD5E1",
-    )
+    draw.line((64, 34, W - 64, 34), fill=RULE, width=3)
+    draw.line((64, 40, W - 64, 40), fill=RULE, width=1)
+    center_text(draw, W / 2, 54, "PLATE II.  BYBLOS PSEUDO-HIEROGLYPHIC CATALOGUE: CORE SYLLABOGRAMS, AFFIXES & TWINS", f_ser(27, bold=True), INK)
+    center_text(draw, W / 2, 92, "Structural Sign Classes Identified Without Phonetic Assumptions Across the Full GEAS/OCBI Corpus (exp01–exp07)", f_ser(17, italic=True), MUTED)
+    draw.line((64, 124, W - 64, 124), fill=RULE, width=1)
 
-    def draw_glyph_card(x: int, y: int, w: int, h: int, code: str, title: str, sub1: str, sub2: str, bg="#FFFFFF", border="#CBD5E1", title_col="#0F172A", badge=None, badge_col="#0284C7"):
-        rounded_box(draw, (x, y, x + w, y + h), fill=bg, outline=border, radius=12, width=2)
-        if badge:
-            rounded_box(draw, (x + 8, y + 8, x + w - 8, y + 30), fill=badge_col, outline=None, radius=6, width=0)
-            center_text(draw, x + w / 2, y + 11, badge, f_sans(12, True), fill="#FFFFFF")
-            draw_byblos_glyph(draw, x + w / 2, y + 73, code, 60, fill="#0F172A")
+    def draw_cell(x: int, y: int, w: int, h: int, code: str, title: str, s1: str, s2: str, tag: str | None = None, tint: bool = False, rubric: bool = False):
+        draw.rectangle((x, y, x + w, y + h), fill=TINT if tint else "#FFFFFF", outline=RUBRIC if rubric else RULE, width=1)
+        if tag:
+            draw.line((x, y + 26, x + w, y + 26), fill=HAIR, width=1)
+            center_text(draw, x + w / 2, y + 5, tag, f_ser(12, bold=True), RUBRIC if rubric else MUTED)
+            draw_byblos_glyph(draw, x + w / 2, y + 73, code, 60, fill=RUBRIC if rubric else INK)
             ty = y + 114
         else:
-            draw_byblos_glyph(draw, x + w / 2, y + 58, code, 68, fill="#0F172A")
+            draw_byblos_glyph(draw, x + w / 2, y + 56, code, 66, fill=INK)
             ty = y + 106
-        center_text(draw, x + w / 2, ty, title, f_sans(16, True), fill=title_col)
-        center_text(draw, x + w / 2, ty + 23, sub1, f_sans(13), fill="#334155")
-        center_text(draw, x + w / 2, ty + 43, sub2, f_sans(12), fill="#475569")
+        center_text(draw, x + w / 2, ty, title, f_ser(16, bold=True), INK)
+        center_text(draw, x + w / 2, ty + 23, s1, f_ser(14), MUTED)
+        center_text(draw, x + w / 2, ty + 43, s2, f_ser(13, italic=True), LIGHT)
 
-    # ---------------- BAND 1: Top-8 Core Phonetic Kernel Syllabograms (exp07) ----------------
-    b1_y = 136
-    rounded_box(draw, (36, b1_y, W - 36, b1_y + 294), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, b1_y, 50, b1_y + 294), fill="#0284C7")
-    draw.text((70, b1_y + 14), "BAND 1 (EXP07): Top-8 Core Phonetic Kernel Signs (35 Core Syllabograms Account for 76.0% of All Byblos Text)", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, b1_y + 44), "High-frequency, widely dispersed CV/C(V) syllabograms recurring across bronze tablets, stone stelae, and spatulas:", font=f_sans(15), fill="#475569")
-
+    # ---------------- BAND 1 ----------------
+    b1_y = 144
+    draw_section_rule(
+        draw, W, b1_y,
+        "1.  Top-8 Core Phonetic Kernel Syllabograms  [exp07: 35 Core Signs = 76.0% of All Running Text]",
+        "High-frequency, cross-artifact CV/C(V) syllabograms recurring across bronze tablets, stone stelae, and bronze spatulas.",
+    )
     core8 = [
         ("E7", "E7  (#1 overall)", "n = 51 in c+d", "Refrain & bridge final"),
         ("E8", "E8  (#2 overall)", "n = 36 in c+d", "Core phonetic syllable"),
         ("G8", "G8  (#3 overall)", "n = 29 in c+d", "Doubles in c1, c7"),
         ("D3", "D3  (#4 overall)", "n = 29 in c+d", "In c↔d 6-sign formula"),
-        ("G17", "G17 (#5 overall)", "n = 25 in c+d", "Morpheme G17-E22"),
+        ("G17", "G17 (#5 overall)", "n = 25 in c+d", "Morpheme G17–E22"),
         ("D2", "D2  (#6 overall)", "n = 21 in c+d", "Opens Tablet c (c01)"),
-        ("E6", "E6  (#7 overall)", "n = 21 in c+d", "Opens d24-29 refrain"),
+        ("E6", "E6  (#7 overall)", "n = 21 in c+d", "Opens d24–29 refrain"),
         ("G3", "G3  (#8 overall)", "n = 21 in c+d", "High-entropy core CV"),
     ]
-    sw, sh, sgap, sx = 204, 186, 20, 70
+    sw, sh, sgap, sx = 208, 184, 15, 64
     for i, (code, t, s1, s2) in enumerate(core8):
-        draw_glyph_card(sx + i * (sw + sgap), b1_y + 82, sw, sh, code, t, s1, s2, bg="#F0F9FF", border="#38BDF8", title_col="#0369A1")
+        draw_cell(sx + i * (sw + sgap), b1_y + 78, sw, sh, code, t, s1, s2)
 
-    # ---------------- BAND 2: Directional Prefix vs. Suffix / Determinative Candidates (exp07) ----------------
-    b2_y = 452
-    rounded_box(draw, (36, b2_y, W - 36, b2_y + 324), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, b2_y, 50, b2_y + 324), fill="#0D9488")
-    draw.text((70, b2_y + 14), "BAND 2 (EXP07): Directional Asymmetry (H_L - H_R) — Word-Initial / Prefix vs. Word-Final / Suffix Candidates", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, b2_y + 44), "Measured purely without phonetic keys: Prefix-like signs open diverse stems (H_R >> H_L); Suffix-like signs close diverse stems (H_L >> H_R):", font=f_sans(15), fill="#475569")
-
-    draw.text((70, b2_y + 78), "WORD-INITIAL / PREFIX CANDIDATES (H_L - H_R < -0.70):", font=f_sans(14, True), fill="#0F766E")
+    # ---------------- BAND 2 ----------------
+    b2_y = 438
+    draw_section_rule(
+        draw, W, b2_y,
+        "2.  Directional Entropy Asymmetry (H_L − H_R): Word-Initial / Prefix vs. Word-Final / Suffix Candidates  [exp07]",
+        "Prefix-like signs open diverse stems (H_R >> H_L); suffix-like signs close diverse stems (H_L >> H_R).",
+    )
+    draw.text((64, b2_y + 74), "(a) Word-Initial / Prefix Candidates (H_L − H_R < −0.70):", font=f_ser(15, bold=True), fill=INK)
     prefixes = [
-        ("B5", "B5  (syl9_059)", "H_L - H_R = -0.90", "Also 14/17 in Tablet d", "PREFIX / INITIAL", "#0F766E"),
-        ("E11", "E11 (syl9_029)", "H_L - H_R = -0.89", "Vanishes in d31-41 coda", "PREFIX / INITIAL", "#0F766E"),
-        ("G4", "G4  (syl9_080)", "H_L - H_R = -0.86", "Opens G4-E8-B3 formula", "PREFIX / INITIAL", "#0F766E"),
-        ("E10", "E10 (syl9_026)", "H_L - H_R = -0.73", "In c↔d 4-gram bridge", "PREFIX / INITIAL", "#0F766E"),
+        ("B5", "B5  (syl9_059)", "H_L − H_R = −0.90", "14/17 tokens in d", "PREFIX / INITIAL"),
+        ("E11", "E11 (syl9_029)", "H_L − H_R = −0.89", "Vanishes in d31–41", "PREFIX / INITIAL"),
+        ("G4", "G4  (syl9_080)", "H_L − H_R = −0.86", "Opens G4–E8–B3", "PREFIX / INITIAL"),
+        ("E10", "E10 (syl9_026)", "H_L − H_R = −0.73", "In c↔d 4-gram bridge", "PREFIX / INITIAL"),
     ]
-    for i, (code, t, s1, s2, bdg, col) in enumerate(prefixes):
-        draw_glyph_card(70 + i * 212, b2_y + 106, 198, 188, code, t, s1, s2, bg="#F0FDFA", border=col, title_col=col, badge=bdg, badge_col=col)
+    for i, (code, t, s1, s2, tag) in enumerate(prefixes):
+        draw_cell(64 + i * 214, b2_y + 102, 200, 188, code, t, s1, s2, tag=tag)
 
-    draw.text((986, b2_y + 78), "WORD-FINAL / SUFFIX CANDIDATES (H_L - H_R > +0.63):", font=f_sans(14, True), fill="#B45309")
+    draw.text((974, b2_y + 74), "(b) Word-Final / Suffix Candidates (H_L − H_R > +0.63):", font=f_ser(15, bold=True), fill=INK)
     suffixes = [
-        ("A15", "A15 (syl9_038)", "H_L - H_R = +0.95", "Strongest final asymmetry", "SUFFIX / FINAL", "#D97706"),
-        ("E23", "E23 (syl9_009)", "H_L - H_R = +0.76", "Precedes B8-E10-E7", "SUFFIX / FINAL", "#D97706"),
-        ("A17", "A17 (syl9_054)", "H_L - H_R = +0.75", "Shared across c, d, f, k", "SUFFIX / FINAL", "#D97706"),
-        ("E19", "E19 (syl9_049)", "H_L - H_R = +0.63", "Standalone & tally sign", "SUFFIX / NUMERAL", "#D97706"),
+        ("A15", "A15 (syl9_038)", "H_L − H_R = +0.95", "Strongest final skew", "SUFFIX / FINAL"),
+        ("E23", "E23 (syl9_009)", "H_L − H_R = +0.76", "Precedes B8–E10–E7", "SUFFIX / FINAL"),
+        ("A17", "A17 (syl9_054)", "H_L − H_R = +0.75", "Shared across c, d, f, k", "SUFFIX / FINAL"),
+        ("E19", "E19 (syl9_049)", "H_L − H_R = +0.63", "Standalone & tally sign", "SUFFIX / NUMERAL"),
     ]
-    for i, (code, t, s1, s2, bdg, col) in enumerate(suffixes):
-        draw_glyph_card(986 + i * 212, b2_y + 106, 198, 188, code, t, s1, s2, bg="#FFFBEB", border=col, title_col="#92400E", badge=bdg, badge_col=col)
+    for i, (code, t, s1, s2, tag) in enumerate(suffixes):
+        draw_cell(974 + i * 214, b2_y + 102, 200, 188, code, t, s1, s2, tag=tag, tint=(i == 3))
 
-    # ---------------- BAND 3: Candidate Logograms/Toponyms & PPMI-SVD Contextual Twins (exp07) ----------------
-    b3_y = 798
-    rounded_box(draw, (36, b3_y, W - 36, b3_y + 336), fill="#FFFFFF", outline="#CBD5E1", radius=16, width=2)
-    draw.rectangle((36, b3_y, 50, b3_y + 336), fill="#7C3AED")
-    draw.text((70, b3_y + 14), "BAND 3 (EXP07): Artifact-Bursty Logogram Candidates (27.6% Single-Doc Rate) & PPMI-SVD Contextual Twins", font=f_sans(21, True), fill="#0F172A")
-    draw.text((70, b3_y + 44), "Byblos shows 3.2× higher single-artifact sign concentration than pure Linear B CV (27.6% vs 8.5%), exposing topic-specific logograms & contextual allograph pairs:", font=f_sans(15), fill="#475569")
-
-    # Left side: 4 Artifact-Bursty Logogram/Toponym Candidates
-    draw.text((70, b3_y + 78), "ARTIFACT-BURSTY CANDIDATES (≥80% IN ONE TABLET):", font=f_sans(14, True), fill="#991B1B")
+    # ---------------- BAND 3 ----------------
+    b3_y = 766
+    draw_section_rule(
+        draw, W, b3_y,
+        "3.  Artifact-Bursty Logogram Candidates (27.6% Single-Doc Rate) & PPMI-SVD Contextual Twins  [exp07]",
+        "Byblos exhibits 3.2× higher single-artifact sign concentration than pure Linear B CV (27.6% vs. 8.5%), exposing topic signs and contextual twins.",
+    )
+    draw.text((64, b3_y + 74), "(a) Artifact-Bursty Candidates (≥80% in One Tablet):", font=f_ser(15, bold=True), fill=INK)
     bursty = [
-        ("C2", "C2  (syl9_067)", "8 / 9 tokens in d", "Concentrated in d_body", "LOGOGRAM / NAME?", "#DC2626"),
-        ("A12", "A12 (syl9_061)", "7 / 8 tokens in d", "Recurring in d26 zone", "LOGOGRAM / NAME?", "#DC2626"),
-        ("A3", "A3  (syl9_002)", "11→0 at d30|31", "Vanishes in d_coda", "TOPIC SIGN (d)", "#DC2626"),
-        ("D4", "D4  (syl9_019)", "10→0 at d30|31", "In c08 & d16 6-gram", "FORMULA SIGN", "#DC2626"),
+        ("C2", "C2  (syl9_067)", "8 / 9 tokens in d", "Concentrated in d_body", "LOGOGRAM / NAME?"),
+        ("A12", "A12 (syl9_061)", "7 / 8 tokens in d", "Recurring in d26 zone", "LOGOGRAM / NAME?"),
+        ("A3", "A3  (syl9_002)", "11 → 0 at d30|31", "Vanishes in d_coda", "TOPIC SIGN (d)"),
+        ("D4", "D4  (syl9_019)", "10 → 0 at d30|31", "In c08 & d16 6-gram", "FORMULA SIGN"),
     ]
-    for i, (code, t, s1, s2, bdg, col) in enumerate(bursty):
-        draw_glyph_card(70 + i * 212, b3_y + 106, 198, 196, code, t, s1, s2, bg="#FEF2F2", border=col, title_col="#991B1B", badge=bdg, badge_col=col)
+    for i, (code, t, s1, s2, tag) in enumerate(bursty):
+        draw_cell(64 + i * 214, b3_y + 102, 200, 194, code, t, s1, s2, tag=tag)
 
-    # Right side: 3 Side-by-Side PPMI-SVD Contextual Twin Pairs
-    draw.text((954, b3_y + 78), "PPMI-SVD CONTEXTUAL & VISUAL TWIN PAIRS (POTENTIAL ALLOGRAPHS / SAME-VOWEL SIGNS):", font=f_sans(14, True), fill="#5B21B6")
+    draw.text((954, b3_y + 74), "(b) PPMI-SVD Contextual & Visual Twin Pairs (Candidate Allographs / Homovocalic Pairs):", font=f_ser(15, bold=True), fill=INK)
     twins = [
-        ("B11", "G1", "B11  ↔  G1", "c+d SVD #2 (cos = 0.896)", "Swaps in G13-[_]-A10-E7"),
-        ("A3", "A6", "A3  ↔  A6", "Full SVD (cos = 0.854)", "Same Dunand visual class"),
-        ("F5", "F3", "F5  ↔  F3", "Same Dunand visual class", "Paired in D3-E11-F3-F5"),
+        ("B11", "G1", "B11  ↔  G1", "c+d SVD #2 (cos = 0.896)", "Swaps in G13–[_]–A10–E7", True),
+        ("A3", "A6", "A3  ↔  A6", "Full SVD (cos = 0.854)", "Same Dunand visual class", False),
+        ("F5", "F3", "F5  ↔  F3", "Same Dunand visual class", "Paired in D3–E11–F3–F5", False),
     ]
-    for i, (c1, c2, title, s1, s2) in enumerate(twins):
-        tx = 954 + i * 296
-        ty = b3_y + 106
-        tw_c, th_c = 278, 196
-        rounded_box(draw, (tx, ty, tx + tw_c, ty + th_c), fill="#F5F3FF", outline="#7C3AED", radius=12, width=2)
-        rounded_box(draw, (tx + 8, ty + 8, tx + tw_c - 8, ty + 30), fill="#7C3AED", outline=None, radius=6, width=0)
-        center_text(draw, tx + tw_c / 2, ty + 11, "PPMI-SVD TWIN PAIR", f_sans(12, True), fill="#FFFFFF")
-        draw_byblos_glyph(draw, tx + 76, ty + 78, c1, 58, fill="#0F172A")
-        center_text(draw, tx + tw_c / 2, ty + 62, "↔", f_sans(28, True), fill="#7C3AED")
-        draw_byblos_glyph(draw, tx + tw_c - 76, ty + 78, c2, 58, fill="#0F172A")
-        center_text(draw, tx + tw_c / 2, ty + 122, title, f_sans(16, True), fill="#4C1D95")
-        center_text(draw, tx + tw_c / 2, ty + 146, s1, f_sans(13, True), fill="#334155")
-        center_text(draw, tx + tw_c / 2, ty + 168, s2, f_sans(12), fill="#475569")
+    for i, (c1, c2, title, s1, s2, is_rub) in enumerate(twins):
+        tx = 954 + i * 298
+        ty = b3_y + 102
+        tw_c, th_c = 282, 194
+        draw.rectangle((tx, ty, tx + tw_c, ty + th_c), fill=TINT if is_rub else "#FFFFFF", outline=RUBRIC if is_rub else RULE, width=1)
+        draw.line((tx, ty + 26, tx + tw_c, ty + 26), fill=HAIR, width=1)
+        center_text(draw, tx + tw_c / 2, ty + 5, "PPMI-SVD TWIN PAIR", f_ser(12, bold=True), RUBRIC if is_rub else MUTED)
+        draw_byblos_glyph(draw, tx + 76, ty + 78, c1, 58, fill=RUBRIC if is_rub else INK)
+        center_text(draw, tx + tw_c / 2, ty + 62, "↔", f_ser(24), RUBRIC if is_rub else MUTED)
+        draw_byblos_glyph(draw, tx + tw_c - 76, ty + 78, c2, 58, fill=RUBRIC if is_rub else INK)
+        center_text(draw, tx + tw_c / 2, ty + 122, title, f_ser(16, bold=True), INK)
+        center_text(draw, tx + tw_c / 2, ty + 146, s1, f_ser(14), MUTED)
+        center_text(draw, tx + tw_c / 2, ty + 168, s2, f_ser(13, italic=True), LIGHT)
 
-    # ---------------- BAND 4: Plain-English Key Footer ----------------
-    b4_y = 1158
-    rounded_box(draw, (36, b4_y, W - 36, H - 36), fill="#0F172A", outline="#1E293B", radius=16, width=2)
-    center_text(draw, W / 2, b4_y + 22, "HOW TO READ THIS ATLAS — QUICK GUIDE FOR GENERAL READERS", f_sans(19, True), fill="#38BDF8")
+    # ---------------- Academic Methodological Notes Footer (Black on White) ----------------
+    b4_y = 1106
+    draw.line((64, b4_y, W - 64, b4_y), fill=RULE, width=2)
+    draw.text((64, b4_y + 14), "Methodological Notes on Nomenclature & Classification", font=f_ser(19, bold=True), fill=INK)
     cols = [
-        ("What Are Dunand Codes (E7, G17...)?",
-         "Maurice Dunand (1945) cataloged all 114 Byblos\nsigns by visual shape into classes A–I (e.g. A = birds/\nanimals, E = geometric, G = strokes/tools). Because\nno phonetic value is proven yet, we label signs by\nDunand code + OCBI syl9 ID rather than guessing."),
-        ("Why CV Syllabary, Not Alphabet?",
-         "With ~93–110 signs, 3.26 signs per carved word,\nand entropy H1 = 5.82 bits, each core Byblos sign\nrepresents a syllable (like 'ba, bi, bu') rather than\na single consonant — closely matching Bronze Age\nLinear B and Cypriot syllabaries."),
-        ("Zero Hallucination & Blind Holdout",
-         "Every discovery above was verified without any\nassumed language or sound key, and all phonetic\nproposals were tested blindly on 12 untouched\ninscriptions (a, b, e–n) locked away during\ntraining on Bronze Tablets c and d."),
+        ("Dunand (1945) Sign Codes (A–I)",
+         "Maurice Dunand catalogued 114 Byblos signs by visual shape into\nclasses A–I (e.g. A = birds/animals, E = geometric, G = strokes).\nBecause no phonetic reading is established, signs are referenced\nstrictly by Dunand code and OCBI syl9 ID rather than by speculation."),
+        ("Syllabic vs. Alphabetic Diagnostics",
+         "With V = 93 observed types, H1 = 5.82 bits, and 3.26 signs per\ndivider-bounded word, core signs encode CV/C(V) syllables rather\nthan single consonants — matching Bronze Age Linear B and Cypriot\nwhile retaining a logosyllabic/numeral tail (27.6% single-doc signs)."),
+        ("Blind Holdout & Anti-Hallucination Controls",
+         "All structural classes above were derived without any assumed\nlanguage. Proposed phonetic keys were evaluated blindly on 12\nuntouched Dunand artifacts (a, b, e–n) locked during training on\nTablets c and d, calibrated against 6 ancient-language corpora."),
     ]
     for i, (hdr, body) in enumerate(cols):
-        lx = 76 + i * 596
-        draw.text((lx, b4_y + 68), hdr, font=f_sans(17, True), fill="#F8FAFC")
+        lx = 64 + i * 600
+        draw.text((lx, b4_y + 54), hdr, font=f_ser(16, bold=True), fill=INK)
         for li, ln in enumerate(body.splitlines()):
-            draw.text((lx, b4_y + 102 + li * 26), ln, font=f_sans(14), fill="#CBD5E1")
+            draw.text((lx, b4_y + 84 + li * 26), ln, font=f_ser(15), fill=MUTED)
 
-    center_text(
-        draw, W / 2, H - 64,
-        "Byblos Computational Decipherment Lab  •  Typography: ClueSurf MarkByblosScript-Regular.otf (SIL OFL 1.1)  •  Reproducible via src/render_visual_guides.py",
-        f_sans(14), fill="#94A3B8",
-    )
+    draw.line((64, H - 56, W - 64, H - 56), fill=RULE, width=1)
+    center_text(draw, W / 2, H - 40, "Byblos Computational Decipherment Lab  ·  Typography: ClueSurf MarkByblosScript (SIL OFL 1.1) & Times New Roman  ·  src/render_visual_guides.py", f_ser(14, italic=True), LIGHT)
 
     out = ASSETS / "byblos_glyph_atlas_discoveries.png"
     img.save(out, "PNG", optimize=True)
