@@ -2,7 +2,20 @@
 
 > **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*
 
-This repository documents a fully reproducible, multi-stage computational, cryptographic, linguistic, and epigraphic investigation of the undeciphered **Byblos pseudohieroglyphic script** (~2nd millennium BCE, Lebanon) — focusing on the two longest surviving bronze tablets (**Tablets `c` and `d`**) together with the **complete GEAS / OCBI corpus** (43 records, 14 canonical Dunand 1945/1978 artifacts `a–n`, 1,196 confirmed phonographic tokens) benchmarked against **6 external ancient-language corpora** (Phoenician, uncollapsed Ugaritic, Hurrian, Middle Egyptian, Mycenaean Greek Linear B, and Linear Elamite).
+## Current Progress: What We Know, What Is Falsified & What Remains Open
+
+**Honest status update:** **We have NOT translated any full sentence of the Byblos bronze tablets yet** — and this project proves *why* mathematically. Instead of producing speculative readings, we audited the entire surviving corpus (**43 artifacts / 1,196 confirmed signs from OCBI/GEAS**), benchmarked against **6 ancient languages/scripts**, and ran **8 reproducible experiments (`exp00`–`exp07`)** with strict blind validation on **12 previously untouched inscriptions**.
+
+| Research Question | Status | Verified Conclusion |
+|---|---|---|
+| **What kind of writing system is Byblos?** | **SOLVED (Typology)** | **Not an abjad** (not even an allograph-inflated abjad). It is a **~93–110-sign CV / C(V) syllabary** with a **35-sign core phonetic kernel (76% of all text)**, a logosyllabic/numeral tail (`27.6%` single-artifact signs vs `8.5%` in pure Linear B), and a confirmed carved word divider (`syl9_001`) on bronze spatulas (`mean word length = 3.26 ± 1.36`). |
+| **Do existing decipherments (Colless, Cartwright, Baalat, Hoch, Morenz) work?** | **FALSIFIED** | **All fail on the 12 blind held-out artifacts.** Under Brian Colless's key, reading the text **backwards (`←`) beats reading it forwards (`→`) in all 4 tested languages**, and his full CV values land in the **bottom 2% of random permutations (`p = 0.981`)**. |
+| **What do we know about Bronze Tablet `d`'s content & structure?** | **MAPPED (Macro-Structure)** | Confirmed **tripartite layout**: Obverse (`d1–22`, sharing a 6-sign formula with `c08` and a 4-sign bridge with Stela `a`) → Reverse refrain climax (`d23–30`, repeating `E6-B5-E8-E7` 4×) → **Coda / colophon (`d31–41`, changepoint `p = 0.0006`)** whose sign profile **shifts significantly toward Tablet `c` (`p = 0.0422`)**. Also isolated real morphological pairs (`E15-H1` vs `E15-H1-A18-E20`, `G17-E22`), standalone numeral `E19`, and contextual twins (`B11 ↔ G1`, `E19 ↔ syl9_083`). |
+| **Can the actual phonetic values be recovered statistically from the current corpus?** | **PROVEN UNDERDETERMINED** | Our calibrated solver breaks a ground-truth **22-letter Phoenician abjad** at Byblos size (**80.2% accuracy at `N = 648`, 99.4% at `N = 2,000`**), yet on ground-truth **Linear B CV** even **`N = 4,800` tokens (>4× the entire Byblos corpus)** only recovers 6–16% exact syllables. Cracking the phonetics will require a **short bilingual** or **4–5× more excavated text**. |
+
+---
+
+This repository documents the complete Phase I + Phase II pipeline covering Bronze Tablets `c` and `d`, the full GEAS/OCBI corpus, and six external ancient-language corpora (Phoenician, uncollapsed Ugaritic, Hurrian, Middle Egyptian, Mycenaean Greek Linear B, and Linear Elamite).
 
 ---
 
