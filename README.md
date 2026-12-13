@@ -1,6 +1,24 @@
 # BYBLOS Research Lab — Computational, Cryptographic & Epigraphic Investigation of the Byblos Pseudohieroglyphic Script
 
-> **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*
+> **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*  
+> **Companion decipherment labs:** [`rongorongo-decipherment-lab`](https://github.com/KubaFracek/rongorongo-decipherment-lab) · [`khitan-small-script-decipherment-lab`](https://github.com/KubaFracek/khitan-small-script-decipherment-lab)
+
+---
+
+## What Does the Byblos Script Look Like? (Visual Primer for General Readers)
+
+Because the **Byblos Pseudo-Hieroglyphic Script** (~1800–1500 BCE, ancient Byblos in modern Lebanon) is not encoded in Unicode, papers usually list cryptic catalog codes like `E6-B5-E8-E7` or `A14-A18-B8-D3-D4-G6`. Every glyph below is rendered directly from Maurice Dunand's (1945) authentic sign forms using ClueSurf's open **MarkByblosScript** typeface (`assets/fonts/MarkByblosScript-Regular.otf`, SIL OFL 1.1) so anyone can immediately see what the bronze tablets and spatulas actually look like:
+
+- **Looks like simplified Egyptian hieroglyphs, works like a Bronze Age syllabary:** Roughly **93–110 signs** (birds, cobras, geometric tools, strokes) engraved on bronze tablets, bronze spatulas, and stone stelae — read right-to-left (`←`), with vertical carved word dividers (`|`) on bronze spatulas separating **3.26-sign words** on average.
+- **Real patterns visible to the naked eye:** Below you can literally see the **verbatim 6-sign formula** carved on two separate bronze tablets (`c` and `d`), the **4-sign refrain** repeated 4 times before the sharp `30|31` changepoint on Tablet `d`, and **contextual twin signs (`B11 ↔ G1`)** swapping in the exact same 4-sign bridge across Bronze Tablet `c`, Tablet `d`, and Stone Stela `a`.
+
+### Plate 1 — How the Byblos Script Looks & Real Carved Formulas (`c`, `d`, `a`, Spatulas `i`, `k`, `b`)
+![How the Byblos Pseudo-Hieroglyphic Script Looks & Works](assets/byblos_script_primer_plates.png)
+
+### Plate 2 — Visual Glyph Atlas of Core Syllabograms, Affixes, Logograms & Contextual Twins (`exp01`–`exp07`)
+![Visual Glyph Atlas of Byblos Core Syllabograms, Affixes & Twins](assets/byblos_glyph_atlas_discoveries.png)
+
+---
 
 ## Current Progress: What We Know, What Is Ruled Out & What Remains Open
 
@@ -79,7 +97,8 @@ This repository documents the complete Phase I + Phase II pipeline covering Bron
 - `REPORT.md` — full English scientific report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`).
 - `REPORT_PL.md` — archived Polish report.
 - `experiments/exp00_*` – `exp07_*` — deterministic scripts (`run.py`), configs (`config.json`), outputs (`metrics.json`), notes (`notes.md`), and high-res PNG plots.
-- `src/` — corpus loaders (`ocbi_corpus.py`, `comparanda.py`) and portable Phase I scripts.
+- `assets/` — Authentic Dunand (1945) SIL OFL font (`MarkByblosScript-Regular.otf` + `mapping.json`) and rendered layperson visual primer & discovery glyph atlas PNGs (`byblos_script_primer_plates.png`, `byblos_glyph_atlas_discoveries.png`).
+- `src/` — corpus loaders (`ocbi_corpus.py`, `comparanda.py`), visual plate renderer (`render_visual_guides.py`), and portable Phase I scripts.
 - `data/` — raw transcriptions, frozen external OCBI + 6 comparative corpora (`data/external/`), and processed datasets (`data/processed/`).
 - `original/` and `legacy_archives/` — untouched Phase I artifacts (checksum-verified via `MANIFEST.sha256`).
 
@@ -103,6 +122,7 @@ python experiments/exp05_factorized_cv_limits_and_tablet_d_grammar/run.py
 python experiments/exp06_tablet_d_deep_structure/run.py
 python experiments/exp07_onomastic_csp_and_logosyllabic/run.py
 python experiments/exp07_onomastic_csp_and_logosyllabic/verify_leakfree_svd.py
+python src/render_visual_guides.py
 ```
 
 ### Legacy Phase I Scripts (Rounds 1–6)

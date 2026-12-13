@@ -1,0 +1,458 @@
+[
+  {
+    "key": "A.1",
+    "codepoint": "U+F152D"
+  },
+  {
+    "key": "A.2",
+    "codepoint": "U+F152E"
+  },
+  {
+    "key": "A.3",
+    "codepoint": "U+F152F"
+  },
+  {
+    "key": "A.4",
+    "codepoint": "U+F1530"
+  },
+  {
+    "key": "A.5",
+    "codepoint": "U+F1531"
+  },
+  {
+    "key": "A.6",
+    "codepoint": "U+F1532"
+  },
+  {
+    "key": "A.7",
+    "codepoint": "U+F1533"
+  },
+  {
+    "key": "A.8",
+    "codepoint": "U+F1534"
+  },
+  {
+    "key": "A.9",
+    "codepoint": "U+F1535"
+  },
+  {
+    "key": "A.10",
+    "codepoint": "U+F1536"
+  },
+  {
+    "key": "A.11",
+    "codepoint": "U+F1537"
+  },
+  {
+    "key": "A.12",
+    "codepoint": "U+F1538"
+  },
+  {
+    "key": "A.13",
+    "codepoint": "U+F1539"
+  },
+  {
+    "key": "A.14",
+    "codepoint": "U+F153A"
+  },
+  {
+    "key": "A.15",
+    "codepoint": "U+F153B"
+  },
+  {
+    "key": "A.16",
+    "codepoint": "U+F153C"
+  },
+  {
+    "key": "A.17",
+    "codepoint": "U+F153D"
+  },
+  {
+    "key": "A.18",
+    "codepoint": "U+F153E"
+  },
+  {
+    "key": "A.19",
+    "codepoint": "U+F153F"
+  },
+  {
+    "key": "A.20",
+    "codepoint": "U+F1540"
+  },
+  {
+    "key": "A.21",
+    "codepoint": "U+F1541"
+  },
+  {
+    "key": "B.1",
+    "codepoint": "U+F1542"
+  },
+  {
+    "key": "B.2",
+    "codepoint": "U+F1543"
+  },
+  {
+    "key": "B.3",
+    "codepoint": "U+F1544"
+  },
+  {
+    "key": "B.4",
+    "codepoint": "U+F1545"
+  },
+  {
+    "key": "B.5",
+    "codepoint": "U+F1546"
+  },
+  {
+    "key": "B.6",
+    "codepoint": "U+F1547"
+  },
+  {
+    "key": "B.7",
+    "codepoint": "U+F1548"
+  },
+  {
+    "key": "B.8",
+    "codepoint": "U+F1549"
+  },
+  {
+    "key": "B.9",
+    "codepoint": "U+F154A"
+  },
+  {
+    "key": "B.10",
+    "codepoint": "U+F154B"
+  },
+  {
+    "key": "B.11",
+    "codepoint": "U+F154C"
+  },
+  {
+    "key": "B.12",
+    "codepoint": "U+F154D"
+  },
+  {
+    "key": "B.13",
+    "codepoint": "U+F154E"
+  },
+  {
+    "key": "C.1",
+    "codepoint": "U+F154F"
+  },
+  {
+    "key": "C.2",
+    "codepoint": "U+F1550"
+  },
+  {
+    "key": "D.1",
+    "codepoint": "U+F1551"
+  },
+  {
+    "key": "D.2",
+    "codepoint": "U+F1552"
+  },
+  {
+    "key": "D.3",
+    "codepoint": "U+F1553"
+  },
+  {
+    "key": "D.4",
+    "codepoint": "U+F1554"
+  },
+  {
+    "key": "D.5",
+    "codepoint": "U+F1555"
+  },
+  {
+    "key": "D.6",
+    "codepoint": "U+F1556"
+  },
+  {
+    "key": "D.7",
+    "codepoint": "U+F1557"
+  },
+  {
+    "key": "D.8",
+    "codepoint": "U+F1558"
+  },
+  {
+    "key": "D.9",
+    "codepoint": "U+F1559"
+  },
+  {
+    "key": "E.1",
+    "codepoint": "U+F155A"
+  },
+  {
+    "key": "E.2",
+    "codepoint": "U+F155B"
+  },
+  {
+    "key": "E.3",
+    "codepoint": "U+F155C"
+  },
+  {
+    "key": "E.4",
+    "codepoint": "U+F155D"
+  },
+  {
+    "key": "E.5",
+    "codepoint": "U+F155E"
+  },
+  {
+    "key": "E.6",
+    "codepoint": "U+F155F"
+  },
+  {
+    "key": "E.7",
+    "codepoint": "U+F1560"
+  },
+  {
+    "key": "E.8",
+    "codepoint": "U+F1561"
+  },
+  {
+    "key": "E.9",
+    "codepoint": "U+F1562"
+  },
+  {
+    "key": "E.10",
+    "codepoint": "U+F1563"
+  },
+  {
+    "key": "E.11",
+    "codepoint": "U+F1564"
+  },
+  {
+    "key": "E.12",
+    "codepoint": "U+F1565"
+  },
+  {
+    "key": "E.13",
+    "codepoint": "U+F1566"
+  },
+  {
+    "key": "E.14",
+    "codepoint": "U+F1567"
+  },
+  {
+    "key": "E.15",
+    "codepoint": "U+F1568"
+  },
+  {
+    "key": "E.16",
+    "codepoint": "U+F1569"
+  },
+  {
+    "key": "E.17",
+    "codepoint": "U+F156A"
+  },
+  {
+    "key": "E.18",
+    "codepoint": "U+F156B"
+  },
+  {
+    "key": "E.19",
+    "codepoint": "U+F156C"
+  },
+  {
+    "key": "E.20",
+    "codepoint": "U+F156D"
+  },
+  {
+    "key": "E.21",
+    "codepoint": "U+F156E"
+  },
+  {
+    "key": "E.22",
+    "codepoint": "U+F156F"
+  },
+  {
+    "key": "E.23",
+    "codepoint": "U+F1570"
+  },
+  {
+    "key": "E.24",
+    "codepoint": "U+F1571"
+  },
+  {
+    "key": "E.25",
+    "codepoint": "U+F1572"
+  },
+  {
+    "key": "E.26",
+    "codepoint": "U+F1573"
+  },
+  {
+    "key": "F.1",
+    "codepoint": "U+F1574"
+  },
+  {
+    "key": "F.2",
+    "codepoint": "U+F1575"
+  },
+  {
+    "key": "F.3",
+    "codepoint": "U+F1576"
+  },
+  {
+    "key": "F.4",
+    "codepoint": "U+F1577"
+  },
+  {
+    "key": "F.5",
+    "codepoint": "U+F1578"
+  },
+  {
+    "key": "F.6",
+    "codepoint": "U+F1579"
+  },
+  {
+    "key": "G.1",
+    "codepoint": "U+F157A"
+  },
+  {
+    "key": "G.2",
+    "codepoint": "U+F157B"
+  },
+  {
+    "key": "G.3",
+    "codepoint": "U+F157C"
+  },
+  {
+    "key": "G.4",
+    "codepoint": "U+F157D"
+  },
+  {
+    "key": "G.5",
+    "codepoint": "U+F157E"
+  },
+  {
+    "key": "G.6",
+    "codepoint": "U+F157F"
+  },
+  {
+    "key": "G.7",
+    "codepoint": "U+F1580"
+  },
+  {
+    "key": "G.8",
+    "codepoint": "U+F1581"
+  },
+  {
+    "key": "G.9",
+    "codepoint": "U+F1582"
+  },
+  {
+    "key": "G.10",
+    "codepoint": "U+F1583"
+  },
+  {
+    "key": "G.11",
+    "codepoint": "U+F1584"
+  },
+  {
+    "key": "G.12",
+    "codepoint": "U+F1585"
+  },
+  {
+    "key": "G.13",
+    "codepoint": "U+F1586"
+  },
+  {
+    "key": "G.14",
+    "codepoint": "U+F1587"
+  },
+  {
+    "key": "G.15",
+    "codepoint": "U+F1588"
+  },
+  {
+    "key": "G.16",
+    "codepoint": "U+F1589"
+  },
+  {
+    "key": "G.17",
+    "codepoint": "U+F158A"
+  },
+  {
+    "key": "H.1",
+    "codepoint": "U+F158B"
+  },
+  {
+    "key": "H.2",
+    "codepoint": "U+F158C"
+  },
+  {
+    "key": "H.3",
+    "codepoint": "U+F158D"
+  },
+  {
+    "key": "H.4",
+    "codepoint": "U+F158E"
+  },
+  {
+    "key": "H.5",
+    "codepoint": "U+F158F"
+  },
+  {
+    "key": "H.6",
+    "codepoint": "U+F1590"
+  },
+  {
+    "key": "H.7",
+    "codepoint": "U+F1591"
+  },
+  {
+    "key": "H.8",
+    "codepoint": "U+F1592"
+  },
+  {
+    "key": "I.1",
+    "codepoint": "U+F1593"
+  },
+  {
+    "key": "I.2",
+    "codepoint": "U+F1594"
+  },
+  {
+    "key": "I.3",
+    "codepoint": "U+F1595"
+  },
+  {
+    "key": "I.4",
+    "codepoint": "U+F1596"
+  },
+  {
+    "key": "I.5",
+    "codepoint": "U+F1597"
+  },
+  {
+    "key": "I.6",
+    "codepoint": "U+F1598"
+  },
+  {
+    "key": "I.7",
+    "codepoint": "U+F1599"
+  },
+  {
+    "key": "I.8",
+    "codepoint": "U+F159A"
+  },
+  {
+    "key": "I.9",
+    "codepoint": "U+F159B"
+  },
+  {
+    "key": "I.10",
+    "codepoint": "U+F159C"
+  },
+  {
+    "key": "I.11",
+    "codepoint": "U+F159D"
+  },
+  {
+    "key": "I.12",
+    "codepoint": "U+F159E"
+  }
+]

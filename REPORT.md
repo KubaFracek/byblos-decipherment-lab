@@ -21,6 +21,13 @@ The project was executed in two major phases:
 3. **Empirical Information-Theoretic Decipherability Limit (`exp04`–`exp05`):** A calibrated hybrid solver (`PMI − 1.5·KL`, **zero false positives** on shuffled negative controls) breaks a ground-truth 22-letter Phoenician abjad with **80.2% token accuracy at `N = 648` (`p = 0.0020`)** and **99.4% at `N = 2,000`**, and its 8× parameter-reduced factorized `(C, V)` model recovers **42.9% consonants of ground-truth Phoenician CV at just `N = 350` (`p = 0.040`)**. Yet on the 12 unseen Byblos artifacts, no target language/script achieves statistical significance (`p = 0.061..0.888`) or restart convergence (`2.1%–6.9%`). Phase-transition experiments on **ground-truth Linear B CV** prove that blind statistical decoding of a ~60–93-sign CV syllabary recovers only `6–16%` exact syllables even at **`N = 4,800` tokens (>4× the entire surviving Byblos corpus)**. Without a bilingual or a 4–5× larger corpus, full phonetic translation is provably underdetermined.
 4. **Verified Architecture of Bronze Tablet `d` & Cross-Artifact Network (`exp02`, `exp06`, `exp07`):** Bronze Tablet `d` (`d1–d41`) exhibits a confirmed **tripartite macro-structure**: Obverse (`d1–22`, sharing the exact 6-sign formula `A14-A18-B8-D3-D4-G6` with `c08` and the `d ↔ a` 4-gram bridge `G13-G1-A10-E7`) → Reverse formulaic climax (`d23–30`, four occurrences of `E6-B5-E8-E7` framing `G4-E8-B3` and the second `d ↔ a` bridge) → **Coda / Colophon (`d31–41`)**, bounded by a changepoint surviving full maximum-selection correction (**`z = 6.233, p_max = 0.0006`**) whose sign profile **shifts significantly toward Tablet `c` (`cos = 0.779 vs 0.730, p = 0.0422`)**. Additional non-bigram analyses isolate epigraphic morphemes (`G17-E22` in `k:4` ↔ `c`, `E15-H1` vs `E15-H1-A18-E20` in `i`), standalone numeral `E19` (`b:1`), and PPMI-SVD contextual twins (`B11 ↔ G1`, `E19 ↔ syl9_083`).
 
+### Visual Primer & Authentic Dunand (1945) Glyph Reference Plates
+To make all Dunand sign codes immediately legible visually, both plates below are rendered directly from ClueSurf's SIL OFL `MarkByblosScript-Regular.otf` font via `src/render_visual_guides.py`:
+
+![How the Byblos Pseudo-Hieroglyphic Script Looks & Works](assets/byblos_script_primer_plates.png)
+
+![Visual Glyph Atlas of Byblos Core Syllabograms, Affixes & Twins](assets/byblos_glyph_atlas_discoveries.png)
+
 ---
 
 # PART I — PHASE I ARCHIVE (ROUNDS 1–6: EXPLORATORY BASELINE ON TABLETS `c` AND `d`)
