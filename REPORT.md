@@ -2,7 +2,7 @@
 
 **Date:** December 13, 2026  
 **Scope:** Bronze Tablets `c` and `d` from Byblos + Full GEAS/OCBI Byblos Corpus (43 records, 14 canonical Dunand 1945/1978 artifacts `a–n`) + 6 External Ancient-Language Comparanda Corpora  
-**Status:** Full Phase I (Rounds 1–6) and Phase II (Experiments `exp00`–`exp07`) Completed — Writing System Typology, Key Falsifications, Information-Theoretic Decipherability Bounds, and Macro-Structural Architecture of Bronze Tablet `d` Verified; No Phonetic Translation of Any Full Sentence Confirmed
+**Status:** Full Phase I (Rounds 1–6) and Phase II (Experiments `exp00`–`exp07`) Completed — Writing System Typology, Blind Holdout Key Evaluations, Information-Theoretic Decipherability Bounds, and Macro-Structural Architecture of Bronze Tablet `d` Verified; No Phonetic Translation of Any Full Sentence Confirmed
 
 ---
 
@@ -16,8 +16,8 @@ The project was executed in two major phases:
 
 ### Headline Scientific Verdicts
 
-1. **Writing System Typology (`exp01`, `exp07`):** Byblos is **decisively falsified** as a pure abjad or an allograph-inflated abjad (3× random or positional allographs). Its joint statistical profile (`V = 93`, Heaps `β = 0.417`, `H1 = 5.820`, `IC = 0.0219`, `Hapax = 17.2%`, bias-corrected `MI_corr = 0.390`, spectral bipartiteness `λ_min = −0.4862`, carved divider-bounded word length `3.26 ± 1.36` signs) combined with a **3.2× higher single-document sign concentration than pure Linear B CV (`27.6%` vs `8.5%`)** supports a **~93–110-sign CV / C(V) syllabary with a ~35-sign core phonetic kernel (76.0% of tokens) plus a tail of logograms/numerals and asymmetric affixes/determinatives**, alongside a confirmed epigraphic word divider (`syl9_001`) on bronze spatulas.
-2. **Decisive Falsification of All Published Keys (`exp03`):** Evaluated on the 12 blind held-out Dunand artifacts with pure sequential MI-transfer (`SeqGain = lp2 − lp1`) and reversal controls (`←`), **every existing published/proposed key fails** (Colless consonantal, Colless full CV, Cartwright, Baalat/Gebal anchors, Hoch, Morenz, Mäder hints). **Brian Colless's (1992–2021) consonantal key scores WORSE forward than REVERSED in all four tested languages** (Phoenician, Ugaritic, Hurrian, Middle Egyptian), and his full CV syllabic values land in the **bottom 2% of random permutations (`p_seq = 0.981`)**.
+1. **Writing System Typology (`exp01`, `exp07`):** Byblos is **decisively ruled out** as a pure abjad or an allograph-inflated abjad (3× random or positional allographs). Its joint statistical profile (`V = 93`, Heaps `β = 0.417`, `H1 = 5.820`, `IC = 0.0219`, `Hapax = 17.2%`, bias-corrected `MI_corr = 0.390`, spectral bipartiteness `λ_min = −0.4862`, carved divider-bounded word length `3.26 ± 1.36` signs) combined with a **3.2× higher single-document sign concentration than pure Linear B CV (`27.6%` vs `8.5%`)** supports a **~93–110-sign CV / C(V) syllabary with a ~35-sign core phonetic kernel (76.0% of tokens) plus a tail of logograms/numerals and asymmetric affixes/determinatives**, alongside a confirmed epigraphic word divider (`syl9_001`) on bronze spatulas.
+2. **Blind Holdout Evaluation of Proposed Keys (`exp03`):** Evaluated on the 12 blind held-out Dunand artifacts with pure sequential MI-transfer (`SeqGain = lp2 − lp1`) and reversal controls (`←`), **none of the tested published or proposed keys achieves statistically significant generalization** (Colless consonantal, Colless full CV, Cartwright, Baalat/Gebal anchors, partial paleographic anchor sets from Hoch/Morenz, and Mäder seal hints). Under our reconstruction of **Brian Colless's (1992–2021) consonantal key, reversed text scores higher than forward text in all four tested languages** (Phoenician, Ugaritic, Hurrian, Middle Egyptian), and his full CV syllabic values land in the **bottom 2% of random permutations (`p_seq = 0.981`)**.
 3. **Empirical Information-Theoretic Decipherability Limit (`exp04`–`exp05`):** A calibrated hybrid solver (`PMI − 1.5·KL`, **zero false positives** on shuffled negative controls) breaks a ground-truth 22-letter Phoenician abjad with **80.2% token accuracy at `N = 648` (`p = 0.0020`)** and **99.4% at `N = 2,000`**, and its 8× parameter-reduced factorized `(C, V)` model recovers **42.9% consonants of ground-truth Phoenician CV at just `N = 350` (`p = 0.040`)**. Yet on the 12 unseen Byblos artifacts, no target language/script achieves statistical significance (`p = 0.061..0.888`) or restart convergence (`2.1%–6.9%`). Phase-transition experiments on **ground-truth Linear B CV** prove that blind statistical decoding of a ~60–93-sign CV syllabary recovers only `6–16%` exact syllables even at **`N = 4,800` tokens (>4× the entire surviving Byblos corpus)**. Without a bilingual or a 4–5× larger corpus, full phonetic translation is provably underdetermined.
 4. **Verified Architecture of Bronze Tablet `d` & Cross-Artifact Network (`exp02`, `exp06`, `exp07`):** Bronze Tablet `d` (`d1–d41`) exhibits a confirmed **tripartite macro-structure**: Obverse (`d1–22`, sharing the exact 6-sign formula `A14-A18-B8-D3-D4-G6` with `c08` and the `d ↔ a` 4-gram bridge `G13-G1-A10-E7`) → Reverse formulaic climax (`d23–30`, four occurrences of `E6-B5-E8-E7` framing `G4-E8-B3` and the second `d ↔ a` bridge) → **Coda / Colophon (`d31–41`)**, bounded by a changepoint surviving full maximum-selection correction (**`z = 6.233, p_max = 0.0006`**) whose sign profile **shifts significantly toward Tablet `c` (`cos = 0.779 vs 0.730, p = 0.0422`)**. Additional non-bigram analyses isolate epigraphic morphemes (`G17-E22` in `k:4` ↔ `c`, `E15-H1` vs `E15-H1-A18-E20` in `i`), standalone numeral `E19` (`b:1`), and PPMI-SVD contextual twins (`B11 ↔ G1`, `E19 ↔ syl9_083`).
 
@@ -101,7 +101,7 @@ Paleographic comparison (Hoch 1990, Morenz 2011; consensus candidates `A10=n, A1
 **Code/Logs:** `byblos_round6.py`, `byblos_round6_extra.py`.  
 - **Kober alternations:** Top pair `E7/G17` (`2` shared stems on weaker tablet vs `1.176` Euler null, `p = 0.1768` — not significant).
 - **Dirichlet-Multinomial Bayes Factor:** Strongly prior-dependent (`log10 BF = +1.65` at `α=0.1`, `−5.25` at `α=0.5`, `+2.96` at `α=2.0`).
-- **4-state HMM (`c↔d`):** Reduced cross-entropy by `0.163` bits (`c→d`) and `0.079` bits (`d→c`) over unigrams within `c`/`d` *(later falsified on 12 unseen artifacts in `exp02`)*.
+- **4-state HMM (`c↔d`):** Reduced cross-entropy by `0.163` bits (`c→d`) and `0.079` bits (`d→c`) over unigrams within `c`/`d` *(later not confirmed on 12 unseen artifacts in `exp02`)*.
 - **Genetic Algorithm:** Modest `c↔d` transfer (`−4.630 → −4.518`), without key convergence.
 - **PyTorch GNN edge predictor:** Negative result (`7.437 / 6.996` bits vs `6.286 / 5.935` unigram).
 - **6-class brute force (720 permutations):** Overfit training (`d→c` test percentile `2.78%`).
@@ -145,10 +145,10 @@ Six full, uncollapsed external comparative corpora were acquired and verified in
 | Script System (`N ≈ 1,080`) | Types `V` | Heaps `β` | Entropy `H1` | `IC` | Hapax % | Bias-Corr. `MI_corr` | Verdict vs Byblos |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **Byblos Full Dunand (`a–n`, `syl9`)** | **93** | **0.417** | **5.820** | **0.0219** | **17.2%** | **0.390 (`d`: 0.435)** | **OBSERVED** |
-| Pure Abjads (Phoenician / Ugaritic / Egyptian) | 21–29 | 0.06–0.12 | 3.85–4.21 | 0.057–0.072 | 0–4% | 0.25–0.44 | **FALSIFIED** |
-| 3× Random-Allograph Abjad | 64 | 0.174 | 5.45 | 0.024 | 2.9% | 0.221 | **FALSIFIED** |
-| 3× Positional-Allograph Abjad | 64 | 0.210 | 5.46 | 0.025 | 4.9% | 1.038 | **FALSIFIED** |
-| Random Zipf-70 Noise (Null) | 70 | 0.34 | 5.65 | 0.023 | 14% | −0.009 | **FALSIFIED** |
+| Pure Abjads (Phoenician / Ugaritic / Egyptian) | 21–29 | 0.06–0.12 | 3.85–4.21 | 0.057–0.072 | 0–4% | 0.25–0.44 | **RULED OUT** |
+| 3× Random-Allograph Abjad | 64 | 0.174 | 5.45 | 0.024 | 2.9% | 0.221 | **RULED OUT** |
+| 3× Positional-Allograph Abjad | 64 | 0.210 | 5.46 | 0.025 | 4.9% | 1.038 | **RULED OUT** |
+| Random Zipf-70 Noise (Null) | 70 | 0.34 | 5.65 | 0.023 | 14% | −0.009 | **RULED OUT** |
 | Linear B (Pure CV Syllabary) | 64 | 0.29 | 5.41 | 0.024 | 11% | 0.380 | Same class (`V` higher in Byblos) |
 | **Phoenician CV/C(V) (Haelewyck, ~110 signs)** | **101.6** | **0.363** | **5.59** | **0.032** | **25.6%** | **0.41** | **CLOSEST MATCH** |
 
@@ -174,11 +174,11 @@ Six full, uncollapsed external comparative corpora were acquired and verified in
 
 ---
 
-## 12. Stage D (`exp03_paleography_and_keys`) — Paleographic Prior Matrix & Blind Falsification of Competing Keys
+## 12. Stage D (`exp03_paleography_and_keys`) — Paleographic Prior Matrix & Blind Holdout Evaluation of Competing Keys
 
 Built a traceable `syl9 × phonetic_value` prior matrix (`data/processed/paleographic_prior_matrix.json`) and evaluated all competing keys on **`HeldOut_12_Dunand`** across 5 ancient languages using **pure sequential MI-transfer (`SeqGain = lp2 − lp1`)**, **reversal controls (`←`)**, **full CV syllables**, and **zero-segmentation carved divider words**:
 
-1. **Decisive Falsification of Brian Colless's (1992–2021) Decipherment:**
+1. **Empirical Refutation of Brian Colless's (1992–2021) Proposed Key on Unseen Artifacts:**
    - **Directionality & Sequential Transfer Collapse on `HeldOut_12_Dunand`:** Under Colless's consonantal key, **REVERSED text (`←`) outperforms FORWARD text (`→`) in EVERY SINGLE TESTED LANGUAGE**:
      - Phoenician: `SeqGain = −0.5248` (`z = −0.49, p = 0.675`) vs reversed `−0.3828` (`Comp`: fwd `−4.8213` vs **rev `−4.8132`**);
      - Ugaritic: fwd `−4.5809` vs **rev `−4.3840`** (+0.20 bits in favor of reading backwards!);
@@ -258,7 +258,7 @@ Soft paleographic prior ablation (`A10=n, A12=ʿ, A16=r, D3=b`) remained non-sig
 
 ## 15. What New Evidence Is Required to Break the Byblos Script?
 
-Based on the empirical phase-transition bound (`exp05`) and the falsification of all current keys (`exp03`–`exp04`), a verifiable phonetic decipherment requires **at least one** of the following external breakthroughs:
+Based on the empirical phase-transition bound (`exp05`) and the lack of held-out generalization across all tested keys (`exp03`–`exp04`), a verifiable phonetic decipherment requires **at least one** of the following external breakthroughs:
 1. **A short bilingual inscription** (e.g., an Egyptian–Byblos or Akkadian–Byblos royal/votive text from 2nd-millennium BCE Byblos providing `≥ 8–12` secure phonetic values via royal/divine names such as *bʿlt gbl* or Middle/New Kingdom kings of Byblos);
 2. **Corpus expansion to `≥ 4,000–6,000` legible tokens** (or several hundred divider-separated words showing paradigmatic inflectional tables comparable to Pylos Linear B);
 3. **High-resolution 3D/RTI paleographic cataloging** of all 43 artifacts to rigorously collapse graphic allographs independently of distributional context.
@@ -271,7 +271,7 @@ Based on the empirical phase-transition bound (`exp05`) and the falsification of
 - **Dunand, M. (1945):** *Byblia Grammata* & **Dunand (1978)** (digital transcription via `abjads.org`, `data/external/text-version-dunand.txt`)
 - **Vita, J.-P. & Zamora, J. Á. (2018):** *The Byblos Script*, SMEA NS 4
 - **Mäder, M. (2022):** *Detecting word boundaries in the Byblos syllabary*, BAF
-- **Colless, B. E. (1992–2021):** Proposed syllabic readings (`cryptcracker.blogspot.com`, falsified in `exp03`)
+- **Colless, B. E. (1992–2021):** Proposed syllabic readings (`cryptcracker.blogspot.com`, not supported on held-out artifacts in `exp03`)
 - **Dhorme, É. (1946):** *Déchiffrement des inscriptions pseudo-hiéroglyphiques de Byblos*, Syria 25
 - **Comparative Corpora:** Copenhagen Ugaritic Corpus (CUC), DEAPS Phoenician (KAI 10/13/26), Haelewyck Reconstructed Syllabic Phoenician, Linear B (DAMOS/LiBER), Linear Elamite (OCLEI), Middle Egyptian (AES Tübinger Stelen).
 - **Computational Decipherment Methodology:** Chadwick (*The Decipherment of Linear B*); Luo, Cao & Barzilay (2019, ACL *Neural Decipherment via Minimum-Cost Flow*); Luo et al. (2021, TACL *Deciphering Undersegmented Ancient Scripts Using Phonetic Prior*).
