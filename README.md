@@ -1,32 +1,23 @@
-# BYBLOS Research Lab — Computational, Cryptographic & Epigraphic Investigation of the Byblos Pseudohieroglyphic Script
+[Ancient Scripts](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)  /  **Byblos**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](requirements.txt)
-[![Reproducible](https://img.shields.io/badge/seed-deterministic-brightgreen.svg)](data/processed/splits.json)
-[![Experiments](https://img.shields.io/badge/experiments-exp00--exp07-orange.svg)](experiments/)
-[![License: MIT](https://img.shields.io/badge/code%20license-MIT-lightgrey.svg)](LICENSE)
-[![CI](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml)
-[![Cite this repository](https://img.shields.io/badge/cite-CITATION.cff-9cf.svg)](CITATION.cff)
+# Byblos pseudo-hieroglyphic script
 
-> **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*  
-> **Master Research Hub:** **[`ancient-scripts-decipherment-lab`](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)**  
-> **Companion decipherment labs:** [`khitan-small-script-decipherment-lab`](https://github.com/KubaFracek/khitan-small-script-decipherment-lab) · [`rongorongo-decipherment-lab`](https://github.com/KubaFracek/rongorongo-decipherment-lab) · [`linear-a-decipherment-lab`](https://github.com/KubaFracek/linear-a-decipherment-lab)
+**Where does the sign distribution change on tablet `d`?**
 
----
+The experiments trace recurring sign groups across bronze tablets and other inscribed objects. Tablet `d` provides a case study in how line structure changes within one text. Earlier work used both `c` and `d`, so the analysis of these two tablets is exploratory.
 
-## What Does the Byblos Script Look Like? (Visual Primer for General Readers)
+[Research report](REPORT.md) · [Raport po polsku](REPORT_PL.md) · [Tablet d](experiments/exp06_tablet_d_deep_structure/) · [All experiments](experiments/) · [Data split](data/processed/splits.json) · [Cite](CITATION.cff)
 
-Because the **Byblos Pseudo-Hieroglyphic Script** (~1800–1500 BCE, ancient Byblos in modern Lebanon) is not encoded in Unicode, papers usually list cryptic catalog codes like `E6-B5-E8-E7` or `A14-A18-B8-D3-D4-G6`. Every glyph below is rendered directly from Maurice Dunand's (1945) authentic sign forms using ClueSurf's open **MarkByblosScript** typeface (`assets/fonts/MarkByblosScript-Regular.otf`, SIL OFL 1.1) so anyone can immediately see what the bronze tablets and spatulas actually look like:
+## Reading the signs
 
-- **Looks like simplified Egyptian hieroglyphs, works like a Bronze Age syllabary:** Roughly **93–110 signs** (birds, cobras, geometric tools, strokes) engraved on bronze tablets, bronze spatulas, and stone stelae — read right-to-left (`←`), with vertical carved word dividers (`|`) on bronze spatulas separating **3.26-sign words** on average.
-- **Real patterns visible to the naked eye:** Below you can literally see the **verbatim 6-sign formula** carved on two separate bronze tablets (`c` and `d`), the **4-sign refrain** repeated 4 times before the sharp `30|31` changepoint on Tablet `d`, and **contextual twin signs (`B11 ↔ G1`)** swapping in the exact same 4-sign bridge across Bronze Tablet `c`, Tablet `d`, and Stone Stela `a`.
+![Byblos inscriptions and annotated sign sequences](assets/byblos_script_primer_plates.png)
 
-### Plate 1 — How the Byblos Script Looks & Real Carved Formulas (`c`, `d`, `a`, Spatulas `i`, `k`, `b`)
-![How the Byblos Pseudo-Hieroglyphic Script Looks & Works](assets/byblos_script_primer_plates.png)
+<details>
+<summary>Explore the glyph atlas</summary>
 
-### Plate 2 — Visual Glyph Atlas of Core Syllabograms, Affixes, Logograms & Contextual Twins (`exp01`–`exp07`)
-![Visual Glyph Atlas of Byblos Core Syllabograms, Affixes & Twins](assets/byblos_glyph_atlas_discoveries.png)
+![Byblos sign groups and candidate correspondences](assets/byblos_glyph_atlas_discoveries.png)
 
----
+</details>
 
 ## Current Progress: What We Know, What Is Ruled Out & What Remains Open
 
@@ -45,7 +36,7 @@ This repository documents the complete Phase I + Phase II pipeline covering Bron
 
 ---
 
-## Executive Verdict (TL;DR)
+## Interpretation and limits
 
 1. **Writing System Typology Resolved (`exp01`, `exp07`):**
    - Byblos is **NOT** a pure abjad, nor an abjad inflated by 3× random or positional allographs (all decisively ruled out against 10 length-matched reference systems).
@@ -149,3 +140,8 @@ python byblos_round5.py
 python byblos_round6.py
 python byblos_round6_extra.py
 ```
+
+---
+
+[![CI](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml)
+[Python 3.11+](requirements.txt) · [Code license](LICENSE) · [Credits](NOTICE) · [Contributing](CONTRIBUTING.md) · [Compare all four scripts](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)
