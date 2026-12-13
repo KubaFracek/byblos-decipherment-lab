@@ -6,4 +6,4 @@
 - Comparative corpora (CUC Ugaritic/Hurrian, DEAPS Phoenician, Linear B, OCLEI Linear Elamite, AES Middle Egyptian): see `data/external/comparanda/comparanda_manifest.json`
 
 ## Fonts
-- ClueSurf MarkByblosScript-Regular.otf (`assets/fonts/`): SIL Open Font License 1.1 (github.com/cluesurf/mark)\n
+- ClueSurf MarkByblosScript-Regular.otf (`assets/fonts/`): SIL Open Font License 1.1 (github.com/cluesurf/mark)

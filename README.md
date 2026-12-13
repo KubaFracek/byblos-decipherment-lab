@@ -4,6 +4,8 @@
 [![Reproducible](https://img.shields.io/badge/seed-deterministic-brightgreen.svg)](data/processed/splits.json)
 [![Experiments](https://img.shields.io/badge/experiments-exp00--exp07-orange.svg)](experiments/)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-lightgrey.svg)](LICENSE)
+[![CI](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml)
+[![Cite this repository](https://img.shields.io/badge/cite-CITATION.cff-9cf.svg)](CITATION.cff)
 
 > **Full scientific research report (Phase I: Rounds 1–6 + Phase II: Experiments `exp00`–`exp07`) is in [`REPORT.md`](REPORT.md).** *(Polish archive: [`REPORT_PL.md`](REPORT_PL.md).)*  
 > **Master Research Hub:** **[`ancient-scripts-decipherment-lab`](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)**  
