@@ -2,6 +2,14 @@
 
 # Byblos pseudo-hieroglyphic script
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](requirements.txt)
+[![Reproducible](https://img.shields.io/badge/seed-deterministic-brightgreen.svg)](data/processed/splits.json)
+[![Experiments](https://img.shields.io/badge/experiments-exp00--exp07-orange.svg)](experiments/)
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-lightgrey.svg)](LICENSE)
+[![CI](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml)
+[![Cite this repository](https://img.shields.io/badge/cite-CITATION.cff-9cf.svg)](CITATION.cff)
+[![Codex setup](https://img.shields.io/badge/Codex-setup-087F73.svg)](#work-with-codex)
+
 **Where does the sign distribution change on tablet `d`?**
 
 The experiments trace recurring sign groups across bronze tablets and other inscribed objects. Tablet `d` provides a case study in how line structure changes within one text. Earlier work used both `c` and `d`, so the analysis of these two tablets is exploratory.
@@ -141,7 +149,17 @@ python byblos_round6.py
 python byblos_round6_extra.py
 ```
 
+## Work with Codex
+
+[Open Codex](https://chatgpt.com/codex/) · [Cloud setup](https://learn.chatgpt.com/docs/cloud) · [Agent instructions](AGENTS.md)
+
+Connect GitHub in Codex and grant access to `KubaFracek/byblos-decipherment-lab`, or open a local clone in the Codex app. Try this read-only task in a new chat.
+
+```text
+Open KubaFracek/byblos-decipherment-lab and read AGENTS.md.
+Read the exp00 corpus audit notes and metrics. Explain how the artifact split works using data/processed/splits.json. Cite file paths and flag any discrepancies. Make no changes.
+```
+
 ---
 
-[![CI](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/KubaFracek/byblos-decipherment-lab/actions/workflows/ci.yml)
-[Python 3.11+](requirements.txt) · [Code license](LICENSE) · [Credits](NOTICE) · [Contributing](CONTRIBUTING.md) · [Compare all four scripts](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)
+[Credits](NOTICE) · [Contributing](CONTRIBUTING.md) · [Compare all four scripts](https://github.com/KubaFracek/ancient-scripts-decipherment-lab)
