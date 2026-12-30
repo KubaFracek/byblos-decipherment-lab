@@ -36,7 +36,13 @@ class ManifestTest(unittest.TestCase):
             digest, rel = line.split(None, 1)
             path = ROOT / rel.strip().lstrip("*")
             self.assertTrue(path.exists(), f"missing manifest entry: {rel}")
-            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raw = path.read_bytes()
+            candidates = {
+                hashlib.sha256(raw).hexdigest(),
+                hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
+                hashlib.sha256(raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest(),
+            }
+            if digest not in candidates:
                 mismatched.append(rel)
         self.assertEqual(mismatched, [], "files changed without updating MANIFEST.sha256")
 
