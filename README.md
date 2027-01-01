@@ -1,5 +1,7 @@
 # Byblos
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842345.svg)](https://doi.org/10.5281/zenodo.25842345)
+
 ![Byblos · Lebanon · Ancient Scripts lab 01](assets/collection.png)
 
 [All five labs](https://github.com/KubaFracek/ancient-scripts-decipherment-lab) · [Illustrated guide](assets/byblos_script_primer_plates.png) · [Research report](REPORT.md) · [Raport po polsku](REPORT_PL.md) · [Run locally](#run-locally)
